@@ -223,7 +223,6 @@ const BOOK_SPECS = {
       { src: 'codex_blue_book_en.pdf', dst: 'codex_blue_book_en.pdf' },
       { src: 'images/cover.jpg', dst: 'images/cover.jpg' },
       { src: 'images/cover_en.jpg', dst: 'images/cover_en.jpg' },
-      { src: 'examples/README.md', dst: 'examples/README.md' },
       { src: 'examples/ch06-chrome-extension', dst: 'examples/ch06-chrome-extension' },
       { src: 'examples/ch10-saas-mvp', dst: 'examples/ch10-saas-mvp' },
       { src: 'examples/ch11-expo-mobile', dst: 'examples/ch11-expo-mobile' },

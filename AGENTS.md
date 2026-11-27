@@ -8,9 +8,12 @@
 - **写作风格**：专业、精炼、技术密度高、易读的中文，伴以恰当的格式与图表。
 - **引用规范**：链接必须使用 `file:///` 格式的绝对路径（例如：`[link text](file:///Users/hunkwu/Desktop/ai/book/README.md)`）。
 
-## 📡 发布目标
+## 📡 发布目标与 GitHub 仓库拓扑
 - **Vercel 正式项目**：`hunkwus-projects/codex-blue-book`，正式域名为 `book.pmer.cn`。本地目录名 `book` 不代表 Vercel 项目名，不要新建或重新绑定同名 `book` 项目。
-- 使用 Vercel CLI 发布前，核对被 Git 忽略的 `.vercel/project.json`：`projectId` 必须为 `prj_on1hH3Ouj07w0Pp32OLRjDPTQNgQ`，`orgId` 必须为 `team_4Ct2Q4lrdZoikbEbGuBv04RI`。现有 GitHub Pages 工作流独立于此绑定。
+- **GitHub 1 + 4 架构**：
+  - 总站唯一事实源主仓：`aipmer/ai-coding-blue-books`（本工作区 `origin` 与 Vercel Git 自动部署源）；
+  - 4 个纯净独立公开书仓：`aipmer/codex-blue-book`、`aipmer/claude-blue-book`、`aipmer/gemini-blue-book`、`aipmer/kimi-blue-book`，由 `scripts/sync_book_repos.mjs`（`npm run sync:repos`）增量分发，不开启单仓 GitHub Pages。
+- 使用 Vercel CLI 发布前，核对被 Git 忽略的 `.vercel/project.json`：`projectId` 必须为 `prj_on1hH3Ouj07w0Pp32OLRjDPTQNgQ`，`orgId` 必须为 `team_4Ct2Q4lrdZoikbEbGuBv04RI`。
 
 ## 🎯 目标受众
 - 希望利用 AI 智能体（尤其是 OpenAI Codex）进行高效开发的专业开发者。

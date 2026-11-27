@@ -6,12 +6,12 @@
 
 ---
 
-## 2026年11月27日（GitHub 1 + 4 仓库架构拆分 Stage 1：新建总站主仓与三本独立书仓）
+## 2026年11月27日（GitHub 1 + 4 仓库架构拆分完成：总站主仓 + 4 个纯净独立书仓）
 
-- **1 + 4 公开仓库拓扑落地**：在 `aipmer` 下新建公开总站主仓 `ai-coding-blue-books` 以及三本独立公开书仓 `claude-blue-book`、`gemini-blue-book`、`kimi-blue-book`（配齐中英描述、Homepage 与 Topics）；保持原 `codex-blue-book`（59 Stars）在 Vercel 改绑前暂不做破坏性变更。
-- **全站 GitHub 外链精准分流**：将首页、顶栏与产品资料的 GitHub 入口指向 `aipmer/ai-coding-blue-books`；将 Claude / Gemini / Kimi 全部 28 处套件与专页链接精准分流至各自独立书仓，Codex 套件与历史 Release 继续指向 `aipmer/codex-blue-book`；升级总站 [README.md](file:///Users/hunkwu/Desktop/ai/book/README.md) 与 [public/llms.txt](file:///Users/hunkwu/Desktop/ai/book/public/llms.txt)。
+- **Stage 1（新建总站与三本独立书仓 + 链接分流）**：在 `aipmer` 下创建并推送公开总站主仓 `ai-coding-blue-books`（本地 `origin` 已切换）及三本独立公开书仓 `claude-blue-book`（`ba3698a`）、`gemini-blue-book`（`44823f0`）、`kimi-blue-book`（`1e42e10`）；全站 GitHub 外链精准分流至对应仓库并部署上线 `https://book.pmer.cn`（12/12 双向核验通过）。
 - **幂等增量分发链路**：新增 [scripts/sync_book_repos.mjs](file:///Users/hunkwu/Desktop/ai/book/scripts/sync_book_repos.mjs)（`npm run sync:repos` / `sync:repos:dry`，支持 `--only=`、自动生成各书专属双语 README 与 `CONTRIBUTING.md`、零 force-push 增量同步）及云端工作流 [.github/workflows/sync-books.yml](file:///Users/hunkwu/Desktop/ai/book/.github/workflows/sync-books.yml)（未配置 `BOOKS_SYNC_TOKEN` 时自动降级 dry-run）。
-- **交接**：Stage 1 执行中；下一步（Stage 2）需在 Vercel `codex-blue-book` 项目后台将 Git 关联从 `aipmer/codex-blue-book` 改绑为 `aipmer/ai-coding-blue-books`，确认后再执行 Stage 3 增量瘦身 `codex-blue-book`。
+- **Stage 2 & Stage 3（Vercel Git 改绑 + 安全瘦身 `codex-blue-book`）**：通过 Vercel CLI 断开 `aipmer/codex-blue-book` 并成功将正式项目 `codex-blue-book`（`prj_on1hH3Ouj07w0Pp32OLRjDPTQNgQ`）改绑至 `aipmer/ai-coding-blue-books`；随后运行 `node scripts/sync_book_repos.mjs --only=codex --push` 增量瘦身 `aipmer/codex-blue-book`（`75eeb21`，保住 59 Stars、全部历史及 `chapters/`、`en/`、`examples/`、`templates/` 原路径，移除另外三书与 VitePress 杂文件，并更新 v1.5.0 描述与 `https://book.pmer.cn/codex/` 主页）。
+- **交接**：分支 `main`（`origin` 已指向 `aipmer/ai-coding-blue-books`，1 + 4 仓库拆分、Vercel 改绑与全站核验全部完成）；进行中：无；下一步：如需云端 push 后自动分发 4 个书仓，在 `ai-coding-blue-books` Secrets 配置跨仓 Fine-grained PAT `BOOKS_SYNC_TOKEN` 即可（也可随时本地运行 `npm run sync:repos`）。
 
 ---
 
