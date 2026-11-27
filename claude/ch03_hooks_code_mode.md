@@ -9,7 +9,7 @@ lastUpdated: 2026-11-26
 # Ch.03 确定性防线：`Hooks` 生命周期门禁与实验性 Code Mode 批处理
 
 > **具体工程麻烦**：在 Prompt 里写十遍“严禁执行 `rm -rf` 或强推 `main`”，模型在复杂排障时仍可能误触发高危命令；逐个文件串行调工具改 30 个文件又慢到让人崩溃。  
-> **可运行实战代码与落地收益**：配套可运行样例 [examples/claude-hooks-kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)（含 `.claude/settings.json` 与危险命令拦截脚本）；掌握 v2.1.323+ Code Mode 并行编排。  
+> **可运行实战代码与落地收益**：配套可运行样例 [examples/claude-hooks-kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)（含 `.claude/settings.json` 与危险命令拦截脚本）；掌握 v2.1.323+ Code Mode 并行编排。  
 > **社交传播 / 截图金句**：“靠 Prompt 劝 AI 别删库，是把生产安全押在概率上；用 Hooks 拦在工具执行前，才是确定性工程。”
 
 任何大模型的指令遵循本质上都是概率性的。即使 99.5% 的时候它都乖乖听话，只要在高并发调试的第 200 次误删了目录或把 `.env` 打印进了日志，一次事故就足以抵消一个月的效率红利。

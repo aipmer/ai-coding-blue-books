@@ -420,7 +420,7 @@ const claudeSidebarZh = [
     text: '附录：套件与系列工具',
     collapsed: false,
     items: [
-      { text: 'Hooks 与子代理可运行套件 (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit' },
+      { text: 'Hooks 与子代理可运行套件 (GitHub)', link: 'https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit' },
       { text: '工具对比', link: '/compare' },
       { text: 'AI 协作规则生成器', link: '/generator' }
     ]
@@ -473,7 +473,7 @@ const claudeSidebarEn = [
     text: 'Appendix: Kit & Series Tools',
     collapsed: false,
     items: [
-      { text: 'Runnable Hooks & Subagents Kit (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit' },
+      { text: 'Runnable Hooks & Subagents Kit (GitHub)', link: 'https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
       { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
     ]
@@ -526,7 +526,7 @@ const geminiSidebarZh = [
     text: '附录：套件与系列工具',
     collapsed: false,
     items: [
-      { text: 'Antigravity 规则与配额门禁套件 (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit' },
+      { text: 'Antigravity 规则与配额门禁套件 (GitHub)', link: 'https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit' },
       { text: '工具对比', link: '/compare' },
       { text: 'AI 协作规则生成器', link: '/generator' }
     ]
@@ -579,7 +579,7 @@ const geminiSidebarEn = [
     text: 'Appendix: Kit & Series Tools',
     collapsed: false,
     items: [
-      { text: 'Antigravity Rules & Quota Kit (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit' },
+      { text: 'Antigravity Rules & Quota Kit (GitHub)', link: 'https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
       { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
     ]
@@ -632,7 +632,7 @@ const kimiSidebarZh = [
     text: '附录：套件与系列工具',
     collapsed: false,
     items: [
-      { text: 'Kimi K3.1 配置、引用校验与 FreeCAD 套件 (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit' },
+      { text: 'Kimi K3.1 配置、引用校验与 FreeCAD 套件 (GitHub)', link: 'https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit' },
       { text: '工具对比', link: '/compare' },
       { text: 'AI 协作规则生成器', link: '/generator' }
     ]
@@ -685,7 +685,7 @@ const kimiSidebarEn = [
     text: 'Appendix: Kit & Series Tools',
     collapsed: false,
     items: [
-      { text: 'Kimi K3.1 Config, Citation & FreeCAD Kit (GitHub)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit' },
+      { text: 'Kimi K3.1 Config, Citation & FreeCAD Kit (GitHub)', link: 'https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
       { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
     ]
@@ -1002,7 +1002,7 @@ export default defineConfig({
       }
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/aipmer/codex-blue-book' }
+      { icon: 'github', link: 'https://github.com/aipmer/ai-coding-blue-books' }
     ],
     footer: {
       message: 'Released under the MIT & Apache-2.0 Licenses.',

@@ -358,7 +358,7 @@ def build_claude_zh() -> str:
     combined.append("[English PDF Version](./claude_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/claude/)\n")
     combined.append(claude_toc_zh.strip() + "\n\n---\n")
     combined.append("##  配套开源套件\n")
-    combined.append("*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)**：包含防危命 `PreToolUse` Bash 拦截脚本、敏感文件写保护与只读架构评审子代理配置。\n")
+    combined.append("*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)**：包含防危命 `PreToolUse` Bash 拦截脚本、敏感文件写保护与只读架构评审子代理配置。\n")
     combined.append("*   **[AI 协作规则生成器](https://book.pmer.cn/generator)**：一键导出 `CLAUDE.md`、`settings.json` Hooks 与 `AGENTS.md` 跨工具项目规则。\n\n---\n")
 
     for filename in claude_chapter_files:
@@ -384,7 +384,7 @@ def build_claude_en() -> str:
     combined.append("[中文 PDF 版](./claude_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/claude/)\n")
     combined.append(claude_toc_en.strip() + "\n\n---\n")
     combined.append("##  Companion Engineering Kit\n")
-    combined.append("*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)**: Runnable `PreToolUse` Bash danger blocker, secret-file write guard, and read-only architecture reviewer subagent.\n")
+    combined.append("*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)**: Runnable `PreToolUse` Bash danger blocker, secret-file write guard, and read-only architecture reviewer subagent.\n")
     combined.append("*   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export `CLAUDE.md`, `settings.json` Hooks, and shared `AGENTS.md` templates.\n\n---\n")
 
     for filename in claude_chapter_files:
@@ -410,7 +410,7 @@ def build_gemini_zh() -> str:
     combined.append("[English PDF Version](./gemini_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/gemini/)\n")
     combined.append(gemini_toc_zh.strip() + "\n\n---\n")
     combined.append("##  配套开源套件\n")
-    combined.append("*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)**：包含 `AGENTS.md`、路径级 `.agents/rules/ui-multimodal.md`、三视口 `visual-audit` Skill 及零依赖 Gemini 4 配额预算门禁脚本 `check_gemini_quota.mjs`。\n")
+    combined.append("*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)**：包含 `AGENTS.md`、路径级 `.agents/rules/ui-multimodal.md`、三视口 `visual-audit` Skill 及零依赖 Gemini 4 配额预算门禁脚本 `check_gemini_quota.mjs`。\n")
     combined.append("*   **[AI 协作规则生成器](https://book.pmer.cn/generator)**：一键导出 Antigravity `AGENTS.md` + `.agents/rules/`。\n\n---\n")
 
     for filename in gemini_chapter_files:
@@ -436,7 +436,7 @@ def build_gemini_en() -> str:
     combined.append("[中文 PDF 版](./gemini_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/gemini/)\n")
     combined.append(gemini_toc_en.strip() + "\n\n---\n")
     combined.append("##  Companion Engineering Kit\n")
-    combined.append("*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)**: Runnable `AGENTS.md`, glob-scoped `.agents/rules/ui-multimodal.md`, `visual-audit` Skill, and zero-dependency `check_gemini_quota.mjs` budget guardrail.\n")
+    combined.append("*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)**: Runnable `AGENTS.md`, glob-scoped `.agents/rules/ui-multimodal.md`, `visual-audit` Skill, and zero-dependency `check_gemini_quota.mjs` budget guardrail.\n")
     combined.append("*   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export Antigravity rules and multi-agent templates.\n\n---\n")
 
     for filename in gemini_chapter_files:
@@ -462,7 +462,7 @@ def build_kimi_zh() -> str:
     combined.append("[English PDF Version](./kimi_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/kimi/)\n")
     combined.append(kimi_toc_zh.strip() + "\n\n---\n")
     combined.append("##  配套开源套件\n")
-    combined.append("*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit)**：包含 `~/.kimi-code/config.toml` 基线配置、零幻觉原文引用核验器 `verify_citations.py` 及 FreeCAD 参数化叶轮脚本 `freecad_turbine_blade.py`。\n")
+    combined.append("*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)**：包含 `~/.kimi-code/config.toml` 基线配置、零幻觉原文引用核验器 `verify_citations.py` 及 FreeCAD 参数化叶轮脚本 `freecad_turbine_blade.py`。\n")
     combined.append("*   **[AI 协作规则生成器](https://book.pmer.cn/generator)**：一键导出 Kimi `AGENTS.md` + `config.toml`。\n\n---\n")
 
     for filename in kimi_chapter_files:
@@ -488,7 +488,7 @@ def build_kimi_en() -> str:
     combined.append("[中文 PDF 版](./kimi_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/kimi/)\n")
     combined.append(kimi_toc_en.strip() + "\n\n---\n")
     combined.append("##  Companion Engineering Kit\n")
-    combined.append("*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit)**: Production `config.toml`, zero-hallucination `verify_citations.py` gate, and parametric `freecad_turbine_blade.py` CAD generator.\n")
+    combined.append("*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)**: Production `config.toml`, zero-hallucination `verify_citations.py` gate, and parametric `freecad_turbine_blade.py` CAD generator.\n")
     combined.append("*   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export Kimi `AGENTS.md` + `config.toml`.\n\n---\n")
 
     for filename in kimi_chapter_files:

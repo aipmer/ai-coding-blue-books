@@ -45,7 +45,7 @@ Kimi K3.1 Pro 1M 窗口允许一次性装载全套交易文件（MSA + DPA + 补
 
 只要你的工作流涉及金融、法律或医药，务必在模型输出和最终报告渲染之间插一道**确定性原文核验脚本**。
 
-配套套件中的 [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 不依赖任何第三方库，自动对 JSON 报告里每一条 `{claim, quote}` 做空白归一化逐字匹配——只要出现哪怕一条编造或改写过字眼的引用，脚本立刻输出失败清单并以退出码 `2` 阻断下游导出：
+配套套件中的 [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 不依赖任何第三方库，自动对 JSON 报告里每一条 `{claim, quote}` 做空白归一化逐字匹配——只要出现哪怕一条编造或改写过字眼的引用，脚本立刻输出失败清单并以退出码 `2` 阻断下游导出：
 
 ```bash
 # 1. 运行内置正反例自测（验证真引用放行、编造引用拦截）

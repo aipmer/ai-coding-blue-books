@@ -61,7 +61,7 @@ kimi web --port 4310
 
 1. **Verify CLI & caching**: Run `kimi --version` and execute one read-only architecture summary in a test repo.
 2. **Try `kimi web`**: Launch `kimi web` to inspect side-by-side diffs and tool timelines in your browser.
-3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
+3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
 
 ---
 

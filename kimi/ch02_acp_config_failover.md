@@ -26,7 +26,7 @@ Kimi Code 将运行时配置拆分为两个清爽文件：
 - `~/.kimi-code/config.toml`：模型、供应商端点、权限审批档位、多智能体并行上限与 MCP 配置；
 - `~/.kimi-code/tui.toml`：终端主题、快捷键与界面排版偏好。
 
-以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
+以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
 
 ```toml
 default_model = "kimi-k3.1-pro"

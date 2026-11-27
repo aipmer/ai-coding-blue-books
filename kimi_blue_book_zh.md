@@ -35,7 +35,7 @@
 
 ##  配套开源套件
 
-*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit)**：包含 `~/.kimi-code/config.toml` 基线配置、零幻觉原文引用核验器 `verify_citations.py` 及 FreeCAD 参数化叶轮脚本 `freecad_turbine_blade.py`。
+*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)**：包含 `~/.kimi-code/config.toml` 基线配置、零幻觉原文引用核验器 `verify_citations.py` 及 FreeCAD 参数化叶轮脚本 `freecad_turbine_blade.py`。
 
 *   **[AI 协作规则生成器](https://book.pmer.cn/generator)**：一键导出 Kimi `AGENTS.md` + `config.toml`。
 
@@ -105,7 +105,7 @@ kimi web --port 4310
 
 1. **装好 CLI 并测通密钥**：运行 `kimi --version`，在任意测试仓库执行一次只读诊断，确认 API 响应与缓存命中正常。
 2. **体验 `kimi web` 可视化面板**：运行 `kimi web`，在浏览器中对比多个会话分支的 Diff 视图与工具调用轨迹，感受它与纯黑框终端的差异。
-3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
+3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
 
 ---
 
@@ -139,7 +139,7 @@ Kimi Code 将运行时配置拆分为两个清爽文件：
 - `~/.kimi-code/config.toml`：模型、供应商端点、权限审批档位、多智能体并行上限与 MCP 配置；
 - `~/.kimi-code/tui.toml`：终端主题、快捷键与界面排版偏好。
 
-以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
+以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
 
 ```toml
 default_model = "kimi-k3.1-pro"
@@ -542,7 +542,7 @@ if __name__ == "__main__":
 ## 新手极速上手 3 步走
 
 1. **跑通勾稽演示**：直接运行 `python3 financial_audit.py`，观察它如何自动捕捉应收账款增速远超营收增速的风险警报。
-2. **整本装载一次真实年报**：挑一家上市公司的公开 10-K 文本，通过 `kimi-k3.1-pro`（开启 `prompt_caching`）只抽取原始科目 JSON 与附注原文句，再用 [verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 核验引用真实性。
+2. **整本装载一次真实年报**：挑一家上市公司的公开 10-K 文本，通过 `kimi-k3.1-pro`（开启 `prompt_caching`）只抽取原始科目 JSON 与附注原文句，再用 [verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 核验引用真实性。
 3. **联调公式导出**：让 Kimi Code 基于核验后的 JSON 用 `openpyxl` 生成带真实公式的 3 年对比模型，并核查打开后零报错。
 
 ---
@@ -596,7 +596,7 @@ Kimi K3.1 Pro 1M 窗口允许一次性装载全套交易文件（MSA + DPA + 补
 
 只要你的工作流涉及金融、法律或医药，务必在模型输出和最终报告渲染之间插一道**确定性原文核验脚本**。
 
-配套套件中的 [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 不依赖任何第三方库，自动对 JSON 报告里每一条 `{claim, quote}` 做空白归一化逐字匹配——只要出现哪怕一条编造或改写过字眼的引用，脚本立刻输出失败清单并以退出码 `2` 阻断下游导出：
+配套套件中的 [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) 不依赖任何第三方库，自动对 JSON 报告里每一条 `{claim, quote}` 做空白归一化逐字匹配——只要出现哪怕一条编造或改写过字眼的引用，脚本立刻输出失败清单并以退出码 `2` 阻断下游导出：
 
 ```bash
 # 1. 运行内置正反例自测（验证真引用放行、编造引用拦截）
@@ -822,7 +822,7 @@ bpy.ops.render.render(write_still=True)
 
 做工业零件或 3D 打印模型，最致命的错误是网格非流形（Non-Manifold）或壁厚太薄打印就裂。用 **FreeCAD B-Rep 实体建模** 从源头消灭破面问题。
 
-配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
+配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
 
 ```bash
 # 1. 纯 Python 预检几何约束（确保壁厚 >= 1.6mm 且叶片分布无干涉）

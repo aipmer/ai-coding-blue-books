@@ -164,7 +164,7 @@ export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (
 
 1. **时间戳 + 置信度锚定**：在 `responseSchema` 中要求每条发现必须附带 `timestamp`（视频）或 `bbox`（图片）以及 `visibility: "clear" | "uncertain"`；凡 `uncertain` 一律要求人工复核或提示用户把镜头拉近。
 2. **禁止画面外推**：在系统指令里显式写死“未在画面或音频中直接观测到的文字、数字或状态，一律返回 `null`，禁止猜测补全”。
-3. **帧率与时长硬限流**：服务端网关按用户配额限制单次 Live 会话最长持续时间（如 10 分钟自动平滑重连）和视频帧率上限（1 FPS），配合 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 里的 `--video-seconds` 预先算清每分钟毛利。
+3. **帧率与时长硬限流**：服务端网关按用户配额限制单次 Live 会话最长持续时间（如 10 分钟自动平滑重连）和视频帧率上限（1 FPS），配合 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 里的 `--video-seconds` 预先算清每分钟毛利。
 
 ---
 

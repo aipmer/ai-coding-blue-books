@@ -1,0 +1,60 @@
+name: Sync Standalone Book Repos
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'chapters/**'
+      - 'claude/**'
+      - 'gemini/**'
+      - 'kimi/**'
+      - 'en/**'
+      - 'examples/**'
+      - 'templates/**'
+      - 'case-studies/**'
+      - 'images/**'
+      - '*_blue_book_*.pdf'
+      - 'scripts/sync_book_repos.mjs'
+      - '.github/workflows/sync-books.yml'
+  workflow_dispatch:
+    inputs:
+      books:
+        description: 'Comma-separated books to sync (codex,claude,gemini,kimi)'
+        required: false
+        default: 'codex,claude,gemini,kimi'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Hub Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Sync Secret
+        id: check_secret
+        env:
+          BOOKS_SYNC_TOKEN: ${{ secrets.BOOKS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$BOOKS_SYNC_TOKEN" ]; then
+            echo "BOOKS_SYNC_TOKEN secret is not configured; skipping remote push and running dry-run."
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Book Sync
+        env:
+          BOOKS_SYNC_TOKEN: ${{ secrets.BOOKS_SYNC_TOKEN }}
+        run: |
+          TARGET="${{ github.event.inputs.books || 'codex,claude,gemini,kimi' }}"
+          if [ "${{ steps.check_secret.outputs.has_token }}" = "true" ]; then
+            node scripts/sync_book_repos.mjs --only="$TARGET" --push
+          else
+            node scripts/sync_book_repos.mjs --only="$TARGET" --dry-run
+          fi

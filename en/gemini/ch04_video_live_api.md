@@ -151,7 +151,7 @@ export async function startLiveAssistant(
 
 1. **Anchor every claim**: Require `timestamp` (video) or `bbox` (image) plus `visibility: "clear" | "uncertain"` in your JSON schema; flag `uncertain` items for human review.
 2. **Ban gap-filling**: State explicitly in `systemInstruction` that unreadable text or off-frame details must return `null` rather than inferred guesses.
-3. **Cap FPS and duration server-side**: Enforce `<= 1 FPS` and hard session durations, budgeting cost upfront with [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) (`--video-seconds`).
+3. **Cap FPS and duration server-side**: Enforce `<= 1 FPS` and hard session durations, budgeting cost upfront with [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) (`--video-seconds`).
 
 ---
 

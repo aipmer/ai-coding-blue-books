@@ -101,7 +101,7 @@ Enforce two rules when generating spreadsheets with `openpyxl`:
 ## 3-Step Quickstart
 
 1. **Run `financial_audit.py`**: Confirm it flags the receivables-vs-revenue divergence automatically.
-2. **Extract one real public 10-K**: Load the full text into `kimi-k3.1-pro` with caching enabled, extract raw JSON line items + verbatim quotes, and verify quotes via [verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py).
+2. **Extract one real public 10-K**: Load the full text into `kimi-k3.1-pro` with caching enabled, extract raw JSON line items + verbatim quotes, and verify quotes via [verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py).
 3. **Export live `.xlsx`**: Generate a formula-driven 3-year comparison workbook and verify zero formula errors.
 
 ---

@@ -110,7 +110,7 @@ Pair this with a database constraint `CHECK (balance >= 0)` on `user_wallets` so
 
 ## 3-Step Quickstart
 
-1. **Model unit economics first**: Run typical media workloads through `estimateRequiredCredits` or [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) and verify >75% gross margin.
+1. **Model unit economics first**: Run typical media workloads through `estimateRequiredCredits` or [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) and verify >75% gross margin.
 2. **Ship hard caps on day one**: Gate free tiers to small compressed images with strict daily quotas; expose live remaining credits in the UI.
 3. **Publish across search + marketplaces together**: Launch your marketing site (`sitemap.xml` + `llms.txt`) alongside your Chrome or Workspace Marketplace listing.
 

@@ -35,7 +35,7 @@
 
 ##  配套开源套件
 
-*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)**：包含 `AGENTS.md`、路径级 `.agents/rules/ui-multimodal.md`、三视口 `visual-audit` Skill 及零依赖 Gemini 4 配额预算门禁脚本 `check_gemini_quota.mjs`。
+*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)**：包含 `AGENTS.md`、路径级 `.agents/rules/ui-multimodal.md`、三视口 `visual-audit` Skill 及零依赖 Gemini 4 配额预算门禁脚本 `check_gemini_quota.mjs`。
 
 *   **[AI 协作规则生成器](https://book.pmer.cn/generator)**：一键导出 Antigravity `AGENTS.md` + `.agents/rules/`。
 
@@ -80,7 +80,7 @@ Gemini 4 放弃了过去 `Pro / Flash / Ultra` 容易混淆的版本号，改用
 | `gemini-4-argon` | 企业级复杂工程与长程知识推理 | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **硬节点预警：\$2/\$10 首发价截至 2026-11-30，12 月 1 日起翻倍** |
 | `gemini-4-carbon` | 旗舰深度探索、安全审计、硬核长链路排障 | \$2.00（首发档） | 缓存优惠 | \$10.00（首发档） | Pro / Ultra 订阅配额消耗最快，只用在真正卡壳的架构与根因定位 | > **账单防踩坑**：如果你在生产脚本或 CI 中绑定了 `gemini-4-argon`，请在 **2026 年 12 月 1 日** 之前复核月预算。常规代码修改和 PR 扫描优先切到 `gemini-4-hydrogen`（\$1.50/\$7.50）或 `gemini-4-neon`，把 Argon 和 Carbon 留给高价值架构评审。
 
-你可以直接运行配套仓库中的零依赖脚本 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 测算 12 月前后同一批任务的真实差价：
+你可以直接运行配套仓库中的零依赖脚本 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 测算 12 月前后同一批任务的真实差价：
 
 ```bash
 # 对比 2026-11-28 与 2026-12-05 运行同一批 Argon 任务的费用差异
@@ -218,7 +218,7 @@ flowchart TD
     S --> E
 ```
 
-可以直接查看配套模板 [examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md)，它的触发范围被精准锁在前端与静态资源目录：
+可以直接查看配套模板 [examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md)，它的触发范围被精准锁在前端与静态资源目录：
 
 ```markdown
 ---
@@ -287,7 +287,7 @@ sips -c 630 1200 -s format jpeg -s formatOptions 88 \
 ## 新手极速上手 3 步走
 
 1. **导出标准骨架**：访问本站 [AI 协作规则生成器](/generator)，切换到 **Gemini Antigravity** 标签页，勾选你的技术栈并下载 `AGENTS.md` + `.agents/rules/`。
-2. **拷贝配套视觉 Skill**：将 [examples/gemini-antigravity-kit/.agents](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/skills/visual-audit/SKILL.md) 复制到你的项目根目录。
+2. **拷贝配套视觉 Skill**：将 [examples/gemini-antigravity-kit/.agents](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/skills/visual-audit/SKILL.md) 复制到你的项目根目录。
 3. **验证规则生效**：在终端运行 `agy -p "列出你当前加载的项目规则与可用 Skills，并用一句话说明 frontend 目录的字号红线"`，确认模型精准复述 `>= 12px` 与三视口零溢出规则。
 
 ---
@@ -601,7 +601,7 @@ export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (
 
 1. **时间戳 + 置信度锚定**：在 `responseSchema` 中要求每条发现必须附带 `timestamp`（视频）或 `bbox`（图片）以及 `visibility: "clear" | "uncertain"`；凡 `uncertain` 一律要求人工复核或提示用户把镜头拉近。
 2. **禁止画面外推**：在系统指令里显式写死“未在画面或音频中直接观测到的文字、数字或状态，一律返回 `null`，禁止猜测补全”。
-3. **帧率与时长硬限流**：服务端网关按用户配额限制单次 Live 会话最长持续时间（如 10 分钟自动平滑重连）和视频帧率上限（1 FPS），配合 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 里的 `--video-seconds` 预先算清每分钟毛利。
+3. **帧率与时长硬限流**：服务端网关按用户配额限制单次 Live 会话最长持续时间（如 10 分钟自动平滑重连）和视频帧率上限（1 FPS），配合 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 里的 `--video-seconds` 预先算清每分钟毛利。
 
 ---
 
@@ -1266,7 +1266,7 @@ export async function withCreditGuard<T>(
 
 ## 新手极速上手 3 步走
 
-1. **先算账再写代码**：把你打算做的多模态产品典型一次请求的图/视频时长代入 `estimateRequiredCredits` 或 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)，确认单次毛利高于 75%。
+1. **先算账再写代码**：把你打算做的多模态产品典型一次请求的图/视频时长代入 `estimateRequiredCredits` 或 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)，确认单次毛利高于 75%。
 2. **上线前打通预扣费与硬上限**：为免费体验用户设死单日上限（例如每日 3 次图片体检、不开放长视频），并给付费套餐配置清晰可见的剩余 Credits 进度条。
 3. **同步提交商店与 SEO 基建**：官网上线当天一并部署 `sitemap.xml`、`robots.txt`、`llms.txt` 与 Chrome / Workspace 商店列表，持续按周复盘搜索词与付费转化率。
 
@@ -1332,7 +1332,7 @@ AI 编程工具链每隔几周就会推新模型与新原语。靠二手营销�
    - 模型定价、限流与退役时间：`ai.google.dev`（Gemini API 官方定价与 Changelog）
    - 平台与 `/swarm` 更新：`antigravity.google/docs/changelog.md`
    - 重大前沿发布与工程案例：X 官方账号 `@GoogleAI`、`@GoogleDeepMind` 与 Google Developers Blog
-4. **任何升级先跑回归门禁**：更新 `agy` 版本或切换默认模型 ID 后，先在测试分支跑完你的单测、视觉三视口探针与 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 成本预演，确认行为与费用双达标再切全员默认。
+4. **任何升级先跑回归门禁**：更新 `agy` 版本或切换默认模型 ID 后，先在测试分支跑完你的单测、视觉三视口探针与 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 成本预演，确认行为与费用双达标再切全员默认。
 
 ```bash
 # 每周例行环境与版本核对脚本

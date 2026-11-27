@@ -35,7 +35,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ##  Companion Engineering Kit
 
-*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)**: Runnable `AGENTS.md`, glob-scoped `.agents/rules/ui-multimodal.md`, `visual-audit` Skill, and zero-dependency `check_gemini_quota.mjs` budget guardrail.
+*   **[Gemini Antigravity Starter Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)**: Runnable `AGENTS.md`, glob-scoped `.agents/rules/ui-multimodal.md`, `visual-audit` Skill, and zero-dependency `check_gemini_quota.mjs` budget guardrail.
 
 *   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export Antigravity rules and multi-agent templates.
 
@@ -80,7 +80,7 @@ Gemini 4 replaces ambiguous `Pro / Flash / Ultra` naming with four elemental tie
 | `gemini-4-argon` | Enterprise engineering and deep knowledge work | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **Deadline alert**: \$2/\$10 intro rate ends **2026-11-30**; doubles **2026-12-01** |
 | `gemini-4-carbon` | Flagship long-horizon reasoning & hard debugging | \$2.00 (intro tier) | Discounted | \$10.00 (intro tier) | Consumes Pro/Ultra quota fastest; reserve for tough architecture or root-cause bugs | > **Cost guardrail**: Audit any production script pinning `gemini-4-argon` before **December 1, 2026**. Route routine PR checks and bulk edits to `gemini-4-hydrogen` (\$1.50/\$7.50) or `gemini-4-neon`, keeping Argon and Carbon for high-leverage reasoning.
 
-Test the exact cost delta with the zero-dependency companion script [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs):
+Test the exact cost delta with the zero-dependency companion script [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs):
 
 ```bash
 # Compare the same Argon workload before and after the December 1, 2026 rate change
@@ -211,7 +211,7 @@ flowchart TD
     S --> E
 ```
 
-Inspect [examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md) for a production-ready frontend rule:
+Inspect [examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/rules/ui-multimodal.md) for a production-ready frontend rule:
 
 ```markdown
 ---
@@ -260,7 +260,7 @@ Reviewing 20-page PDFs, a dozen competitor screenshots, or raw log bundles insid
 ## 3-Step Quickstart
 
 1. **Export starter rules**: Open the [Multi-Agent Rules Generator](/en/generator), switch to the **Gemini Antigravity** tab, pick your stack, and save `AGENTS.md` + `.agents/rules/`.
-2. **Install the visual audit skill**: Copy [examples/gemini-antigravity-kit/.agents](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/skills/visual-audit/SKILL.md) into your repo root.
+2. **Install the visual audit skill**: Copy [examples/gemini-antigravity-kit/.agents](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/.agents/skills/visual-audit/SKILL.md) into your repo root.
 3. **Confirm rule activation**: Run `agy -p "List loaded project rules and state the minimum font size enforced on src/components"` and verify it cites `>= 12px` and the three-viewport check.
 
 ---
@@ -543,7 +543,7 @@ export async function startLiveAssistant(
 
 1. **Anchor every claim**: Require `timestamp` (video) or `bbox` (image) plus `visibility: "clear" | "uncertain"` in your JSON schema; flag `uncertain` items for human review.
 2. **Ban gap-filling**: State explicitly in `systemInstruction` that unreadable text or off-frame details must return `null` rather than inferred guesses.
-3. **Cap FPS and duration server-side**: Enforce `<= 1 FPS` and hard session durations, budgeting cost upfront with [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) (`--video-seconds`).
+3. **Cap FPS and duration server-side**: Enforce `<= 1 FPS` and hard session durations, budgeting cost upfront with [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) (`--video-seconds`).
 
 ---
 
@@ -1130,7 +1130,7 @@ Pair this with a database constraint `CHECK (balance >= 0)` on `user_wallets` so
 
 ## 3-Step Quickstart
 
-1. **Model unit economics first**: Run typical media workloads through `estimateRequiredCredits` or [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) and verify >75% gross margin.
+1. **Model unit economics first**: Run typical media workloads through `estimateRequiredCredits` or [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) and verify >75% gross margin.
 2. **Ship hard caps on day one**: Gate free tiers to small compressed images with strict daily quotas; expose live remaining credits in the UI.
 3. **Publish across search + marketplaces together**: Launch your marketing site (`sitemap.xml` + `llms.txt`) alongside your Chrome or Workspace Marketplace listing.
 

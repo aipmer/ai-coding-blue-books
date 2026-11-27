@@ -70,7 +70,7 @@ kimi web --port 4310
 
 1. **装好 CLI 并测通密钥**：运行 `kimi --version`，在任意测试仓库执行一次只读诊断，确认 API 响应与缓存命中正常。
 2. **体验 `kimi web` 可视化面板**：运行 `kimi web`，在浏览器中对比多个会话分支的 Diff 视图与工具调用轨迹，感受它与纯黑框终端的差异。
-3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
+3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
 
 ---
 

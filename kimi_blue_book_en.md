@@ -35,7 +35,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ##  Companion Engineering Kit
 
-*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit)**: Production `config.toml`, zero-hallucination `verify_citations.py` gate, and parametric `freecad_turbine_blade.py` CAD generator.
+*   **[Kimi K3.1 Starter Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)**: Production `config.toml`, zero-hallucination `verify_citations.py` gate, and parametric `freecad_turbine_blade.py` CAD generator.
 
 *   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export Kimi `AGENTS.md` + `config.toml`.
 
@@ -96,7 +96,7 @@ kimi web --port 4310
 
 1. **Verify CLI & caching**: Run `kimi --version` and execute one read-only architecture summary in a test repo.
 2. **Try `kimi web`**: Launch `kimi web` to inspect side-by-side diffs and tool timelines in your browser.
-3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
+3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
 
 ---
 
@@ -484,7 +484,7 @@ Enforce two rules when generating spreadsheets with `openpyxl`:
 ## 3-Step Quickstart
 
 1. **Run `financial_audit.py`**: Confirm it flags the receivables-vs-revenue divergence automatically.
-2. **Extract one real public 10-K**: Load the full text into `kimi-k3.1-pro` with caching enabled, extract raw JSON line items + verbatim quotes, and verify quotes via [verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py).
+2. **Extract one real public 10-K**: Load the full text into `kimi-k3.1-pro` with caching enabled, extract raw JSON line items + verbatim quotes, and verify quotes via [verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py).
 3. **Export live `.xlsx`**: Generate a formula-driven 3-year comparison workbook and verify zero formula errors.
 
 ---
@@ -528,7 +528,7 @@ For drug-development literature reviews, pharmacovigilance, and trial protocol c
 
 ## 6.3 Deterministic Verbatim Gate: `verify_citations.py`
 
-Insert [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) between model output and report rendering. Every `{claim, quote}` entry is whitespace-normalized and checked verbatim against the source filing; any hallucinated or paraphrased quote fails with exit code `2`:
+Insert [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) between model output and report rendering. Every `{claim, quote}` entry is whitespace-normalized and checked verbatim against the source filing; any hallucinated or paraphrased quote fails with exit code `2`:
 
 ```bash
 # 1. Run built-in pass/fail self-test
@@ -723,7 +723,7 @@ bpy.ops.render.render(write_still=True)
 
 ## 8.3 Parametric FreeCAD Turbine Rotor (`freecad_turbine_blade.py`)
 
-For 3D-printable and CNC-ready parts, B-Rep solids eliminate non-manifold mesh holes. The companion script [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) validates blade chord and minimum wall thickness (`>= 1.6mm`) in plain Python before exporting watertight `.step` or `.stl` via `freecadcmd`:
+For 3D-printable and CNC-ready parts, B-Rep solids eliminate non-manifold mesh holes. The companion script [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) validates blade chord and minimum wall thickness (`>= 1.6mm`) in plain Python before exporting watertight `.step` or `.stl` via `freecadcmd`:
 
 ```bash
 # 1. Pure-Python parametric geometry pre-check

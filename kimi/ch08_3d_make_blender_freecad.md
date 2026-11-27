@@ -84,7 +84,7 @@ bpy.ops.render.render(write_still=True)
 
 做工业零件或 3D 打印模型，最致命的错误是网格非流形（Non-Manifold）或壁厚太薄打印就裂。用 **FreeCAD B-Rep 实体建模** 从源头消灭破面问题。
 
-配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
+配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
 
 ```bash
 # 1. 纯 Python 预检几何约束（确保壁厚 >= 1.6mm 且叶片分布无干涉）

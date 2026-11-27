@@ -35,7 +35,7 @@ For drug-development literature reviews, pharmacovigilance, and trial protocol c
 
 ## 6.3 Deterministic Verbatim Gate: `verify_citations.py`
 
-Insert [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) between model output and report rendering. Every `{claim, quote}` entry is whitespace-normalized and checked verbatim against the source filing; any hallucinated or paraphrased quote fails with exit code `2`:
+Insert [examples/kimi-k3-kit/scripts/verify_citations.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/verify_citations.py) between model output and report rendering. Every `{claim, quote}` entry is whitespace-normalized and checked verbatim against the source filing; any hallucinated or paraphrased quote fails with exit code `2`:
 
 ```bash
 # 1. Run built-in pass/fail self-test

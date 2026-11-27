@@ -85,3 +85,11 @@
 - [Gemini Blue Book English PDF](https://book.pmer.cn/downloads/gemini_blue_book_en.pdf)
 - [Kimi Blue Book Chinese PDF](https://book.pmer.cn/downloads/kimi_blue_book_zh.pdf)
 - [Kimi Blue Book English PDF](https://book.pmer.cn/downloads/kimi_blue_book_en.pdf)
+
+## GitHub Open-Source Repositories (1 Hub + 4 Book Repos)
+
+- [Series Hub & Site Source (ai-coding-blue-books)](https://github.com/aipmer/ai-coding-blue-books)
+- [Codex Blue Book Repo (codex-blue-book)](https://github.com/aipmer/codex-blue-book)
+- [Claude Blue Book Repo (claude-blue-book)](https://github.com/aipmer/claude-blue-book)
+- [Gemini Blue Book Repo (gemini-blue-book)](https://github.com/aipmer/gemini-blue-book)
+- [Kimi Blue Book Repo (kimi-blue-book)](https://github.com/aipmer/kimi-blue-book)

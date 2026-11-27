@@ -14,7 +14,7 @@ lastUpdated: 2026-11-26
 
 - [Start Reading Ch.01](/en/claude/ch01_programmable_platform)
 - [Download English PDF](/downloads/claude_blue_book_en.pdf) · [中文版 PDF](/downloads/claude_blue_book_zh.pdf)
-- [Companion Runnable Hooks & Subagents Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)
+- [Companion Runnable Hooks & Subagents Kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)
 - [Generate `CLAUDE.md` + `Hooks` Config](/en/generator) · [Tool Comparison](/en/compare)
 
 ---

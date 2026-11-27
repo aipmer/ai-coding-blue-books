@@ -6,6 +6,15 @@
 
 ---
 
+## 2026年11月27日（GitHub 1 + 4 仓库架构拆分 Stage 1：新建总站主仓与三本独立书仓）
+
+- **1 + 4 公开仓库拓扑落地**：在 `aipmer` 下新建公开总站主仓 `ai-coding-blue-books` 以及三本独立公开书仓 `claude-blue-book`、`gemini-blue-book`、`kimi-blue-book`（配齐中英描述、Homepage 与 Topics）；保持原 `codex-blue-book`（59 Stars）在 Vercel 改绑前暂不做破坏性变更。
+- **全站 GitHub 外链精准分流**：将首页、顶栏与产品资料的 GitHub 入口指向 `aipmer/ai-coding-blue-books`；将 Claude / Gemini / Kimi 全部 28 处套件与专页链接精准分流至各自独立书仓，Codex 套件与历史 Release 继续指向 `aipmer/codex-blue-book`；升级总站 [README.md](file:///Users/hunkwu/Desktop/ai/book/README.md) 与 [public/llms.txt](file:///Users/hunkwu/Desktop/ai/book/public/llms.txt)。
+- **幂等增量分发链路**：新增 [scripts/sync_book_repos.mjs](file:///Users/hunkwu/Desktop/ai/book/scripts/sync_book_repos.mjs)（`npm run sync:repos` / `sync:repos:dry`，支持 `--only=`、自动生成各书专属双语 README 与 `CONTRIBUTING.md`、零 force-push 增量同步）及云端工作流 [.github/workflows/sync-books.yml](file:///Users/hunkwu/Desktop/ai/book/.github/workflows/sync-books.yml)（未配置 `BOOKS_SYNC_TOKEN` 时自动降级 dry-run）。
+- **交接**：Stage 1 执行中；下一步（Stage 2）需在 Vercel `codex-blue-book` 项目后台将 Git 关联从 `aipmer/codex-blue-book` 改绑为 `aipmer/ai-coding-blue-books`，确认后再执行 Stage 3 增量瘦身 `codex-blue-book`。
+
+---
+
 ## 2026年11月27日（线上走查体验精修：首页重设计、全站去 Emoji 与术语通俗化）
 
 - **首页门户重设计（[index.md](file:///Users/hunkwu/Desktop/ai/book/index.md) / [en/index.md](file:///Users/hunkwu/Desktop/ai/book/en/index.md)）**：优化主副标题为「AI 编程实战蓝皮书 / 从入门到上线的实战指南」；行动按钮精简为 3 个并调整主次顺序为「规则生成器（主按钮）」「工具对比」「GitHub 开源仓库」；生成并启用涵盖 Codex / Claude / Gemini / Kimi 四书的全新 16:9 通用封面 `series_cover_{zh,en}.jpg`；4 张书籍卡片移除版本号与易误解的“xxx 出品”表述，提炼回归各工具核心优势，并替换为 OpenAI / Anthropic Claude / Google Gemini / Kimi 品牌矢量 Logo；移除底部与卡片重复的选型总表与冗余摘要；顶部导航将「Codex 频道」改为「更多AI发现（`https://pmer.cn/ai/`）」并暂隐顶部「飞书助理」入口；页脚版权改为可点击跳转主站的 `Copyright © 2026 pmer.cn`。

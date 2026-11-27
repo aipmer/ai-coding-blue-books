@@ -14,7 +14,7 @@ lastUpdated: 2026-11-26
 
 - [Start Reading Ch.01](/en/kimi/ch01_k31_architecture_cli)
 - [Download English PDF](/downloads/kimi_blue_book_en.pdf) · [中文版 PDF](/downloads/kimi_blue_book_zh.pdf)
-- [Companion Kimi Config, Citation Verifier & FreeCAD Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/kimi-k3-kit)
+- [Companion Kimi Config, Citation Verifier & FreeCAD Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)
 - [Generate Kimi `AGENTS.md` + `config.toml`](/en/generator) · [Tool Comparison](/en/compare)
 
 ---

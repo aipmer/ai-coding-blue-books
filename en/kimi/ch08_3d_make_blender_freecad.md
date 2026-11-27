@@ -66,7 +66,7 @@ bpy.ops.render.render(write_still=True)
 
 ## 8.3 Parametric FreeCAD Turbine Rotor (`freecad_turbine_blade.py`)
 
-For 3D-printable and CNC-ready parts, B-Rep solids eliminate non-manifold mesh holes. The companion script [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/codex-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) validates blade chord and minimum wall thickness (`>= 1.6mm`) in plain Python before exporting watertight `.step` or `.stl` via `freecadcmd`:
+For 3D-printable and CNC-ready parts, B-Rep solids eliminate non-manifold mesh holes. The companion script [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) validates blade chord and minimum wall thickness (`>= 1.6mm`) in plain Python before exporting watertight `.step` or `.stl` via `freecadcmd`:
 
 ```bash
 # 1. Pure-Python parametric geometry pre-check

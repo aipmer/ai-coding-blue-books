@@ -14,7 +14,7 @@ lastUpdated: 2026-11-26
 
 - [立即从第一章开始阅读](/gemini/ch01_antigravity_gemini4)
 - [下载中文版 PDF](/downloads/gemini_blue_book_zh.pdf) · [Download English PDF](/downloads/gemini_blue_book_en.pdf)
-- [配套 Antigravity 规则与配额门禁套件](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)
+- [配套 Antigravity 规则与配额门禁套件](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)
 - [生成 Antigravity `AGENTS.md` + `.agents/rules` 项目规则](/generator) · [工具对比](/compare)
 
 ---

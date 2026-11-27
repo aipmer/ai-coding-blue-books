@@ -35,7 +35,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ##  Companion Engineering Kit
 
-*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)**: Runnable `PreToolUse` Bash danger blocker, secret-file write guard, and read-only architecture reviewer subagent.
+*   **[Claude Hooks & Subagents Kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)**: Runnable `PreToolUse` Bash danger blocker, secret-file write guard, and read-only architecture reviewer subagent.
 
 *   **[Multi-Agent Rules Generator](https://book.pmer.cn/en/generator)**: Export `CLAUDE.md`, `settings.json` Hooks, and shared `AGENTS.md` templates.
 
@@ -260,7 +260,7 @@ If a skill adds 30% token overhead without improving pass rate, trim its prose i
 # Ch.03 Deterministic Guardrails: `Hooks` & Experimental Code Mode
 
 > **The Real Problem**: Repeating "never run `rm -rf` or force push" in prompts still leaves production safety up to probability, while serial one-by-one tool calls crawl across 30-file edits.  
-> **Tangible Output & Takeaway**: Runnable starter kit [examples/claude-hooks-kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit) (`.claude/settings.json` + shell blockers) and practical v2.1.323+ Code Mode patterns.  
+> **Tangible Output & Takeaway**: Runnable starter kit [examples/claude-hooks-kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit) (`.claude/settings.json` + shell blockers) and practical v2.1.323+ Code Mode patterns.  
 > **Viral Screenshot Quote**: *"Asking an LLM nicely not to drop a table is probabilistic hope. Blocking the tool call in a `PreToolUse` Hook is deterministic engineering."*
 
 Prompt compliance is always probabilistic. Even 99.5% adherence fails once in two hundred runs—and one reckless `git reset --hard` or `.env` read costs more than a month of saved typing.

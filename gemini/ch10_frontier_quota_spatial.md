@@ -56,7 +56,7 @@ AI 编程工具链每隔几周就会推新模型与新原语。靠二手营销�
    - 模型定价、限流与退役时间：`ai.google.dev`（Gemini API 官方定价与 Changelog）
    - 平台与 `/swarm` 更新：`antigravity.google/docs/changelog.md`
    - 重大前沿发布与工程案例：X 官方账号 `@GoogleAI`、`@GoogleDeepMind` 与 Google Developers Blog
-4. **任何升级先跑回归门禁**：更新 `agy` 版本或切换默认模型 ID 后，先在测试分支跑完你的单测、视觉三视口探针与 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 成本预演，确认行为与费用双达标再切全员默认。
+4. **任何升级先跑回归门禁**：更新 `agy` 版本或切换默认模型 ID 后，先在测试分支跑完你的单测、视觉三视口探针与 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 成本预演，确认行为与费用双达标再切全员默认。
 
 ```bash
 # 每周例行环境与版本核对脚本

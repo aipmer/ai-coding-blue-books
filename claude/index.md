@@ -14,7 +14,7 @@ lastUpdated: 2026-11-26
 
 - [立即从第一章开始阅读](/claude/ch01_programmable_platform)
 - [下载中文版 PDF](/downloads/claude_blue_book_zh.pdf) · [Download English PDF](/downloads/claude_blue_book_en.pdf)
-- [配套 Hooks 与子代理可运行套件](https://github.com/aipmer/codex-blue-book/tree/main/examples/claude-hooks-kit)
+- [配套 Hooks 与子代理可运行套件](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)
 - [生成 Claude `CLAUDE.md` + `Hooks` 项目规则](/generator) · [工具对比](/compare)
 
 ---

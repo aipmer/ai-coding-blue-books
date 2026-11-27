@@ -119,7 +119,7 @@ export async function withCreditGuard<T>(
 
 ## 新手极速上手 3 步走
 
-1. **先算账再写代码**：把你打算做的多模态产品典型一次请求的图/视频时长代入 `estimateRequiredCredits` 或 [check_gemini_quota.mjs](https://github.com/aipmer/codex-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)，确认单次毛利高于 75%。
+1. **先算账再写代码**：把你打算做的多模态产品典型一次请求的图/视频时长代入 `estimateRequiredCredits` 或 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)，确认单次毛利高于 75%。
 2. **上线前打通预扣费与硬上限**：为免费体验用户设死单日上限（例如每日 3 次图片体检、不开放长视频），并给付费套餐配置清晰可见的剩余 Credits 进度条。
 3. **同步提交商店与 SEO 基建**：官网上线当天一并部署 `sitemap.xml`、`robots.txt`、`llms.txt` 与 Chrome / Workspace 商店列表，持续按周复盘搜索词与付费转化率。
 

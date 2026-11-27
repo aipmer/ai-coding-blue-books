@@ -14,7 +14,7 @@ lastUpdated: 2026-11-26
 
 - [Start Reading Ch.01](/en/gemini/ch01_antigravity_gemini4)
 - [Download English PDF](/downloads/gemini_blue_book_en.pdf) · [中文版 PDF](/downloads/gemini_blue_book_zh.pdf)
-- [Companion Antigravity Rules & Quota Kit](https://github.com/aipmer/codex-blue-book/tree/main/examples/gemini-antigravity-kit)
+- [Companion Antigravity Rules & Quota Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)
 - [Generate Antigravity Rules Now](/en/generator) · [Tool Comparison](/en/compare)
 
 ---
