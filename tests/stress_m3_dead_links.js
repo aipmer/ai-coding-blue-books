@@ -447,7 +447,7 @@ function checkMarkdownDeadLinks() {
       }
 
       // Strip anchor
-      const pathPart = url.split('#')[0];
+      const pathPart = url.split(/[?#]/)[0];
       if (!pathPart) continue;
 
       // Check path: root-relative or relative

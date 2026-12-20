@@ -26,8 +26,11 @@ describe('Tier 3 - Cross-Feature Interactions', () => {
   test('T3-02', '[F5 + F6] Rules generator supports all 4 agents, separate downloads, and anti-loop defense rules', { tier: 3, feature: 'F5,F6', milestone: 'M2,M3' }, ({ readFile }) => {
     const gen = readFile('generator.md');
     expect(gen).toContain('downloadFile');
-    expect(gen).toContain('PreToolUse');
-    expect(gen).toContain('process.exit(2)');
+    expect(gen).toContain('toolConfig(');
+    const exportsSource = readFile('.vitepress/ruleExports.ts');
+    expect(exportsSource).toContain('PreToolUse');
+    expect(exportsSource).toContain('process.exit(2)');
+    expect(exportsSource).not.toContain('danger-full-access');
     expect(gen).not.toContain('离线看护助理');
     expect(gen).toMatch(/防自旋|Anti-Loop/);
   });

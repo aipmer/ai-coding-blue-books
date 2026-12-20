@@ -1,7 +1,7 @@
 ---
 title: "Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy & Official Tracking"
 description: "Close out the four-book AI Coding Blue Books series with a practical hybrid operating model combining Codex, Claude Code, Gemini Antigravity, and Kimi Code under one AGENTS.md."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: vLLM Self-Hosting & Enterprise SaaS](/en/kimi/ch09_vllm_self_hosting_saas)
@@ -22,10 +22,12 @@ Maintain shared repository boundaries once in root **`AGENTS.md`** (native in Co
 
 | Stage | Primary Agent | Why It Wins Here |
 | :--- | :--- | :--- |
-| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.2 + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
+| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.3 Astra + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
 | **High-risk legacy refactors, deterministic CI & `/design`** | **Claude Code** (Claude 5.5 + Hooks + `/ship`) | Hard `PreToolUse` command gates, `/design` artboards, PR Steward |
 | **Multimodal apps, Workspace/Colab & visual QA** | **Gemini Antigravity** (Gemini 4 + `/swarm`) | AI Studio context handoff, Orchestrator speed, Workspace MCP & Colab Agent Extension |
-| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting | ```mermaid
+| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting |
+
+```mermaid
 flowchart LR
     Spec["Single Root AGENTS.md (Source of Truth)"]
     Spec --> S1["Prototyping & Design: Gemini AI Studio / Claude /design"]
@@ -40,7 +42,7 @@ flowchart LR
 
 1. **One writer per directory at any time**: Isolate concurrent agents via Git worktrees or mutually exclusive directory ownership.
 2. **Vendor-neutral verification scripts**: Encode tests, lint, link checks, 3-viewport probes, and citation verifiers as standard repo commands (`npm run` / `python3`) so every agent clears the same bar.
-3. **Monthly lifecycle & pricing reviews**: Track upcoming vendor deadlines—**2026-11-30** OpenAI `/v1/prompts` & Agent Builder deprecation, **2026-12-01** Gemini 4 Argon rate doubling to \$4/\$20, and **2026-12-23** GPT-5.6 Sol/Terra Codex retirement—and keep developer subscriptions strictly separated from production API keys.
+3. **Check migrations monthly.** Existing [Argon requests](https://ai.google.dev/gemini-api/docs/changelog) have routed to Carbon since December 15. Audit K3 in [Kimi Code Plan](https://www.kimi.com/code/docs/en/) separately from K2 in the [Kimi API](https://platform.moonshot.ai/docs/pricing/chat). Record the replacement model, test cases and budget.
 
 ---
 
@@ -51,7 +53,9 @@ flowchart LR
 | **Kimi / Moonshot** | `@Kimi_Moonshot` | `kimi.com` · `platform.moonshot.ai` · Hugging Face `moonshotai/` |
 | **OpenAI Codex** | `@OpenAIDevs` · `@OpenAI` | `learn.chatgpt.com/docs/changelog` · `developers.openai.com/api/docs/deprecations` |
 | **Anthropic Claude** | `@AnthropicAI` · `@claudeai` | `docs.anthropic.com` · `anthropic.com/news` |
-| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` | ---
+| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` |
+
+---
 
 ## Series Finale 3-Step Action Plan
 
@@ -67,6 +71,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | Four tools drift into four incompatible code styles | Missing shared `AGENTS.md` and automated formatting gate | Commit one root `AGENTS.md`, import it via `@AGENTS.md` in `CLAUDE.md`, and enforce formatting in CI |
 | Unattended agent triggers accidental production push or email | External side effects not separated from local sandbox work | Require explicit human confirmation before `git push`, production deploys, payments, or outbound messages |
-| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly | ---
+| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly |
+
+---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: vLLM Self-Hosting & Enterprise SaaS](/en/kimi/ch09_vllm_self_hosting_saas) | [Back to Series Portal](/en/)

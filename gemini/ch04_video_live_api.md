@@ -1,7 +1,7 @@
 ---
 title: "Ch.04 音视频理解与 Gemini Live API 实时交互应用落地"
 description: "实战用操作录屏驱动 Bug 修复与状态机逆向，使用 @google/genai 与 Gemini Live API 构建低延迟双向音视频伴侣与质检助手，落地时间戳锚定防幻觉架构。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Gemini 专页](/gemini/) | [上一章：AI Studio 无损导出 Antigravity](/gemini/ch03_ai_studio_handoff) | [下一章：Google Workspace MCP 自动化](/gemini/ch05_workspace_mcp)
@@ -105,16 +105,20 @@ diagnoseBugVideo("./bug-repro.mp4").catch(console.error);
 | **上行音频** | Raw 16-bit PCM, `16kHz`, Little-Endian, 单声道 | 前端用 `AudioWorklet` 按 100ms 切片推送，勿用主线程 `ScriptProcessorNode` |
 | **上行视频** | JPEG 抽帧，`<= 1 FPS`，长边 `768px` | 绝大多数陪练/质检场景 1 FPS 足够清晰，盲目推 15 FPS 只会爆账单与带宽 |
 | **下行音频** | Raw 16-bit PCM, `24kHz`, Little-Endian | 客户端维护抖动缓冲队列；收到 `interrupted: true` 时立即清空播放队列 |
-| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token | 下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token |
+
+下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+
+本例使用 12 月 16 日发布的 `gemini-live-1` 和 `BidiGenerateContent`。后端通过 `/v1beta/auth_tokens` 签发[短效令牌](https://ai.google.dev/gemini-api/docs/ephemeral-tokens)。Live Interactions 需要按会话签发另一类令牌，不能混用。
 
 ```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (pcm24kBase64: string) => void, onInterrupt: () => void) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -182,6 +186,8 @@ export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (
 | :--- | :--- | :--- |
 | Live API 播报像机器人慢放或尖声加速 | 把服务端返回的 `24kHz` PCM 按 `16kHz` 或 `48kHz` 喂给了 Web Audio `AudioContext` | 创建播放上下文时显式指定 `sampleRate: 24000`，上行采集单独做重采样到 `16000` |
 | 用户打断说话后，旧回答还在继续念完 | 未监听 `serverContent.interrupted` 事件，本地已排队的 `AudioBufferSourceNode` 没有立刻停止 | 收到 `interrupted` 标志时，遍历调用队列中所有待播节点的 `.stop()` 并重置播放时间戳 |
-| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 | ---
+| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 |
+
+---
 
 [返回 Gemini 专页](/gemini/) | [上一章：AI Studio 无损导出 Antigravity](/gemini/ch03_ai_studio_handoff) | [下一章：Google Workspace MCP 自动化](/gemini/ch05_workspace_mcp)

@@ -271,6 +271,8 @@ def clean_and_process_file(filepath: str, is_en: bool = False, rel_prefix: str =
     with open(filepath, "r", encoding="utf-8") as f:
         content = strip_frontmatter(f.read())
 
+    if re.search(r"^\|.*\|[ \t]*```", content, re.M):
+        raise ValueError(f"{filepath}: separate the code fence from the Markdown table")
     lines = content.splitlines()
     cleaned_lines = []
 
@@ -300,7 +302,7 @@ def clean_and_process_file(filepath: str, is_en: bool = False, rel_prefix: str =
 def build_zh() -> str:
     combined = []
     combined.append("# 《Codex 蓝皮书：从入门到架构大师》\n")
-    combined.append("**v1.5.0 · 资料核对至 2026 年 11 月 26 日**\n")
+    combined.append("**v1.5.0 · 资料更新于 2026 年 12 月 20 日**\n")
     combined.append("![Codex 实战蓝皮书](./images/cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./codex_blue_book_en.pdf) | [English Online Version](./en/ch01_mindset.md)\n")
@@ -326,7 +328,7 @@ def build_zh() -> str:
 def build_en() -> str:
     combined = []
     combined.append("# Codex Practical Blue Book: From Beginner to Architect\n")
-    combined.append("**v1.5.0 · Sources checked November 26, 2026**\n")
+    combined.append("**v1.5.0 · Updated December 20, 2026**\n")
     combined.append("![Codex Practical Blue Book](./images/cover_en.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./codex_blue_book_zh.pdf) | [中文在线版](./chapters/ch01_mindset.md)\n")
@@ -352,7 +354,7 @@ def build_en() -> str:
 def build_claude_zh() -> str:
     combined = []
     combined.append("# 《Claude 实战蓝皮书：可编程工程原语、画布协同与复杂系统重构指南》\n")
-    combined.append("**v1.0.0 · 资料核对至 2026 年 11 月 26 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
     combined.append("![Claude 实战蓝皮书封面](./images/claude_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./claude_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/claude/)\n")
@@ -378,7 +380,7 @@ def build_claude_zh() -> str:
 def build_claude_en() -> str:
     combined = []
     combined.append("# Claude Practical Blue Book: Programmable Primitives, Canvases & Legacy Governance\n")
-    combined.append("**v1.0.0 · Sources verified November 26, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
     combined.append("![Claude Practical Blue Book Cover](./images/claude_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./claude_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/claude/)\n")
@@ -404,7 +406,7 @@ def build_claude_en() -> str:
 def build_gemini_zh() -> str:
     combined = []
     combined.append("# 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》\n")
-    combined.append("**v1.0.0 · 资料核对至 2026 年 11 月 26 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
     combined.append("![Gemini 实战蓝皮书封面](./images/gemini_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./gemini_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/gemini/)\n")
@@ -430,7 +432,7 @@ def build_gemini_zh() -> str:
 def build_gemini_en() -> str:
     combined = []
     combined.append("# Gemini Practical Blue Book: Multimodal Orchestration Across the Google Stack\n")
-    combined.append("**v1.0.0 · Sources verified November 26, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
     combined.append("![Gemini Practical Blue Book Cover](./images/gemini_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./gemini_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/gemini/)\n")
@@ -456,7 +458,7 @@ def build_gemini_en() -> str:
 def build_kimi_zh() -> str:
     combined = []
     combined.append("# 《Kimi 实战蓝皮书：K3.1 全栈多智能体协作、垂直行业深水区与 PPT/3D 跃迁指南》\n")
-    combined.append("**v1.0.0 · 资料核对至 2026 年 11 月 26 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
     combined.append("![Kimi 实战蓝皮书封面](./images/kimi_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./kimi_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/kimi/)\n")
@@ -482,7 +484,7 @@ def build_kimi_zh() -> str:
 def build_kimi_en() -> str:
     combined = []
     combined.append("# Kimi Practical Blue Book: K3.1 Swarms, Regulated Verticals & Slides/3D Workflows\n")
-    combined.append("**v1.0.0 · Sources verified November 26, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
     combined.append("![Kimi Practical Blue Book Cover](./images/kimi_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./kimi_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/kimi/)\n")
@@ -508,7 +510,7 @@ def build_kimi_en() -> str:
 def build_llms_corpora(codex_zh: str, codex_en: str, claude_zh: str, claude_en: str, gemini_zh: str, gemini_en: str, kimi_zh: str, kimi_en: str) -> None:
     os.makedirs(public_dir, exist_ok=True)
     codex_corpus = (
-        "# Codex Blue Book Plain-Markdown Corpus (v1.5.0 · Verified 2026-11-26)\n"
+        "# Codex Blue Book Plain-Markdown Corpus (v1.5.0 · Updated 2026-12-20)\n"
         "Source: https://book.pmer.cn/codex/\n\n"
         "## English Edition\n\n"
         + codex_en
@@ -519,7 +521,7 @@ def build_llms_corpora(codex_zh: str, codex_en: str, claude_zh: str, claude_en: 
         f.write(codex_corpus)
 
     claude_corpus = (
-        "# Claude Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)\n"
+        "# Claude Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)\n"
         "Source: https://book.pmer.cn/claude/\n\n"
         "## English Edition\n\n"
         + claude_en
@@ -530,7 +532,7 @@ def build_llms_corpora(codex_zh: str, codex_en: str, claude_zh: str, claude_en: 
         f.write(claude_corpus)
 
     gemini_corpus = (
-        "# Gemini Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)\n"
+        "# Gemini Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)\n"
         "Source: https://book.pmer.cn/gemini/\n\n"
         "## English Edition\n\n"
         + gemini_en
@@ -541,7 +543,7 @@ def build_llms_corpora(codex_zh: str, codex_en: str, claude_zh: str, claude_en: 
         f.write(gemini_corpus)
 
     kimi_corpus = (
-        "# Kimi Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)\n"
+        "# Kimi Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)\n"
         "Source: https://book.pmer.cn/kimi/\n\n"
         "## English Edition\n\n"
         + kimi_en
@@ -552,13 +554,13 @@ def build_llms_corpora(codex_zh: str, codex_en: str, claude_zh: str, claude_en: 
         f.write(kimi_corpus)
 
     extras = []
-    for rel in ["compare.md", "en/compare.md", "codex/index.md", "en/codex/index.md", "claude/index.md", "en/claude/index.md", "gemini/index.md", "en/gemini/index.md", "kimi/index.md", "en/kimi/index.md"]:
+    for rel in ["updates.md", "en/updates.md", "compare.md", "en/compare.md", "codex/index.md", "en/codex/index.md", "claude/index.md", "en/claude/index.md", "gemini/index.md", "en/gemini/index.md", "kimi/index.md", "en/kimi/index.md"]:
         full = os.path.join(workspace, rel)
         if os.path.exists(full):
             extras.append(f"<!-- source: https://book.pmer.cn/{rel} -->\n" + strip_frontmatter(open(full, encoding="utf-8").read()).strip())
 
     full_corpus = (
-        "# AI Coding Blue Books Series — Full Plain-Markdown Corpus (Verified 2026-11-26)\n"
+        "# AI Coding Blue Books Series — Full Plain-Markdown Corpus (Updated 2026-12-20)\n"
         "Canonical Site: https://book.pmer.cn/\n\n"
         + "\n\n---\n\n".join(extras)
         + "\n\n---\n\n"

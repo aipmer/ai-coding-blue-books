@@ -1,10 +1,11 @@
+import { translatedSection } from './reading'
 import { computed } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { useData } from 'vitepress'
 
 // Chapters and series pages map cleanly between root (zh-CN) and /en/ (en-US).
 export function useLangs({ correspondingLink = false } = {}) {
   const { site, localeIndex, page, theme } = useData()
-  const route = useRoute()
+
   const currentLang = computed(() => {
     const current = site.value.locales[localeIndex.value]
     return { label: current?.label, link: current?.link || (localeIndex.value === 'root' ? '/' : `/${localeIndex.value}/`) }
@@ -25,7 +26,7 @@ export function useLangs({ correspondingLink = false } = {}) {
         else if (source.startsWith('en/')) link = `/${clean.slice('en/'.length)}`
       }
     }
-    return { text: value.label, link: link + (route.path.includes('#') ? route.path.slice(route.path.indexOf('#')) : '') }
+    return { text: value.label, link: link + (correspondingLink ? translatedSection.value : '') }
   }))
   return { currentLang, localeLinks }
 }

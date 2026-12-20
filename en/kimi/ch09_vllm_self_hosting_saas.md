@@ -1,7 +1,7 @@
 ---
 title: "Ch.09 Enterprise Self-Hosting with vLLM / SGLang & Vertical Agent SaaS"
 description: "Deploy open-weight Kimi K3.1 Pro and K2.5 clusters offline with vLLM/SGLang for banks, law firms, and hospitals, and monetize end-to-end audit + spreadsheet + .pptx vertical workspaces."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)
@@ -22,7 +22,9 @@ lastUpdated: 2026-11-26
 | :--- | :--- | :--- | :--- |
 | **Large bank / enterprise platform** | **Kimi K3.1 Pro** (~2.8T MoE FP8) | Multi-node H200 / B200 + **vLLM / SGLang** (TP + EP + Prefix Caching) | Firm-wide research, 1M compliance audits, internal coding hub |
 | **Mid-size law firm / hospital / R&D lab** | **Kimi K2.5** (or fine-tuned domain variant) | Single-node 8×H100 / H20 + **SGLang / vLLM** | Contract review, clinical extraction, private knowledge base |
-| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows | > **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
+| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows |
+
+> **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
 
 Launch an internal OpenAI-compatible gateway with prefix caching and tool parsing enabled (adjust `--tensor-parallel-size` and parser flags to match your cluster and vLLM version):
 
@@ -40,15 +42,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-Point Kimi Code CLI at the private gateway via `~/.kimi-code/config.toml`—zero application rewrites:
+This [provider and model configuration](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html) matches the local service above. Check the served model name, context limit and endpoint before switching to a remote gateway.
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -81,6 +88,8 @@ Charge **per diligence case or per seat (\$299–\$2,000/mo or annual on-prem li
 | :--- | :--- | :--- |
 | Immediate GPU OOM when enabling 1M context | KV cache allocation exceeds VRAM under high concurrency | Start with `--max-model-len 262144`, enable FP8 KV cache + `--gpu-memory-utilization 0.90`, and scale with telemetry |
 | Air-gapped security scanner flags outbound HTTPS calls | Container tried to fetch tokenizer files from Hugging Face Hub at boot | Pre-stage full weights and tokenizer locally and run with `HF_HUB_OFFLINE=1` |
-| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` | ---
+| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` |
+
+---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)

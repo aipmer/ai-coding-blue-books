@@ -1,7 +1,7 @@
 ---
 title: "Ch.01 3 万亿参数开源新纪元：Kimi K3 / K3.1 Pro 架构与选型心智"
 description: "深度解析 Kimi K3.1 Pro 2.8T MoE（104B 激活）、Gated DSA 百万稀疏注意力与 MoonViT-V2 视觉基座，对比 K3 与 K2.5 成本账本，快速部署 Kimi Code CLI 与 kimi web。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Kimi 专页](/kimi/) | [下一章：全协议互联、kimi acp 与多源容灾](/kimi/ch02_acp_config_failover)
@@ -10,7 +10,7 @@ lastUpdated: 2026-11-26
 
 > **本章解决的工程麻烦**：很多人把 Kimi 当成单纯的“网页长文档问答工具”，既没意识到 **Kimi K3.1 Pro** 已经开源权重且 API 成本只有同类旗舰的几分之一，也没用上 TypeScript 重写后的 **Kimi Code CLI** 与本地可视化会话台 `kimi web`。
 >
-> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 11 月 26 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
+> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 12 月 20 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
 >
 > **一句话结论**：Kimi 最大的护城河在于把 2.8T 级开源权重、90% 缓存折扣的百万上下文、跨 IDE 协议（ACP）和原生 PPT/3D 交付压进了同一套低成本工程栈。
 
@@ -30,38 +30,27 @@ lastUpdated: 2026-11-26
 
 ---
 
-## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-11-26 核对）
+## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-12-20 核对）
 
 | 模型 / 档位 | 架构与授权状态 | 标准输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 最佳适用场景 |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | **`kimi-k3.1-pro`** | ~2.8T MoE（104B 激活），1M 窗口，**开源权重** | **\$2.00** | **\$0.20**（90% 折扣） | **\$10.00** | 全栈编码、多智能体协作、金融建模、3D 空间编码默认主力 |
-| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | ~\$4.00 | 缓存优惠 | ~\$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
+| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | \$4.00 | \$0.20 | \$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
 | `kimi-k3`（前代基准） | 1M 窗口，开源权重 | \$3.00 | \$0.30 | \$15.00 | 特定法条精确召回与既有评测基线对照（注意 K3.1 Pro 反而更便宜且更强） |
-| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 | > **选型重点**：如果团队还在旧脚本里调用 `kimi-k3`（\$3/\$15），立即评估迁移至 **`kimi-k3.1-pro`（\$2/\$10，缓存读 \$0.20）**——单价直降三分之一，同时长上下文稀疏注意力和编码/3D 能力显著增强。并且 K3.1 Pro 已在 Hugging Face 公开开源权重（带商用分级署名条款），允许金融、律所和医院在离线内网自建集群。
+| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 |
 
 ---
 
-## 1.3 一键部署 Kimi Code CLI：`kimi` 终端与 `kimi web` 双形态
+## 1.3 Kimi Code CLI 的安装与模型选择
 
-2026 年的 **Kimi Code CLI** 已完成从早期 Python 版本到 **TypeScript 原生重构**，冷启动速度、流式渲染与子代理隔离能力全面升级，支持三种工作形态：
-- **`kimi`**：目录级终端交互 TUI，直接读写代码、执行 Shell、挂载 MCP 并调用内置子代理；
-- **`kimi web`**：在本地起一个轻量 Web 会话工作台，方便带代码高亮、Diff 审阅和历史会话筛选的可视化操作；
-- **`kimi acp`**：Agent Client Protocol 服务端模式，让 Zed、JetBrains 等外部编辑器直接把 Kimi 当成原生后端引擎（第 2 章详拆）。
+[Kimi Code Plan](https://www.kimi.com/code/docs/) 即将下线 `k3` 和 `k3-256k`。进入 `/model` 检查当前账号能否选择 `k3.1-pro`。该型号要求开启思考，最高 1M 上下文取决于套餐。连接[国际版 API](https://platform.kimi.ai/) 时模型 ID 为 `kimi-k3.1-pro`，价格按美元计。另请排查 [K2 系列 API 迁移](https://platform.moonshot.ai/docs/pricing/chat)，官方计划在 12 月底下线该系列。
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) 会自动应用新增或更新的 MCP 服务配置。长任务中输入 `/compact` 会在本轮结束后压缩上下文。首次运行按提示登录，从测试项目目录启动计划模式。
 
 ```bash
-# 1. 全局安装最新 TypeScript 版 Kimi Code CLI（Node.js >= 20）
-npm install -g @moonshot-ai/kimi-code
-
-# 2. 配置 API Key（写入本机受控环境，切勿提交到仓库）
-export MOONSHOT_API_KEY="sk-your-moonshot-key"
-
-# 3. 核验版本并进入当前项目根目录启动交互式指挥舱
+npm install -g @moonshot-ai/kimi-code@2.10.1
 kimi --version
-cd /path/to/your-repo
-kimi
-
-# 4. 或者启动本地浏览器可视化工作台（自动绑定本机回环地址）
-kimi web --port 4310
+kimi --plan
 ```
 
 ---
@@ -70,7 +59,7 @@ kimi web --port 4310
 
 1. **装好 CLI 并测通密钥**：运行 `kimi --version`，在任意测试仓库执行一次只读诊断，确认 API 响应与缓存命中正常。
 2. **体验 `kimi web` 可视化面板**：运行 `kimi web`，在浏览器中对比多个会话分支的 Diff 视图与工具调用轨迹，感受它与纯黑框终端的差异。
-3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
+3. 参考[权限配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)，将所需字段合并到已有文件，保留登录信息与模型别名。
 
 ---
 
@@ -80,6 +69,8 @@ kimi web --port 4310
 | :--- | :--- | :--- |
 | 终端运行 `kimi` 报缺少 Python 依赖或版本过旧 | 机器上残留了早期 Python 版 `kimi-cli`，PATH 优先级盖过了新版 TypeScript CLI | 执行 `which -a kimi` 排查冲突路径，卸载旧 pip 包后保留新版 `npm` / 官方二进制安装路径 |
 | 多轮长仓库对话费用高于预期，没有享受到 \$0.20 缓存价 | 每次提问都在系统提示词开头插入了动态时间戳或随机 UUID，导致前缀缓存全部失效 | 保持 `AGENTS.md` 与静态参考文档位于提示词最前方且内容稳定，仅把变化问题放在末尾 |
-| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） | ---
+| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） |
+
+---
 
 [返回 Kimi 专页](/kimi/) | [下一章：全协议互联、kimi acp 与多源容灾](/kimi/ch02_acp_config_failover)

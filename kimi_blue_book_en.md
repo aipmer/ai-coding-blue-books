@@ -1,6 +1,6 @@
 # Kimi Practical Blue Book: K3.1 Swarms, Regulated Verticals & Slides/3D Workflows
 
-**v1.0.0 · Sources verified November 26, 2026**
+**v1.0.0 · Updated December 20, 2026**
 
 ![Kimi Practical Blue Book Cover](./images/kimi_cover.jpg)
 
@@ -45,7 +45,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 > **Engineering pain solved**: Treating Kimi as a consumer web chat tool misses its real engineering leverage—an open-weight ~2.8T MoE model priced at \$2/\$10 (\$0.20 cached) paired with a fast TypeScript **Kimi Code CLI** (`kimi` / `kimi web` / `kimi acp`).
 >
-> **What you ship**: A verified November 26, 2026 architecture and pricing ledger comparing `kimi-k3.1-pro`, `kimi-k3`, and `kimi-k2.5`, plus a working local `kimi` TUI and `kimi web` setup.
+> **What you ship**: A verified December 20, 2026 architecture and pricing ledger comparing `kimi-k3.1-pro`, `kimi-k3`, and `kimi-k2.5`, plus a working local `kimi` TUI and `kimi web` setup.
 >
 > **Bottom line**: Kimi pairs flagship open weights, 90%-discounted 1M-token caching, cross-IDE ACP, and native Slides/3D pipelines inside one cost-efficient stack.
 
@@ -59,35 +59,27 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ---
 
-## 1.2 Generation & Pricing Ledger (Verified November 26, 2026)
+## 1.2 Generation & Pricing Ledger (Verified December 20, 2026)
 
 | Model / Tier | Architecture & Weights | Input (/1M) | Cached Read (/1M) | Output (/1M) | Best Engineering Fit |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | **`kimi-k3.1-pro`** | ~2.8T MoE (104B active), 1M context, **Open Weights** | **\$2.00** | **\$0.20** (90% off) | **\$10.00** | Default for coding, `/swarm`, finance/legal audits, and 3D spatial coding |
-| `kimi-k3.1-pro-highspeed` | Low-latency tier | ~\$4.00 | Discounted | ~\$20.00 | Latency-critical interactive coding and live demos |
+| `kimi-k3.1-pro-highspeed` | Low-latency tier | \$4.00 | \$0.20 | \$20.00 | Latency-critical interactive coding and live demos |
 | `kimi-k3` (predecessor) | 1M context, Open Weights | \$3.00 | \$0.30 | \$15.00 | Legacy benchmark comparisons and narrow exact-recall pipelines |
-| `kimi-k2.5` | Lighter open weights | Lower GPU floor | Supported | Self-hosted | Department-scale offline clusters and domain LoRA fine-tuning | > **Immediate savings**: Any pipeline still pinned to `kimi-k3` (\$3/\$15) should evaluate upgrading to `kimi-k3.1-pro` (\$2/\$10, \$0.20 cached)—cutting cost by a third while upgrading sparse attention and coding/spatial capability.
+| `kimi-k2.5` | Lighter open weights | Lower GPU floor | Supported | Self-hosted | Department-scale offline clusters and domain LoRA fine-tuning |
 
 ---
 
-## 1.3 Installing TypeScript Kimi Code CLI (`kimi` & `kimi web`)
+## 1.3 Install Kimi Code CLI and choose a model
 
-Rewritten in TypeScript for fast startup and isolated subagent orchestration, **Kimi Code** runs in three modes—interactive terminal (`kimi`), local browser dashboard (`kimi web`), and editor protocol daemon (`kimi acp`):
+[Kimi Code Plan](https://www.kimi.com/code/docs/en/) is retiring `k3` and `k3-256k`. Check `/model` for `k3.1-pro`. Thinking is required and the 1M context limit depends on your plan. The [international API](https://platform.kimi.ai/) uses `kimi-k3.1-pro` and bills in USD. Check [K2 API usage](https://platform.moonshot.ai/docs/pricing/chat) separately ahead of the planned end-of-December retirement.
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) applies MCP server changes automatically. Sending `/compact` during a reply schedules compaction after the current turn. Sign in when prompted and start in Plan mode from a test repository.
 
 ```bash
-# 1. Install TypeScript Kimi Code CLI (Node.js >= 20)
-npm install -g @moonshot-ai/kimi-code
-
-# 2. Export API key from your local secrets environment
-export MOONSHOT_API_KEY="sk-your-moonshot-key"
-
-# 3. Verify installation and launch in a repository root
+npm install -g @moonshot-ai/kimi-code@2.10.1
 kimi --version
-cd /path/to/your-repo
-kimi
-
-# 4. Or launch the local visual session dashboard (loopback only)
-kimi web --port 4310
+kimi --plan
 ```
 
 ---
@@ -96,7 +88,7 @@ kimi web --port 4310
 
 1. **Verify CLI & caching**: Run `kimi --version` and execute one read-only architecture summary in a test repo.
 2. **Try `kimi web`**: Launch `kimi web` to inspect side-by-side diffs and tool timelines in your browser.
-3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
+3. Merge the [permission settings](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) into the current file, keeping the login and model aliases intact.
 
 ---
 
@@ -106,7 +98,9 @@ kimi web --port 4310
 | :--- | :--- | :--- |
 | `kimi` throws Python traceback or lacks `acp` subcommand | Legacy Python `kimi-cli` precedes TypeScript CLI in `PATH` | Run `which -a kimi`, uninstall the legacy pip binary, and keep the npm/official TS binary |
 | Multi-turn bill misses the \$0.20 cached read tier | Dynamic timestamps or random IDs injected at the top of system prompts bust prefix cache | Keep static `AGENTS.md` and reference docs at the prompt prefix; append dynamic queries at the end |
-| `kimi web` unreachable from another device | Binds to `127.0.0.1` by default for safety | Never expose `0.0.0.0` directly; tunnel securely via `ssh -L 4310:127.0.0.1:4310` | ---
+| `kimi web` unreachable from another device | Binds to `127.0.0.1` by default for safety | Never expose `0.0.0.0` directly; tunnel securely via `ssh -L 4310:127.0.0.1:4310` |
+
+---
 
 ---
 
@@ -122,40 +116,14 @@ kimi web --port 4310
 
 ## 2.1 `~/.kimi-code/config.toml` & Shared `AGENTS.md`
 
-Kimi Code separates runtime behavior (`~/.kimi-code/config.toml`) from UI styling (`~/.kimi-code/tui.toml`) and reads root `AGENTS.md` natively—zero duplicate rule files alongside Codex or Antigravity:
+Keep project instructions in `AGENTS.md`. Merge these top-level fields into `~/.kimi-code/config.toml` before any table headers. Preserve the provider and model aliases created when signing in.
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-Keep `approval_mode = "always_ask"` on local workspaces; pass `--auto` only inside isolated containers or disposable Git worktrees.
+The [configuration reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) limits `default_plan_mode` to new interactive sessions. Use `kimi --plan` for one session. [Non-interactive calls](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) with `kimi -p` ignore this default. For reviews that prohibit commands, add a Bash denial in `[[permission.rules]]` and check the other tool permissions.
 
 ---
 
@@ -212,7 +180,9 @@ In **JetBrains IDEs**, add a Custom ACP Agent pointing to `kimi` with argument `
 | :--- | :--- | :--- |
 | `kimi acp` exits immediately inside Zed/JetBrains | GUI app did not inherit `.zshrc` `PATH` or `MOONSHOT_API_KEY` | Set the absolute path from `which kimi` in editor ACP settings and pass env vars explicitly |
 | Figma MCP hangs on startup | `FIGMA_API_KEY` missing or first `npx` fetch blocked by proxy | Pre-warm with `npx -y figma-developer-mcp --help` in terminal, then re-test via `/mcp-config` |
-| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary | ---
+| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary |
+
+---
 
 ---
 
@@ -232,7 +202,9 @@ In **JetBrains IDEs**, add a Custom ACP Agent pointing to `kimi` with argument `
 | :--- | :--- | :--- | :--- |
 | **`explore`** | Read-only | Symbol map, dependency graph, blast radius | Absorbs raw search noise; returns a concise 1-page map |
 | **`plan`** | Zero writes | Phased rollout plan, disjoint directory slices, test commands | Surfaces architectural conflicts before touching source files |
-| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter | ```mermaid
+| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter |
+
+```mermaid
 flowchart LR
     Req["Large Refactor Goal"] --> Exp["explore (Read-only repo scan)"]
     Exp -->|"Compact dependency map"| Plan["plan (Disjoint slices + assertions)"]
@@ -249,7 +221,7 @@ flowchart LR
 
 ## 3.2 Throttled `/swarm` Execution & Cached-Prefix Economics
 
-Cap parallel workers explicitly to avoid `429` storms while keeping all workers hitting the same **\$0.20/1M cached prefix** (`AGENTS.md` + frozen shared interfaces):
+The [environment variable reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html) limits this cap to the initial ramp. It does not enforce requests or tokens per minute. On a 429, reduce the batch size and wait for the rate limit to reset.
 
 ```bash
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
@@ -268,9 +240,9 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 Three-Strike Loop Protection
 
-Enforce three guardrails in `AGENTS.md` and `config.toml`:
+Write these review rules in `AGENTS.md`. For a hard retry limit, also enforce the cap in CI.
 1. State root-cause hypothesis before every retry;
-2. Hard-stop after `max_retries_per_error = 3` on the same failure;
+2. Stop after three attempts at the same failure.
 3. Forbid `@ts-ignore`, `.skip()`, or `|| true` workarounds to fake green CI.
 
 ---
@@ -289,7 +261,9 @@ Enforce three guardrails in `AGENTS.md` and `config.toml`:
 | :--- | :--- | :--- |
 | Swarm workers flood `429 Too Many Requests` | Uncapped concurrency exceeds account RPM/TPM | Set `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` or `3` and batch slices |
 | Worker deletes failing unit tests to pass | Test diff not audited and weakening assertions not explicitly forbidden | Audit `git diff -- '*.test.*' '*.spec.*'` and reject skipped assertions |
-| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` | ---
+| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` |
+
+---
 
 ---
 
@@ -774,7 +748,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
 | :--- | :--- | :--- | :--- |
 | **Large bank / enterprise platform** | **Kimi K3.1 Pro** (~2.8T MoE FP8) | Multi-node H200 / B200 + **vLLM / SGLang** (TP + EP + Prefix Caching) | Firm-wide research, 1M compliance audits, internal coding hub |
 | **Mid-size law firm / hospital / R&D lab** | **Kimi K2.5** (or fine-tuned domain variant) | Single-node 8×H100 / H20 + **SGLang / vLLM** | Contract review, clinical extraction, private knowledge base |
-| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows | > **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
+| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows |
+
+> **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
 
 Launch an internal OpenAI-compatible gateway with prefix caching and tool parsing enabled (adjust `--tensor-parallel-size` and parser flags to match your cluster and vLLM version):
 
@@ -792,15 +768,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-Point Kimi Code CLI at the private gateway via `~/.kimi-code/config.toml`—zero application rewrites:
+This [provider and model configuration](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html) matches the local service above. Check the served model name, context limit and endpoint before switching to a remote gateway.
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -833,7 +814,9 @@ Charge **per diligence case or per seat (\$299–\$2,000/mo or annual on-prem li
 | :--- | :--- | :--- |
 | Immediate GPU OOM when enabling 1M context | KV cache allocation exceeds VRAM under high concurrency | Start with `--max-model-len 262144`, enable FP8 KV cache + `--gpu-memory-utilization 0.90`, and scale with telemetry |
 | Air-gapped security scanner flags outbound HTTPS calls | Container tried to fetch tokenizer files from Hugging Face Hub at boot | Pre-stage full weights and tokenizer locally and run with `HF_HUB_OFFLINE=1` |
-| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` | ---
+| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` |
+
+---
 
 ---
 
@@ -853,10 +836,12 @@ Maintain shared repository boundaries once in root **`AGENTS.md`** (native in Co
 
 | Stage | Primary Agent | Why It Wins Here |
 | :--- | :--- | :--- |
-| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.2 + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
+| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.3 Astra + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
 | **High-risk legacy refactors, deterministic CI & `/design`** | **Claude Code** (Claude 5.5 + Hooks + `/ship`) | Hard `PreToolUse` command gates, `/design` artboards, PR Steward |
 | **Multimodal apps, Workspace/Colab & visual QA** | **Gemini Antigravity** (Gemini 4 + `/swarm`) | AI Studio context handoff, Orchestrator speed, Workspace MCP & Colab Agent Extension |
-| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting | ```mermaid
+| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting |
+
+```mermaid
 flowchart LR
     Spec["Single Root AGENTS.md (Source of Truth)"]
     Spec --> S1["Prototyping & Design: Gemini AI Studio / Claude /design"]
@@ -871,7 +856,7 @@ flowchart LR
 
 1. **One writer per directory at any time**: Isolate concurrent agents via Git worktrees or mutually exclusive directory ownership.
 2. **Vendor-neutral verification scripts**: Encode tests, lint, link checks, 3-viewport probes, and citation verifiers as standard repo commands (`npm run` / `python3`) so every agent clears the same bar.
-3. **Monthly lifecycle & pricing reviews**: Track upcoming vendor deadlines—**2026-11-30** OpenAI `/v1/prompts` & Agent Builder deprecation, **2026-12-01** Gemini 4 Argon rate doubling to \$4/\$20, and **2026-12-23** GPT-5.6 Sol/Terra Codex retirement—and keep developer subscriptions strictly separated from production API keys.
+3. **Check migrations monthly.** Existing [Argon requests](https://ai.google.dev/gemini-api/docs/changelog) have routed to Carbon since December 15. Audit K3 in [Kimi Code Plan](https://www.kimi.com/code/docs/en/) separately from K2 in the [Kimi API](https://platform.moonshot.ai/docs/pricing/chat). Record the replacement model, test cases and budget.
 
 ---
 
@@ -882,7 +867,9 @@ flowchart LR
 | **Kimi / Moonshot** | `@Kimi_Moonshot` | `kimi.com` · `platform.moonshot.ai` · Hugging Face `moonshotai/` |
 | **OpenAI Codex** | `@OpenAIDevs` · `@OpenAI` | `learn.chatgpt.com/docs/changelog` · `developers.openai.com/api/docs/deprecations` |
 | **Anthropic Claude** | `@AnthropicAI` · `@claudeai` | `docs.anthropic.com` · `anthropic.com/news` |
-| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` | ---
+| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` |
+
+---
 
 ## Series Finale 3-Step Action Plan
 
@@ -898,6 +885,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | Four tools drift into four incompatible code styles | Missing shared `AGENTS.md` and automated formatting gate | Commit one root `AGENTS.md`, import it via `@AGENTS.md` in `CLAUDE.md`, and enforce formatting in CI |
 | Unattended agent triggers accidental production push or email | External side effects not separated from local sandbox work | Require explicit human confirmation before `git push`, production deploys, payments, or outbound messages |
-| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly | ---
+| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly |
+
+---
 
 ---

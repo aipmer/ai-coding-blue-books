@@ -1,7 +1,7 @@
 ---
 title: "Ch.03 Tiered Subagents (explore / plan / coder) & /swarm Parallel Refactors"
 description: "Separate read-only exploration, zero-side-effect planning, and isolated coding in Kimi Code, throttle /swarm concurrency with KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY, and stop retry loops."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: config.toml & kimi acp](/en/kimi/ch02_acp_config_failover) | [Next: MoonViT-V2 & Figma MCP](/en/kimi/ch04_moonvit_video_figma)
@@ -22,7 +22,9 @@ lastUpdated: 2026-11-26
 | :--- | :--- | :--- | :--- |
 | **`explore`** | Read-only | Symbol map, dependency graph, blast radius | Absorbs raw search noise; returns a concise 1-page map |
 | **`plan`** | Zero writes | Phased rollout plan, disjoint directory slices, test commands | Surfaces architectural conflicts before touching source files |
-| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter | ```mermaid
+| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter |
+
+```mermaid
 flowchart LR
     Req["Large Refactor Goal"] --> Exp["explore (Read-only repo scan)"]
     Exp -->|"Compact dependency map"| Plan["plan (Disjoint slices + assertions)"]
@@ -39,7 +41,7 @@ flowchart LR
 
 ## 3.2 Throttled `/swarm` Execution & Cached-Prefix Economics
 
-Cap parallel workers explicitly to avoid `429` storms while keeping all workers hitting the same **\$0.20/1M cached prefix** (`AGENTS.md` + frozen shared interfaces):
+The [environment variable reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html) limits this cap to the initial ramp. It does not enforce requests or tokens per minute. On a 429, reduce the batch size and wait for the rate limit to reset.
 
 ```bash
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
@@ -58,9 +60,9 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 Three-Strike Loop Protection
 
-Enforce three guardrails in `AGENTS.md` and `config.toml`:
+Write these review rules in `AGENTS.md`. For a hard retry limit, also enforce the cap in CI.
 1. State root-cause hypothesis before every retry;
-2. Hard-stop after `max_retries_per_error = 3` on the same failure;
+2. Stop after three attempts at the same failure.
 3. Forbid `@ts-ignore`, `.skip()`, or `|| true` workarounds to fake green CI.
 
 ---
@@ -79,6 +81,8 @@ Enforce three guardrails in `AGENTS.md` and `config.toml`:
 | :--- | :--- | :--- |
 | Swarm workers flood `429 Too Many Requests` | Uncapped concurrency exceeds account RPM/TPM | Set `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` or `3` and batch slices |
 | Worker deletes failing unit tests to pass | Test diff not audited and weakening assertions not explicitly forbidden | Audit `git diff -- '*.test.*' '*.spec.*'` and reject skipped assertions |
-| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` | ---
+| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` |
+
+---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: config.toml & kimi acp](/en/kimi/ch02_acp_config_failover) | [Next: MoonViT-V2 & Figma MCP](/en/kimi/ch04_moonvit_video_figma)

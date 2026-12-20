@@ -1,46 +1,126 @@
-# AI Coding Blue Books Series — Full Plain-Markdown Corpus (Verified 2026-11-26)
+# AI Coding Blue Books Series — Full Plain-Markdown Corpus (Updated 2026-12-20)
 Canonical Site: https://book.pmer.cn/
 
-<!-- source: https://book.pmer.cn/compare.md -->
-# 2026 AI 编程智能体横向选型：Codex vs Claude Code vs Gemini Antigravity vs Kimi Code
+<!-- source: https://book.pmer.cn/updates.md -->
+# 最近更新
 
-> **核心结论（核对日期：2026 年 11 月 26 日）**：没有单一工具通吃所有场景。**深度推理、科研计算、复杂后端与运维排错及 0 到 1 交付**首选 **Codex**；**需求沟通、方案规划、系统架构、高质量前端与大型老代码重构**首选 **Claude Code**；**多模态视觉调试、方案双审、数据洞察与 Google 办公/Colab 联动**首选 **Gemini Antigravity**；**百万字中文与专业文档深读、开源私有化部署、跨 IDE 与高并发 Agent 协作**首选 **Kimi Code + K3.1 Pro**。
+日期记录蓝皮书的修订时间。工具版本以对应章节核对时的资料为准。
+
+## 2026 年 12 月 20 日
+
+### Codex {#codex}
+
+使用 CLI 0.179.0 的读者可以先按[第 2 章核对安装与登录](/chapters/ch02_setup)，再按[第 13 章检查模型迁移](/chapters/ch13_2026_frontier)。升级前用 `/model` 查看当前账号可选的模型，尤其是团队脚本中写死了模型名的项目。
+
+### Claude Code {#claude}
+
+[第 1 章补充了 2.1.353 的 JSON 输出示例](/claude/ch01_programmable_platform)。如果脚本只汇总最终答复，请读取 `result`，避免把后台任务的 `earlier_results` 重复写入报告。
+
+### Gemini 与 Antigravity {#gemini}
+
+[第 1 章更新了 Antigravity 2.42.0 的浏览器操作](/gemini/ch01_antigravity_gemini4)。按量调用 Gemini API 的项目，可在[第 10 章](/gemini/ch10_frontier_quota_spatial)核对模型名称和预算示例，分别计算订阅配额与 API 费用。英文版第 4 章也修复了代码块后的正文显示。
+
+### Kimi Code {#kimi}
+
+[第 1 章更新了 CLI 2.10.1 的 MCP 配置与上下文压缩说明](/kimi/ch01_k31_architecture_cli)。修复了[第 3 章的子代理示例](/kimi/ch03_subagents_swarm)和[第 10 章的协作流程](/kimi/ch10_four_agent_hybrid_frontier)中代码块吞掉后续小节的问题。
+
+### 阅读与工具
+
+- [规则生成器](/generator)会在当前浏览器记住项目设置。严格只读模式改为提供人工验收步骤，空白项目名无法导出。
+- 首页可以继续上次阅读，切换语言时会定位到对应小节。章节时长只估算阅读正文和浏览代码所需的时间，实际操作另计。
+- [工具对比表](/compare)在小屏横向滚动时保留左侧维度，方便逐项比较。
+
+## 2026 年 11 月 27 日
+
+四本书都有了独立的 GitHub 仓库。可从 [Codex](/codex/)、[Claude](/claude/)、[Gemini](/gemini/) 和 [Kimi](/kimi/) 的书籍首页查找目录与配套资源。
 
 ---
 
-## 一、核心能力与 2026 年 11 月最新基线总表
+<!-- source: https://book.pmer.cn/en/updates.md -->
+# Recent updates
+
+Dates refer to revisions of the guides. Tool versions reflect the documentation reviewed for each revision.
+
+## December 20, 2026
+
+### Codex {#codex}
+
+For CLI 0.179.0, [check installation and sign-in in Chapter 2](/en/ch02_setup), then [review model migrations in Chapter 13](/en/ch13_2026_frontier). If your scripts pin a model, check availability with `/model` before upgrading.
+
+### Claude Code {#claude}
+
+[Chapter 1 covers JSON output in 2.1.353](/en/claude/ch01_programmable_platform). Scripts that need only the final reply should read `result` to avoid counting background task responses in `earlier_results` twice.
+
+### Gemini and Antigravity {#gemini}
+
+[Chapter 1 covers browser interactions in Antigravity 2.42.0](/en/gemini/ch01_antigravity_gemini4). For metered Gemini API calls, [review the model names and budget examples in Chapter 10](/en/gemini/ch10_frontier_quota_spatial) and track subscription quotas separately. Chapter 4 now renders the text following its code example correctly.
+
+### Kimi Code {#kimi}
+
+[Chapter 1 covers MCP configuration and context compaction in CLI 2.10.1](/en/kimi/ch01_k31_architecture_cli). Fixed code fences that hid later sections in the [Chapter 3 subagent example](/en/kimi/ch03_subagents_swarm) and [Chapter 10 workflow](/en/kimi/ch10_four_agent_hybrid_frontier).
+
+### Reading and tools
+
+- The [rules generator](/en/generator) remembers settings in this browser. Strict read-only mode provides manual checks. Exports require a project name.
+- Resume reading from the homepage or switch languages at the corresponding section. Reading estimates include scanning code and exclude hands-on work.
+- The [comparison table](/en/compare) keeps row labels visible as you scroll sideways on small screens.
+
+## November 27, 2026
+
+Each book now has a dedicated GitHub repository. Find chapters and resources on the [Codex](/en/codex/), [Claude](/en/claude/), [Gemini](/en/gemini/), and [Kimi](/en/kimi/) homepages.
+
+---
+
+<!-- source: https://book.pmer.cn/compare.md -->
+# AI 编程工具对比：Codex vs Claude Code vs Gemini Antigravity vs Kimi Code
+
+选工具时，先看任务需要读写哪些文件、调用哪些服务，再比较成本。下表按 2026 年 12 月 20 日查到的公开版本整理。客户端能选的模型和上下文上限取决于账号、套餐与工作区设置。
+
+---
+
+## 一、核心能力与 2026 年 12 月版本
 
 | 对比维度 | OpenAI Codex | Claude Code | Google Antigravity (Gemini) | Kimi Code |
 | :--- | :--- | :--- | :--- | :--- |
-| **最新主力模型** | GPT-6.2 Astra / Sol · GPT-6.1 Terra · GPT-6 Luna | Claude 5.5 (Opus / Sonnet / Haiku) · Fable 5.2 | Gemini 4 (Carbon / Argon / Neon / Hydrogen) | Kimi K3.1 Pro (2.8T–3T MoE) · K3 · K2.5 |
-| **上下文窗口** | 1.05M（922K 输入 / 128K 输出） | 1M（128K 输出） | 1M 统一窗口 | 1M 原生窗口（Gated DSA 稀疏注意力） |
-| **主力研发载体** | CLI `0.172.0` · ChatGPT Desktop Code Mode | Claude Code v2.1.323+ · Whiteboards · `/design` | Antigravity 2.x IDE · `agy` CLI · AI Studio | `kimi` TUI · `kimi web` · `kimi acp` |
+| **最新主力模型** | GPT-6.3 Astra / GPT-6.2 Sol · GPT-6.1 Terra · GPT-6 Luna | Claude 5.5 (Opus / Sonnet / Haiku) · Fable 5.2 | Gemini Helium / Carbon / Neon / Hydrogen | Kimi K3.1 Pro / Highspeed |
+| **上下文窗口** | 1.05M（922K 输入 / 128K 输出） | 1M（128K 输出） | 1M 统一窗口 | 最高 1M，按套餐开放 |
+| **主力研发载体** | CLI `0.179.0` · ChatGPT Desktop Code Mode | Claude Code v2.1.353 · Whiteboards · `/design` | Antigravity App 2.42.0 · `agy` CLI · AI Studio | `kimi` 2.10.1 · `kimi web` · `kimi acp` |
 | **项目规则文件** | `AGENTS.md` + `~/.codex/config.toml` | `CLAUDE.md` + `.claude/settings.json` | `AGENTS.md` + `.agents/rules/` | `AGENTS.md` + `~/.kimi-code/config.toml` |
 | **多代理与并发** | Ultra 界面子代理 · 线程深链跳转 | 独立上下文 Subagents · Code Mode JS 编排 | 多智能体协作（Git worktree + 对抗验证） | `explore/plan/coder` 子代理 · 多智能体并行协作 |
 | **视觉与设计能力** | Desktop Computer Use + GPT-6.1 Terra | `/design` 可交互 HTML/JS 画板 + Whiteboards | 内置浏览器巡检 + 原生生图 + Live API | MoonViT-V2 录屏排障 + Figma MCP + 3D Make |
 | **生态独家杀手锏** | 飞书助理远程审批 · Sites 原位预览 · Bedrock 接入 | Hooks 确定性门禁 · `/ship` PR Steward · MCP Skills | AI Studio 带上下文一键导出 · Workspace MCP · Google Colab 代理扩展 | ACP 直连 Zed/JetBrains · 开源权重私有化 · Kimi Slides |
 | **配套蓝皮书** | [Codex 蓝皮书](/codex/) | [Claude 蓝皮书](/claude/) | [Gemini 蓝皮书](/gemini/) | [Kimi 蓝皮书](/kimi/) |
 
+### 本月升级前先检查什么
+
+- [Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) 可展开合并显示的命令，适合逐条复核执行记录。用 `/model` 确认 [GPT-6.3 Astra](https://developers.openai.com/codex/models) 是否开放。
+- [Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) 在后台任务引出后续轮次时，可通过 `earlier_results` 读取先前答复。升级后用旧版和新版 JSON 各跑一次解析测试。
+- [Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) 新增浏览器选区加入对话。12 月 18 日起 Helium 可用于 Orchestrator 执行任务。[Gemini API](https://ai.google.dev/gemini-api/docs/changelog) 另有独立的模型名与计费规则。
+- [Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) 自动应用 MCP 服务配置更新。回复过程中发送 `/compact` 会在当前轮结束后压缩上下文。
+
 ---
 
-## 二、标准 API 文本定价速查（每百万 Token，2026-11-26 核对）
+## 二、标准 API 文本定价速查（每百万 Token，2026-12-20 核对）
 
 > 注意：以下为公开标准档 API 价格参考，**不等同于各家客户端月费订阅配额**；超长上下文与极速倍率以各家官网定价页为准。
 
 | 供应商 / 模型 | 输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 适用层级 |
 | :--- | ---: | ---: | ---: | :--- |
-| OpenAI `gpt-6.2-astra` | $8.00 | $0.40 | $40.00 | 复杂架构与深度验证 |
+| OpenAI `gpt-6.3-astra` | $8.00 | $0.40 | $40.00 | 复杂架构与深度验证 |
 | OpenAI `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | 日常复杂编码主力 |
 | OpenAI `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | 视觉推理与 Computer Use |
 | OpenAI `gpt-6-luna` | $0.10 | $0.01 | $0.50 | 轻量路由与高频提取 |
-| Anthropic `Claude Fable 5.2` | $8.00 | 低价缓存 | $40.00 | 极限架构与科研推理 |
-| Anthropic `Claude Opus 5.5` | $4.00 | 超低缓存读 | $20.00 | 重度工程与长时重构 |
-| Anthropic `Claude Sonnet 5.5` | $2.00 | 超低缓存读 | $10.00 | 高速主力编码 |
-| Anthropic `Claude Haiku 5.5` | $0.10 | 超低缓存读 | $0.50 | 轻量子代理与批处理 |
-| Moonshot `Kimi K3.1 Pro` | \$2.00 | \$0.20（90% 折扣） | \$10.00 | 全栈/3D/金融研究（另提供 2.8T MoE 开源权重） |
-| Google `gemini-4-argon` / `carbon` | \$2.00（Argon 12.01 起 \$4.00） | \$0.10（\$0.20） | \$10.00（\$20.00） | 深度架构探索与企业级长程工程 |
+| Anthropic `Claude Fable 5.2` | $8.00 | $0.20 | $40.00 | 极限架构与科研推理 |
+| Anthropic `Claude Opus 5.5` | $4.00 | $0.20 | $20.00 | 重度工程与长时重构 |
+| Anthropic `Claude Sonnet 5.5` | $2.00 | $0.10 | $10.00 | 高速主力编码 |
+| Anthropic `Claude Haiku 5.5` | $0.10 | $0.01 | $0.50 | 轻量子代理与批处理 |
+| Moonshot `Kimi K3.1 Pro` | \$2.00 | \$0.20（90% 折扣） | \$10.00 | 全栈/3D/金融研究 |
+| Google `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | 复杂推理、跨模块排障 |
+| Google `gemini-helium` | $1.50 | $0.075 | $7.50 | 高频编码、并行执行 |
 | Google `gemini-4-neon` | \$3.00 | \$0.15 | \$15.00 | Orchestrator 默认协调器与复杂编码 |
-| Google `gemini-4-hydrogen` | \$1.50 | 缓存优惠 | \$7.50 | 1M 窗口一口价极速执行与并行执行代理 |
+| Google `gemini-4-hydrogen` | \$1.50 | $0.075 | \$7.50 | 1M 窗口一口价极速执行与并行执行代理 |
+
+标准短上下文，美元/百万 Token。缓存写入另计。GPT-6.3 Astra 输入超过 272K 时，整次请求改用长上下文费率。定价来源见 [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Google](https://ai.google.dev/gemini-api/docs/pricing) · [Kimi](https://platform.kimi.ai/)
 
 ---
 
@@ -63,53 +143,63 @@ Canonical Site: https://book.pmer.cn/
 不需要。核心项目边界建议统一维护在根目录 **`AGENTS.md`** 中：Codex、Antigravity 与 Kimi Code 原生直接读取 `AGENTS.md`，Claude Code 只需在根目录放置一行 `@AGENTS.md` 的 `CLAUDE.md` 即可复用，再按需补充各工具独有的 Hooks 或 `config.toml`。你可以直接用 [AI 协作规则生成器](/generator) 一键导出。
 
 ### Q2：单靠订阅套餐容易触发限流怎么办？
-高强度全栈开发建议采用「主力订阅 + 备援 API/切换器」模式：在 Antigravity 开启 Orchestrator（Carbon 规划 + Hydrogen 执行），在 Codex CLI 使用开源工具 [Codex Switch](https://github.com/aipmer/codex-switch) 无损切换供应商并继承会话上下文。
+先看限额类型，降低并发、复用上下文，按任务选择模型。切到按量计费的 API 前，确认数据范围并设置预算。
 
 ### Q3：2026 年底有哪些必须立刻处理的模型退役风险？
-OpenAI 方面需重点关注：**2026 年 11 月 30 日** `/v1/prompts` 与 Agent Builder 停用、Evals 转只读；**2026 年 12 月 23 日** `GPT-5.6 Sol` 与 `GPT-5.6 Terra` 从 ChatGPT Work 与 Codex 退役，请尽早迁移至 `gpt-6.2-sol` 或 `gpt-6.1-terra`（详见 [Codex Ch.13](/chapters/ch13_2026_frontier)）。
+[Google](https://ai.google.dev/gemini-api/docs/changelog) 自 12 月 15 日起将旧项目的 Argon 请求转到 Carbon 并按 Carbon 计费，新项目不能再用 Argon。[OpenAI](https://help.openai.com/en/articles/9624314-model-release-notes) 计划于 12 月 23 日从 Work 和 Codex 移除 GPT-5.6 Sol 与 Terra。[Kimi Code Plan](https://www.kimi.com/code/docs/) 已预告下线 `k3` 与 `k3-256k`，而 [Kimi API](https://platform.moonshot.ai/docs/pricing/chat) 计划在月底下线 K2 系列。两者分开检查。
 
 ---
 
 <!-- source: https://book.pmer.cn/en/compare.md -->
 # 2026 AI Coding Agents Comparison: Codex vs Claude Code vs Gemini Antigravity vs Kimi Code
 
-> **Bottom line (verified November 26, 2026)**: No single coding agent dominates every workflow. Choose **OpenAI Codex** for deep reasoning, research computing, complex backend/DevOps debugging, and automated 0-to-1 delivery; **Claude Code** for requirements alignment, architecture planning, high-craft frontend, long-horizon agents, and safe legacy refactors; **Google Antigravity (Gemini 4)** for multimodal UI debugging, dual-review planning, data insights, and Google Workspace/Colab workflows; and **Kimi Code (K3.1 Pro)** for 1M-token deep document audits, cost-effective open-weight self-hosting, ACP IDE integration, and parallel agent collaboration.
+Start with the files and services a task needs, then compare costs. These public versions were checked on December 20, 2026. Your account, plan and workspace determine which models and context limits you can use.
 
 ---
 
-## 1. Side-by-Side Matrix (November 2026 Baseline)
+## 1. Side-by-Side Matrix (December 2026)
 
 | Dimension | OpenAI Codex | Claude Code | Google Antigravity (Gemini) | Kimi Code |
 | :--- | :--- | :--- | :--- | :--- |
-| **Latest Flagship Models** | GPT-6.2 Astra / Sol · GPT-6.1 Terra · GPT-6 Luna | Claude 5.5 (Opus / Sonnet / Haiku) · Fable 5.2 | Gemini 4 (Carbon / Argon / Neon / Hydrogen) | Kimi K3.1 Pro (2.8T–3T MoE) · K3 · K2.5 |
-| **Context Window** | 1.05M (922K input / 128K output) | 1M (128K output) | 1M unified | 1M native (Gated DSA sparse attention) |
-| **Primary Surfaces** | CLI `0.172.0` · ChatGPT Desktop Code Mode | Claude Code v2.1.323+ · Whiteboards · `/design` | Antigravity 2.x IDE · `agy` CLI · AI Studio | `kimi` TUI · `kimi web` · `kimi acp` |
+| **Latest Flagship Models** | GPT-6.3 Astra / GPT-6.2 Sol · GPT-6.1 Terra · GPT-6 Luna | Claude 5.5 (Opus / Sonnet / Haiku) · Fable 5.2 | Gemini Helium / Carbon / Neon / Hydrogen | Kimi K3.1 Pro / Highspeed |
+| **Context Window** | 1.05M (922K input / 128K output) | 1M (128K output) | 1M unified | Up to 1M by plan |
+| **Primary Surfaces** | CLI `0.179.0` · ChatGPT Desktop Code Mode | Claude Code v2.1.353 · Whiteboards · `/design` | Antigravity App 2.42.0 · `agy` CLI · AI Studio | `kimi` 2.10.1 · `kimi web` · `kimi acp` |
 | **Project Rules Spec** | `AGENTS.md` + `~/.codex/config.toml` | `CLAUDE.md` + `.claude/settings.json` | `AGENTS.md` + `.agents/rules/` | `AGENTS.md` + `~/.kimi-code/config.toml` |
 | **Multi-Agent Support** | Ultra UI subagents · Thread links | Isolated Subagents · Code Mode JS orchestration | Multi-agent collaboration (Git worktrees + adversarial verifiers) | `explore/plan/coder` subagents · parallel multi-agent collaboration |
 | **Visual & Design Stack** | Desktop Computer Use + GPT-6.1 Terra | `/design` live HTML/JS artboards + Whiteboards | Built-in browser QA + native image gen + Live API | MoonViT-V2 video debugging + Figma MCP + 3D Make |
 | **Signature Ecosystem Edge** | Feishu Assistant approvals · Sites preview · Bedrock | Deterministic Hooks · `/ship` PR Steward · MCP Skills | AI Studio context-preserving export · Workspace MCP · Google Colab agent extension | ACP for Zed/JetBrains · Open weights · Kimi Slides |
 | **Blue Book Guide** | [Codex Blue Book](/en/codex/) | [Claude Blue Book](/en/claude/) | [Gemini Blue Book](/en/gemini/) | [Kimi Blue Book](/en/kimi/) |
 
+### Upgrade checks for December
+
+- [Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) lets you inspect individual commands in grouped output. Use `/model` to check access to [GPT-6.3 Astra](https://developers.openai.com/codex/models).
+- [Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) can return prior answers in `earlier_results` when background work starts another turn. Test parsers with both old and new JSON.
+- [Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) lets you add browser selections to chat. Helium joined Orchestrator on December 18. Check [Gemini API](https://ai.google.dev/gemini-api/docs/changelog) model IDs and billing separately.
+- [Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) applies MCP server updates automatically. Sending `/compact` during a reply queues compaction for the end of the turn.
+
 ---
 
-## 2. Standard API Text Pricing Reference (Per 1M Tokens, Nov 26, 2026)
+## 2. Standard API Text Pricing Reference (Per 1M Tokens, Dec 20, 2026)
 
 > Subscription plan quotas (ChatGPT Plus/Pro, Claude Pro/Max, Google AI Pro/Ultra) are billed separately from raw API token rates. Verify long-context and speed multipliers against each vendor's pricing page.
 
 | Provider / Model | Input (/1M) | Cached Read (/1M) | Output (/1M) | Best Tier Fit |
 | :--- | ---: | ---: | ---: | :--- |
-| OpenAI `gpt-6.2-astra` | $8.00 | $0.40 | $40.00 | Hardest architecture & verification |
+| OpenAI `gpt-6.3-astra` | $8.00 | $0.40 | $40.00 | Hardest architecture & verification |
 | OpenAI `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | Everyday complex coding |
 | OpenAI `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | Visual reasoning & Computer Use |
 | OpenAI `gpt-6-luna` | $0.10 | $0.01 | $0.50 | Fast routing & extraction |
-| Anthropic `Claude Fable 5.2` | $8.00 | Discounted | $40.00 | Frontier architecture & reasoning |
-| Anthropic `Claude Opus 5.5` | $4.00 | Ultra-low read | $20.00 | Heavy engineering & long refactors |
-| Anthropic `Claude Sonnet 5.5` | $2.00 | Ultra-low read | $10.00 | Fast everyday coding |
-| Anthropic `Claude Haiku 5.5` | $0.10 | Ultra-low read | $0.50 | Lightweight subagents & batching |
-| Moonshot `Kimi K3.1 Pro` | \$2.00 | \$0.20 (90% off) | \$10.00 | Full-stack / 3D / finance + 2.8T MoE open weights |
-| Google `gemini-4-argon` / `carbon` | \$2.00 (Argon \$4.00 Dec 1) | \$0.10 (\$0.20) | \$10.00 (\$20.00) | Frontier reasoning & deep debugging |
+| Anthropic `Claude Fable 5.2` | $8.00 | $0.20 | $40.00 | Frontier architecture & reasoning |
+| Anthropic `Claude Opus 5.5` | $4.00 | $0.20 | $20.00 | Heavy engineering & long refactors |
+| Anthropic `Claude Sonnet 5.5` | $2.00 | $0.10 | $10.00 | Fast everyday coding |
+| Anthropic `Claude Haiku 5.5` | $0.10 | $0.01 | $0.50 | Lightweight subagents & batching |
+| Moonshot `Kimi K3.1 Pro` | \$2.00 | \$0.20 (90% off) | \$10.00 | Full-stack / 3D / finance |
+| Google `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | Complex reasoning and debugging |
+| Google `gemini-helium` | $1.50 | $0.075 | $7.50 | Frequent edits and parallel execution |
 | Google `gemini-4-neon` | \$3.00 | \$0.15 | \$15.00 | Default Orchestrator & complex coding |
-| Google `gemini-4-hydrogen` | \$1.50 | Discounted | \$7.50 | Flat 1M rapid execution & parallel agent workers |
+| Google `gemini-4-hydrogen` | \$1.50 | $0.075 | \$7.50 | Flat 1M rapid execution & parallel agent workers |
+
+Standard short-context rates in USD per million tokens. Cache writes cost extra. Above 272K input tokens, long-context pricing applies to the entire GPT-6.3 Astra request. See [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Google](https://ai.google.dev/gemini-api/docs/pricing) · [Kimi](https://platform.kimi.ai/)
 
 ---
 
@@ -132,10 +222,10 @@ OpenAI 方面需重点关注：**2026 年 11 月 30 日** `/v1/prompts` 与 Agen
 No. Maintain shared boundaries once in root **`AGENTS.md`**: Codex, Antigravity, and Kimi Code read it natively, while Claude Code reuses it via a one-line `@AGENTS.md` inside `CLAUDE.md`. Add tool-specific Hooks or `config.toml` only where needed using the [Multi-Agent Rules Generator](/en/generator).
 
 ### Q2: How do I avoid hitting single-vendor rate limits during heavy refactors?
-Combine smart routing with failover: enable Antigravity's Orchestrator (planning with Carbon, executing with Hydrogen), or use [Codex Switch](https://github.com/aipmer/codex-switch) to switch providers mid-session while keeping conversation history intact.
+Identify the limit, reduce concurrency, reuse context and choose the model per task. Before moving work to a metered API, confirm data boundaries and set a budget.
 
 ### Q3: Which late-2026 retirements require immediate migration?
-For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals** becomes read-only on **November 30, 2026**; **`GPT-5.6 Sol` and `GPT-5.6 Terra`** retire from ChatGPT Work and Codex on **December 23, 2026**. Migrate configs to `gpt-6.2-sol` or `gpt-6.1-terra` (see [Codex Ch.13](/en/ch13_2026_frontier)).
+Since December 15, [Google](https://ai.google.dev/gemini-api/docs/changelog) has routed existing Argon projects to Carbon at Carbon rates and blocked Argon in new projects. [OpenAI](https://help.openai.com/en/articles/9624314-model-release-notes) targets December 23 for retiring GPT-5.6 Sol and Terra in Work and Codex. [Kimi Code Plan](https://www.kimi.com/code/docs/en/) is retiring `k3` and `k3-256k`. Separately, [Kimi API](https://platform.moonshot.ai/docs/pricing/chat) plans to retire K2 by the end of December.
 
 ---
 
@@ -144,14 +234,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## 关于 Codex 与 OpenAI
 
-**OpenAI** 成立于 2015 年，总部位于旧金山，是 ChatGPT 与 GPT 系列前沿大模型的研发机构。**OpenAI Codex** 是 OpenAI 面向软件工程推出的自主编程智能体产品线，当前涵盖终端工具 **Codex CLI（`0.172.0`）**、**ChatGPT 桌面端代码模式** 以及云端并行任务环境，底层由 **GPT-6.2 Astra / Sol**（复杂推理与日常主力编码）、**GPT-6.1 Terra**（屏幕视觉识别与桌面操作）与 **GPT-6 Luna**（轻量高速路由）驱动。
+**OpenAI** 成立于 2015 年，总部位于旧金山，是 ChatGPT 与 GPT 系列前沿大模型的研发机构。**OpenAI Codex** 是 OpenAI 面向软件工程推出的自主编程智能体产品线，当前涵盖终端工具 **Codex CLI（`0.179.0`）**、**ChatGPT 桌面端代码模式** 以及云端并行任务环境，底层由 **GPT-6.3 Astra / GPT-6.2 Sol**（复杂推理与日常主力编码）、**GPT-6.1 Terra**（屏幕视觉识别与桌面操作）与 **GPT-6 Luna**（轻量高速路由）驱动。
 
-> **本书定位**：面向独立开发者、技术产品经理与全栈工程师，带你把 Codex 从零配通到可上线收费的 Web 与 App 产品（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.5.0`）。
+> **本书定位**：面向独立开发者、技术产品经理与全栈工程师，带你把 Codex 从零配通到可上线收费的 Web 与 App 产品（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.5.0`）。
+
+[Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) 可展开合并显示的命令，适合逐条复核执行记录。用 `/model` 确认 [GPT-6.3 Astra](https://developers.openai.com/codex/models) 是否开放。
 
 - [立即从第一章开始阅读](/chapters/ch01_mindset)
-- [查看 2026 年 11 月前沿迁移地图（Ch.13）](/chapters/ch13_2026_frontier)
+- [查看 2026 年 12 月前沿迁移地图（Ch.13）](/chapters/ch13_2026_frontier)
 - [下载中文版 PDF](/downloads/codex_blue_book_zh.pdf) · [Download English PDF](/downloads/codex_blue_book_en.pdf)
-- [生成 Codex `AGENTS.md` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Codex `AGENTS.md` 项目规则](/generator?agent=codex) · [工具对比](/compare) · [最近更新](/updates#codex)
 
 ---
 
@@ -159,7 +251,7 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ### 第一部分：心智与基建（从打字员到指挥官）
 - [Ch.01 告别手写代码：Vibe Coding 时代的产品心智](/chapters/ch01_mindset)
-- [Ch.02 多端指挥舱：CLI 0.172、桌面端与手机协同配置避坑](/chapters/ch02_setup)
+- [Ch.02 多端指挥舱：CLI 0.179、桌面端与手机协同配置避坑](/chapters/ch02_setup)
 - [Ch.03 本地环境与端口打通：让云端 AI 顺畅访问本地数据库](/chapters/ch03_sandbox)
 
 ### 第二部分：规范与认知编排（立规矩、防失控）
@@ -178,7 +270,7 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ### 第五部分：商业化与 2026 前沿作战地图
 - [Ch.12 一人公司增长飞轮：自动化 SEO、日常运营与变现路径](/chapters/ch12_commercialization)
-- [Ch.13 2026 前沿作战地图：GPT-6.2、Terra 与 CLI 0.172 迁移指南](/chapters/ch13_2026_frontier)
+- [Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移指南](/chapters/ch13_2026_frontier)
 
 ---
 
@@ -196,14 +288,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## About Codex & OpenAI
 
-**OpenAI**, founded in 2015 in San Francisco, builds ChatGPT and the GPT model family. **OpenAI Codex** is its autonomous software-engineering suite spanning **Codex CLI (`0.172.0`)**, **ChatGPT Desktop Code Mode**, and cloud task sandboxes—powered by **GPT-6.2 Astra / Sol** for reasoning and coding, **GPT-6.1 Terra** for desktop visual audits, and **GPT-6 Luna** for fast routing.
+**OpenAI**, founded in 2015 in San Francisco, builds ChatGPT and the GPT model family. **OpenAI Codex** is its autonomous software-engineering suite spanning **Codex CLI (`0.179.0`)**, **ChatGPT Desktop Code Mode**, and cloud task sandboxes—powered by **GPT-6.3 Astra / GPT-6.2 Sol** for reasoning and coding, **GPT-6.1 Terra** for desktop visual audits, and **GPT-6 Luna** for fast routing.
 
-> **Book Focus**: Help indie developers, technical PMs, and full-stack engineers ship production web and mobile software from scratch (verified **November 26, 2026**, edition `v1.5.0`).
+> **Book Focus**: Help indie developers, technical PMs, and full-stack engineers ship production web and mobile software from scratch (verified **December 20, 2026**, edition `v1.5.0`).
+
+[Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) lets you inspect individual commands in grouped output. Use `/model` to check access to [GPT-6.3 Astra](https://developers.openai.com/codex/models).
 
 - [Start Reading Ch.01](/en/ch01_mindset)
 - [Jump to 2026 Battle Map (Ch.13)](/en/ch13_2026_frontier)
 - [Download English PDF](/downloads/codex_blue_book_en.pdf) · [中文版 PDF](/downloads/codex_blue_book_zh.pdf)
-- [Generate AGENTS.md Rules](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate AGENTS.md Rules](/en/generator?agent=codex) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#codex)
 
 ---
 
@@ -211,7 +305,7 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ### Part 1: Mindset & Infrastructure
 - [Ch.01 AI-Native Mindset: Treat AI as a Full-Stack Team](/en/ch01_mindset)
-- [Ch.02 Multi-Surface Setup: CLI 0.172, Desktop & Mobile](/en/ch02_setup)
+- [Ch.02 Multi-Surface Setup: CLI 0.179, Desktop & Mobile](/en/ch02_setup)
 - [Ch.03 Sandbox Debugging & Local Environment Tunneling](/en/ch03_sandbox)
 
 ### Part 2: Specifications & Cognitive Steering
@@ -230,7 +324,7 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ### Part 5: Growth Flywheel & 2026 Frontier
 - [Ch.12 One-Person SaaS Growth Flywheel: Automated SEO & Revenue Telemetry](/en/ch12_commercialization)
-- [Ch.13 2026 Codex Battle Map: GPT-6.2, Terra & CLI 0.172 Migration](/en/ch13_2026_frontier)
+- [Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179 Migration](/en/ch13_2026_frontier)
 
 ---
 
@@ -248,14 +342,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## 关于 Claude Code 与 Anthropic
 
-**Anthropic** 成立于 2021 年，总部位于旧金山，是一家以模型安全、长上下文推理与高质量代码理解见长的 AI 研究与产品公司。**Claude Code** 是 Anthropic 推出的终端与桌面一体化编程智能体平台（当前版本 `v2.1.323+`），依托 **Claude 5.5（Opus / Sonnet / Haiku 5.5）** 与 **Fable 5.2** 的 1M 上下文能力，通过 `CLAUDE.md`、Skills、Hooks、子代理（Subagents）、MCP 以及 **Whiteboards / `/design` 画板 / `/ship` 自动合并**，成为中大型项目重构与严格工程治理的主力工具。
+**Anthropic** 成立于 2021 年，总部位于旧金山，是一家以模型安全、长上下文推理与高质量代码理解见长的 AI 研究与产品公司。**Claude Code** 是 Anthropic 推出的终端与桌面一体化编程智能体平台（当前版本 `v2.1.353`），依托 **Claude 5.5（Opus / Sonnet / Haiku 5.5）** 与 **Fable 5.2** 的 1M 上下文能力，通过 `CLAUDE.md`、Skills、Hooks、子代理（Subagents）、MCP 以及 **Whiteboards / `/design` 画板 / `/ship` 自动合并**，成为中大型项目重构与严格工程治理的主力工具。
 
-> **本书定位**：吃透 Claude Code 五大可编程原语，打通从白板梳理、交互画板到大型存量系统重构与自动合并的完整研发流（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.0.0`）。
+> **本书定位**：吃透 Claude Code 五大可编程原语，打通从白板梳理、交互画板到大型存量系统重构与自动合并的完整研发流（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.0.0`）。
+
+[Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) 在后台任务引出后续轮次时，可通过 `earlier_results` 读取先前答复。升级后用旧版和新版 JSON 各跑一次解析测试。
 
 - [立即从第一章开始阅读](/claude/ch01_programmable_platform)
 - [下载中文版 PDF](/downloads/claude_blue_book_zh.pdf) · [Download English PDF](/downloads/claude_blue_book_en.pdf)
 - [配套 Hooks 与子代理可运行套件](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)
-- [生成 Claude `CLAUDE.md` + `Hooks` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Claude `CLAUDE.md` + `Hooks` 项目规则](/generator?agent=claude) · [工具对比](/compare) · [最近更新](/updates#claude)
 
 ---
 
@@ -288,14 +384,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## About Claude Code & Anthropic
 
-**Anthropic**, founded in 2021 in San Francisco, is an AI safety and research company known for deep long-context reasoning and code comprehension. **Claude Code** (`v2.1.323+`) is its programmable coding agent platform powered by **Claude 5.5 (Opus / Sonnet / Haiku 5.5)** and **Fable 5.2** (1M context), combining `CLAUDE.md`, Skills, deterministic Hooks, isolated Subagents, MCP, **Whiteboards**, **`/design` artboards**, and **`/ship` PR automation** for large-repository refactoring and team governance.
+**Anthropic**, founded in 2021 in San Francisco, is an AI safety and research company known for deep long-context reasoning and code comprehension. **Claude Code** (`v2.1.353`) is its programmable coding agent platform powered by **Claude 5.5 (Opus / Sonnet / Haiku 5.5)** and **Fable 5.2** (1M context), combining `CLAUDE.md`, Skills, deterministic Hooks, isolated Subagents, MCP, **Whiteboards**, **`/design` artboards**, and **`/ship` PR automation** for large-repository refactoring and team governance.
 
-> **Book Focus**: Master Claude Code's programmable primitives across Whiteboards, `/design` artboards, 1M-context legacy refactoring, and `/ship` delivery (verified **November 26, 2026**, edition `v1.0.0`).
+> **Book Focus**: Master Claude Code's programmable primitives across Whiteboards, `/design` artboards, 1M-context legacy refactoring, and `/ship` delivery (verified **December 20, 2026**, edition `v1.0.0`).
+
+[Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) can return prior answers in `earlier_results` when background work starts another turn. Test parsers with both old and new JSON.
 
 - [Start Reading Ch.01](/en/claude/ch01_programmable_platform)
 - [Download English PDF](/downloads/claude_blue_book_en.pdf) · [中文版 PDF](/downloads/claude_blue_book_zh.pdf)
 - [Companion Runnable Hooks & Subagents Kit](https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit)
-- [Generate `CLAUDE.md` + `Hooks` Config](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate `CLAUDE.md` + `Hooks` Config](/en/generator?agent=claude) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#claude)
 
 ---
 
@@ -328,14 +426,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## 关于 Gemini、Antigravity 与 Google
 
-**Google（及旗下 Google DeepMind）** 拥有覆盖云端算力、浏览器、移动系统与办公套件的完整软件生态。**Gemini 4（Carbon / Argon / Neon / Hydrogen）** 是 Google 新一代原生多模态大模型家族，全系支持 1M 上下文与图/音/视频直接理解；**Google Antigravity 2.x（含 `agy` 命令行工具）** 则是 Google 推出的智能体优先研发平台，原生支持多模型自动混排（Orchestrator）、多智能体并行协作、内置浏览器视觉巡检，并直接贯通 **AI Studio**、**Google Workspace（Docs / Sheets / Slides）** 与 **Google Colab 云端 Notebook**。
+**Google（及旗下 Google DeepMind）** 拥有覆盖云端算力、浏览器、移动系统与办公套件的完整软件生态。**Gemini 4（Carbon / Neon / Hydrogen）** 是 Google 新一代原生多模态大模型家族，全系支持 1M 上下文与图/音/视频直接理解；**Google Antigravity 2.x（含 `agy` 命令行工具）** 则是 Google 推出的智能体优先研发平台，原生支持多模型自动混排（Orchestrator）、多智能体并行协作、内置浏览器视觉巡检，并直接贯通 **AI Studio**、**Google Workspace（Docs / Sheets / Slides）** 与 **Google Colab 云端 Notebook**。
 
-> **本书定位**：围绕 Antigravity 与 Gemini 4，打通“AI Studio 快速出原型 → 多智能体并行开发与视觉巡检 → Workspace 与 Colab 全家桶联动”的多模态交付闭环（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.0.0`）。
+> **本书定位**：围绕 Antigravity 与 Gemini 4，打通“AI Studio 快速出原型 → 多智能体并行开发与视觉巡检 → Workspace 与 Colab 全家桶联动”的多模态交付闭环（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.0.0`）。
+
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) 新增浏览器选区加入对话。12 月 18 日起 Helium 可用于 Orchestrator 执行任务。[Gemini API](https://ai.google.dev/gemini-api/docs/changelog) 另有独立的模型名与计费规则。
 
 - [立即从第一章开始阅读](/gemini/ch01_antigravity_gemini4)
 - [下载中文版 PDF](/downloads/gemini_blue_book_zh.pdf) · [Download English PDF](/downloads/gemini_blue_book_en.pdf)
 - [配套 Antigravity 规则与配额门禁套件](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)
-- [生成 Antigravity `AGENTS.md` + `.agents/rules` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Antigravity `AGENTS.md` + `.agents/rules` 项目规则](/generator?agent=gemini) · [工具对比](/compare) · [最近更新](/updates#gemini)
 
 ---
 
@@ -368,14 +468,16 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ## About Gemini, Antigravity & Google
 
-**Google** (together with **Google DeepMind**) operates a uniquely connected software ecosystem spanning cloud infrastructure, Chrome, Android, and Workspace. **Gemini 4 (Carbon / Argon / Neon / Hydrogen)** is its natively multimodal model family with a unified 1M-token context window. **Google Antigravity 2.x (and the `agy` CLI)** is Google's agent-first development platform featuring automatic multi-model routing (Orchestrator), parallel multi-agent collaboration, built-in browser visual audits, and direct integration with **AI Studio**, **Google Workspace (Docs / Sheets / Slides)**, and **Google Colab cloud notebooks**.
+**Google** (together with **Google DeepMind**) operates a uniquely connected software ecosystem spanning cloud infrastructure, Chrome, Android, and Workspace. **Gemini 4 (Carbon / Neon / Hydrogen)** is its natively multimodal model family with a unified 1M-token context window. **Google Antigravity 2.x (and the `agy` CLI)** is Google's agent-first development platform featuring automatic multi-model routing (Orchestrator), parallel multi-agent collaboration, built-in browser visual audits, and direct integration with **AI Studio**, **Google Workspace (Docs / Sheets / Slides)**, and **Google Colab cloud notebooks**.
 
-> **Book Focus**: Build and ship multimodal cross-platform products end-to-end across AI Studio, Antigravity multi-agent workflows, Workspace MCP, and Google Colab (verified **November 26, 2026**, edition `v1.0.0`).
+> **Book Focus**: Build and ship multimodal cross-platform products end-to-end across AI Studio, Antigravity multi-agent workflows, Workspace MCP, and Google Colab (verified **December 20, 2026**, edition `v1.0.0`).
+
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) lets you add browser selections to chat. Helium joined Orchestrator on December 18. Check [Gemini API](https://ai.google.dev/gemini-api/docs/changelog) model IDs and billing separately.
 
 - [Start Reading Ch.01](/en/gemini/ch01_antigravity_gemini4)
 - [Download English PDF](/downloads/gemini_blue_book_en.pdf) · [中文版 PDF](/downloads/gemini_blue_book_zh.pdf)
 - [Companion Antigravity Rules & Quota Kit](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)
-- [Generate Antigravity Rules Now](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate Antigravity Rules Now](/en/generator?agent=gemini) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#gemini)
 
 ---
 
@@ -410,12 +512,14 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 **月之暗面（Moonshot AI）** 成立于 2023 年，总部位于北京，以超长上下文推理与高性价比开源大模型架构闻名。**Kimi K3.1 Pro** 是其旗舰开源权重多模态 MoE 模型（约 2.8T 总参数、104B 激活、原生 1M 上下文与 MoonViT-V2 视觉编码器）；配套研发工具 **Kimi Code** 提供终端交互（`kimi`）、本地可视化台（`kimi web`）、跨编辑器协议（`kimi acp`，直连 Zed 与 JetBrains）以及多智能体并行协作，同时延伸至 **Kimi Slides** 原生可编辑演示文稿与 **3D Make** 空间编码场景。
 
-> **本书定位**：围绕 K3.1 Pro 开源基座与 Kimi Code，吃透跨 IDE 协作、金融/法律/医药长文档零幻觉审计、Kimi Slides、3D 建模与内网私有化部署（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.0.0`）。
+> **本书定位**：围绕 K3.1 Pro 开源基座与 Kimi Code，吃透跨 IDE 协作、金融/法律/医药长文档零幻觉审计、Kimi Slides、3D 建模与内网私有化部署（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.0.0`）。
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) 自动应用 MCP 服务配置更新。回复过程中发送 `/compact` 会在当前轮结束后压缩上下文。
 
 - [立即从第一章开始阅读](/kimi/ch01_k31_architecture_cli)
 - [下载中文版 PDF](/downloads/kimi_blue_book_zh.pdf) · [Download English PDF](/downloads/kimi_blue_book_en.pdf)
 - [配套 Kimi 配置、引用校验与 FreeCAD 套件](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)
-- [生成 Kimi `AGENTS.md` + `config.toml` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Kimi `AGENTS.md` + `config.toml` 项目规则](/generator?agent=kimi) · [工具对比](/compare) · [最近更新](/updates#kimi)
 
 ---
 
@@ -450,12 +554,14 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 **Moonshot AI** (founded in 2023 in Beijing) specializes in ultra-long-context reasoning and high-efficiency open-weight MoE architectures. **Kimi K3.1 Pro** is its flagship open-weight multimodal model (~2.8T total / ~104B active parameters, native 1M context, MoonViT-V2 vision). **Kimi Code** brings that engine into terminal (`kimi`), local browser (`kimi web`), IDE protocol (`kimi acp` for Zed and JetBrains), and parallel multi-agent collaboration—complemented by **Kimi Slides** (native editable `.pptx`) and **3D Make** spatial coding.
 
-> **Book Focus**: Harness K3.1 Pro open weights and Kimi Code across IDE collaboration, regulated finance/legal/medical audits, Kimi Slides, 3D CAD, and on-prem vLLM deployments (verified **November 26, 2026**, edition `v1.0.0`).
+> **Book Focus**: Harness K3.1 Pro open weights and Kimi Code across IDE collaboration, regulated finance/legal/medical audits, Kimi Slides, 3D CAD, and on-prem vLLM deployments (verified **December 20, 2026**, edition `v1.0.0`).
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) applies MCP server updates automatically. Sending `/compact` during a reply queues compaction for the end of the turn.
 
 - [Start Reading Ch.01](/en/kimi/ch01_k31_architecture_cli)
 - [Download English PDF](/downloads/kimi_blue_book_en.pdf) · [中文版 PDF](/downloads/kimi_blue_book_zh.pdf)
 - [Companion Kimi Config, Citation Verifier & FreeCAD Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)
-- [Generate Kimi `AGENTS.md` + `config.toml`](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate Kimi `AGENTS.md` + `config.toml`](/en/generator?agent=kimi) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#kimi)
 
 ---
 
@@ -483,14 +589,14 @@ For OpenAI users: **`/v1/prompts`** and **Agent Builder** deprecate and **Evals*
 
 ---
 
-# Codex Blue Book Plain-Markdown Corpus (v1.5.0 · Verified 2026-11-26)
+# Codex Blue Book Plain-Markdown Corpus (v1.5.0 · Updated 2026-12-20)
 Source: https://book.pmer.cn/codex/
 
 ## English Edition
 
 # Codex Practical Blue Book: From Beginner to Architect
 
-**v1.5.0 · Sources checked November 26, 2026**
+**v1.5.0 · Updated December 20, 2026**
 
 ![Codex Practical Blue Book](./images/cover_en.jpg)
 
@@ -643,7 +749,7 @@ As shared on [pmer.cn](https://pmer.cn): **Your value lies in defining business 
 # Ch.02 Cross-Device Control: Building Your Codex Multi-Surface Productivity Matrix
 
 > **The Real Problem**: Beginners rush to prompt AI while local Node dependencies, outdated clients, and OS permissions fail, causing endless terminal errors and burning tokens.  
-> **Tangible Output & Takeaway**: November 2026 CLI 0.172.0 setup and version check, ChatGPT Desktop Code Mode & Computer Use permissions setup, and cross-device checklist.
+> **Tangible Output & Takeaway**: December 2026 CLI 0.179.0 setup and version check, ChatGPT Desktop Code Mode & Computer Use permissions setup, and cross-device checklist.
 > **Viral Screenshot Quote**: *"First stabilize your cockpit before asking AI to code. Don't let local setup errors burn your precious token budget."*
 
 Many newcomers prompt Codex to build a full feature on day one, only to burn tens of thousands of tokens on broken Node versions or missing OS permissions. Stabilizing your local cockpit comes first.
@@ -678,7 +784,7 @@ You do not need complex network tunneling on day one. Follow these 3 steps to ru
    ```
    A browser window will open automatically. Sign in with your ChatGPT account to bind.
 2. **Step 2: Check the Version and Choose a Current Model**
-   Run `codex --version` first. At this edition's November 26, 2026 cutoff, the official changelog lists CLI `0.172.0` (with thread-link navigation, slash-command Tab completion, and lazy stdio MCP startup); your local version may differ. [Changelog](https://learn.chatgpt.com/docs/changelog)
+   Run `codex --version` and check the [release notes](https://learn.chatgpt.com/docs/changelog). Version `0.179.0`, released December 17, lets you expand grouped commands individually. Check `/status` and `/model` after upgrading.
    If your account has access, start with GPT-6.2 Sol without overwriting an existing `~/.codex/config.toml`:
    ```bash
    codex --version
@@ -814,7 +920,9 @@ To allow the agent to visually inspect your screen, grant two permissions under 
 | `--full-auto` prints a deprecation warning | The old call remains a compatibility path | Use `--sandbox workspace-write` for new non-interactive runs |
 | `SyntaxError: Unexpected token ...` (Node error) | Node.js version is older than 20 | Run `node -v`; upgrade using `nvm use 20` or `nvm install 20` |
 | `Permission denied: Screen Recording` | Missing macOS screen permissions | Toggle ChatGPT under "System Settings -> Privacy & Security -> Screen Recording" and restart |
-| `gpt-5.4` or `gpt-5.6` is unavailable with Codex sign-in | `gpt-5.4` retired Aug 31, 2026; `gpt-5.6` retires Dec 23, 2026 | Select `gpt-6.2-sol` or `gpt-6.1-terra` when your account has access | ---
+| `gpt-5.4` or `gpt-5.6` is unavailable with Codex sign-in | `gpt-5.4` retired Aug 31, 2026; `gpt-5.6` retires Dec 23, 2026 | Select `gpt-6.2-sol` or `gpt-6.1-terra` when your account has access |
+
+---
 
 
 [Current model and migration details](./en/ch13_2026_frontier.md) · [Codex tool channel (Chinese)](https://pmer.cn/ai-tools/codex/#guide)
@@ -2402,10 +2510,10 @@ When anyone can generate thousands of lines of code in two hours, build a native
 # Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul
 
 > **The Real Problem**: Rapid changes to client entry points, CLI commands, GPT-6.2 / GPT-6.1 Terra rollouts, and upcoming model/endpoint retirements quickly invalidate older guides.
-> **Tangible Output & Takeaway**: November 2026 migration checklist (CLI 0.172.0 checks, lazy MCP startup, per-tool approvals, and Nov 30 / Dec 23 deprecation scans).
+> **Tangible Output & Takeaway**: December 2026 migration checklist (CLI 0.179.0 checks, lazy MCP startup, per-tool approvals, and Nov 30 / Dec 23 deprecation scans).
 > **Viral Screenshot Quote**: *"Tools retool every quarter, but mental models remain your moat. Zero fluff—only an actionable battle map of what deprecated and what to adopt."*
 
-The first twelve chapters built a version-independent orchestration methodology. To execute it safely, you still need current version facts. This edition is verified through **November 26, 2026**, covering the GPT-6.2 Astra/Sol and GPT-6.1 Terra releases, Codex CLI `0.172.0`, and urgent retirement cutoffs.
+The first twelve chapters built a version-independent orchestration methodology. To execute it safely, you still need current version facts. This edition is verified through **December 20, 2026**, covering the GPT-6.3 Astra / GPT-6.2 Sol and GPT-6.1 Terra releases, Codex CLI `0.179.0`, and urgent retirement cutoffs.
 
 ---
 
@@ -2417,7 +2525,7 @@ Do not panic over frequent tool upgrades. View this transition through the eyes 
 [Pilot Mindset] ──> Your flight manual remains identical: goal-driven execution (takeoff & landing targets)
                       and strict boundary constraints (flight corridors & safe altitudes).
 [Engines] ──> Propulsion upgraded to the latest generation:
-                      - Frontier Flagship Core: "GPT-6.2 Astra" (deep architecture & complex verification);
+                      - Frontier Flagship Core: "GPT-6.3 Astra" (deep architecture & complex verification);
                       - Daily Primary Thrust Engine: "GPT-6.2 Sol" (complex coding);
                       - Visual Reasoning Engine: "GPT-6.1 Terra" (UI audits & computer use);
                       - Auxiliary Cruise Engine: "GPT-6 Luna" (focused, frequent work).
@@ -2439,7 +2547,7 @@ Complete your November 2026 toolchain health check in 3 steps:
    ```bash
    grep -rnE "gpt-5\.[3456]" ~/.codex/config.toml .
    ```
-2. **Step 2: Check the Installed CLI and Update to 0.172.0+ If Needed**
+2. **Step 2: Check the Installed CLI and Update to 0.179.0+ If Needed**
    Check the installed version first; run the global npm update when ready:
    ```bash
    codex --version
@@ -2473,27 +2581,31 @@ Check supported sign-in methods and feature access per client; API keys and Chat
 
 ---
 
-## 13.2 GPT-6.2 & GPT-6.1 Terra: Model Selection (November 2026)
+## 13.2 Choosing GPT-6.3 Astra, Sol or Terra
 
-As of **November 26, 2026**, **GPT-6.2 Sol** and **GPT-6.2 Astra** (launched mid-November) are live across Codex, ChatGPT Work, and the API, joined by **GPT-6.1 Terra** (launched late October) for cost-efficient visual reasoning and computer use. Start daily complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), escalate hardest architecture work to `gpt-6.2-astra`, run visual UI audits with `gpt-6.1-terra`, and route focused edits to `gpt-6-luna`. [Codex models](https://learn.chatgpt.com/docs/models)
+Use Sol for routine changes. For a multi-module investigation, check [GPT-6.3 Astra](https://developers.openai.com/codex/models) in `/model` before starting `codex -m gpt-6.3-astra`. Omit fixed reasoning effort when using persistent reasoning in the [Responses API](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
 | Model ID | Best fit | `reasoning.effort` | Boundary |
 | :--- | :--- | :--- | :--- |
-| `gpt-6.2-astra` | Hardest cross-codebase architecture, implementation, and verification | `low`, `medium`, `high`, `xhigh`, `max` | 1.05M context (922K max input / 128K output); API rejects `none` |
+| `gpt-6.3-astra` | Hardest cross-codebase architecture, implementation, and verification | `low`, `medium`, `high`, `xhigh`, `max` | 1.05M context (922K max input / 128K output); API rejects `none` |
 | `gpt-6.2-sol` | Everyday complex coding and multi-step agent workflows | `low`, `medium`, `high`, `xhigh`, `max` | Current example default; same standard price as `gpt-6.1-sol` |
 | `gpt-6.1-terra` | Visual reasoning, UI screen audits, and Computer Use | `low`, `medium`, `high`, `xhigh`, `max` | Late-October 2026 release; half the standard price of Sol |
 | `gpt-6.1-sol` | Previous Sol baseline (retained for migration comparison) | `low`, `medium`, `high`, `xhigh`, `max` | Use Responses API for tool calling |
-| `gpt-6-luna` | Focused edits, extraction, summaries, and high-volume tasks | `none`, `low`, `medium`, `high`, `xhigh`, `max` | Escalate to Sol or Astra when complexity exceeds scope | Prefer the **Responses API** for tool calling; the bundled `openai-docs` skill has been updated with GPT-6.2 endpoint migration guidance. In the Codex UI, Max/Ultra efforts depend on account settings—Ultra coordinates subagents and is not an API `reasoning.effort` value. [API model catalog](https://developers.openai.com/api/docs/models) · [GPT-6 migration guidance](https://developers.openai.com/api/docs/guides/latest-model)
+| `gpt-6-luna` | Focused edits, extraction, summaries, and high-volume tasks | `none`, `low`, `medium`, `high`, `xhigh`, `max` | Escalate to Sol or Astra when complexity exceeds scope |
 
-**Keep API prices separate from Codex subscription usage.** The table below lists standard text-token API prices per million tokens checked on November 26, 2026. Long-context tiers (>272K), Batch (50% off), Fast (2×), and cache writes follow the [official pricing page](https://developers.openai.com/api/docs/pricing).
+Prefer the **Responses API** for tool calling; the bundled `openai-docs` skill has been updated with GPT-6.2 endpoint migration guidance. In the Codex UI, Max/Ultra efforts depend on account settings—Ultra coordinates subagents and is not an API `reasoning.effort` value. [API model catalog](https://developers.openai.com/api/docs/models) · [GPT-6 migration guidance](https://developers.openai.com/api/docs/guides/latest-model)
+
+**Keep API prices separate from Codex subscription usage.** The table below lists standard text-token API prices per million tokens checked on December 20, 2026. Long-context tiers (>272K), Batch (50% off), Fast (2×), and cache writes follow the [official pricing page](https://developers.openai.com/api/docs/pricing).
 
 | API model | Input | Cached input | Output | Notes |
 | :--- | ---: | ---: | ---: | :--- |
-| `gpt-6.2-astra` | $8.00 | $0.40 | $40.00 | Reduced from initial `gpt-6-astra` ($10/$1/$50); 95% cache read discount |
+| `gpt-6.3-astra` | $8.00 | $0.40 | $40.00 | Above 272K input tokens the whole request costs $16 / $0.80 / $60 per MTok |
 | `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | Ultrafast promo 3× through Feb 28, 2027 (6× from Mar 1, 2027) |
 | `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | Cost-efficient vision and computer-use tier |
 | `gpt-6.1-sol` | $2.00 | $0.10 | $10.00 | Retained for comparison; cache write $2.50/MTok standard |
-| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | Fast routing and structured extraction | **Speed is a separate control.** Ultrafast mode for Sol is available on eligible Pro/Enterprise/Edu plans with separate subscription vs. pay-as-you-go multipliers and US/EEA+Switzerland residency options. Benchmark on Standard first before turning Ultrafast on. [Speed and billing](https://learn.chatgpt.com/docs/agent-configuration/speed)
+| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | Fast routing and structured extraction |
+
+**Speed is a separate control.** Ultrafast mode for Sol is available on eligible Pro/Enterprise/Edu plans with separate subscription vs. pay-as-you-go multipliers and US/EEA+Switzerland residency options. Benchmark on Standard first before turning Ultrafast on. [Speed and billing](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 **Choose a model:**
 
@@ -2527,14 +2639,17 @@ This sets the local default model only. `--approve-for-me` is an independent per
 | Late October 2026 | API / Codex / Work | **GPT-6.1 Terra** released (visual reasoning & computer use) |
 | Mid-November 2026 | API / Codex / Work | **GPT-6.2 Astra & GPT-6.2 Sol** released |
 | **November 30, 2026** | **API / Platform** | **`/v1/prompts` and Agent Builder deprecated; Evals Dashboard & API read-only** (move prompts into code, evals to Promptfoo, agents to Agents SDK) |
-| **December 23, 2026** | **ChatGPT Work / Codex** | **GPT-5.6 Sol and GPT-5.6 Terra retired**; migrate to `gpt-6.2-sol` / `gpt-6.1-terra` |
-| April 1, 2027 | API | `gpt-5.3-codex`, `gpt-5.4-nano`, and `gpt-5.1` shut down; migrate to `gpt-6-sol` / `gpt-6-luna` | Check [API deprecations](https://developers.openai.com/api/docs/deprecations) and the [Codex changelog](https://learn.chatgpt.com/docs/changelog) to separate interface retirements from API shutdowns.
+| Dec 11, 2026 | API | GPT-6.3 Astra released. Compare cost and pass rate on the same tasks. |
+| Dec 23, 2026 (target) | Work / Codex | [GPT-5.6 Sol and Terra retirement](https://help.openai.com/en/articles/9624314-model-release-notes). Check the models offered by your account. |
+| April 1, 2027 | API | `gpt-5.3-codex`, `gpt-5.4-nano`, and `gpt-5.1` shut down; migrate to `gpt-6-sol` / `gpt-6-luna` |
+
+Check [API deprecations](https://developers.openai.com/api/docs/deprecations) and the [Codex changelog](https://learn.chatgpt.com/docs/changelog) to separate interface retirements from API shutdowns.
 
 ---
 
-## 13.3 Codex CLI: 0.172.0 at This Edition's Cutoff
+## 13.3 Three checks for Codex CLI 0.179.0
 
-The official changelog lists **CLI `0.172.0`** at this edition's **November 26, 2026** cutoff. This is a dated verification; check your local install separately. [Changelog](https://learn.chatgpt.com/docs/changelog)
+In the [December 17 release](https://learn.chatgpt.com/docs/changelog), press `Ctrl+X` then `o` to toggle both sidebars. Expand a command group to inspect each command. Type `/mcp login` to complete a server name and check the target before signing in.
 
 **Key upgrades from `0.163.0` to `0.172.0`:**
 - **Thread-link navigation**: Follow thread links directly from search results and transcripts to open saved sessions and nested subagents.
@@ -2764,7 +2879,7 @@ export function VendingMachineViewer() {
 
 ## 13.7 Cost and Task-Based Routing
 
-Start everyday complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), use `gpt-6.1-terra` for visual audits and computer use, route focused extraction and small edits to `gpt-6-luna`, and evaluate `gpt-6.2-astra` for the hardest cross-app architecture work. Check what your account and client expose, then tune by latency and cost. [Codex models](https://learn.chatgpt.com/docs/models)
+Start everyday complex coding with `gpt-6.2-sol` (or `gpt-6.1-sol` during migration), use `gpt-6.1-terra` for visual audits and computer use, route focused extraction and small edits to `gpt-6-luna`, and evaluate `gpt-6.3-astra` for the hardest cross-app architecture work. Check what your account and client expose, then tune by latency and cost. [Codex models](https://learn.chatgpt.com/docs/models)
 
 If a project uses fallback providers, verify session formats and tool support independently. The companion [Codex Switch](https://github.com/aipmer/codex-switch) is a third-party open-source utility; rely on its current documentation and your own compatibility checks.
 
@@ -2783,7 +2898,7 @@ codex plugin list
 
 1. Check GPT-6.2 and GPT-6.1 Terra access for your account and workspace in [Codex models](https://learn.chatgpt.com/docs/models).
 2. Scan saved configs for `gpt-5.6` (retiring from Codex on December 23, 2026), `gpt-5.4`, `/v1/prompts` (deprecated November 30, 2026), and `--full-auto`.
-3. If using Hooks or MCP, verify the event-array structure in [Hooks docs](https://learn.chatgpt.com/docs/hooks) and check lazy stdio MCP startup and per-tool approval rules in CLI `0.172.0+`.
+3. If using Hooks or MCP, verify the event-array structure in [Hooks docs](https://learn.chatgpt.com/docs/hooks) and check lazy stdio MCP startup and per-tool approval rules in CLI `0.179.0+`.
 
 ---
 
@@ -2791,10 +2906,12 @@ codex plugin list
 
 | Symptom | Check |
 | :--- | :--- |
-| GPT-6.2 Sol or Terra is absent from the picker | Check CLI version (0.172.0+), plan, rollout, and workspace administrator settings |
+| GPT-6.2 Sol or Terra is absent from the picker | Check CLI version (0.179.0+), plan, rollout, and workspace administrator settings |
 | `--full-auto` prints a deprecation warning | Use `--sandbox workspace-write` for new non-interactive calls; the old path remains compatible |
 | A configured model is unavailable | Distinguish Codex sign-in from API access and select an available model with `/model` |
-| Hooks do not run | Check the event-array structure and review hook trust with `/hooks` | ---
+| Hooks do not run | Check the event-array structure and review hook trust with `/hooks` |
+
+---
 
 ## 13.9 Principles That Outlast Versions
 
@@ -2805,7 +2922,7 @@ Keep changing model IDs and CLI options in one place. Check official documentati
 
 ## Related tool channel
 
-For concise updates and setup reminders, visit the [PMER Codex tool channel (Chinese)](https://pmer.cn/ai-tools/codex/#updates). This book's facts are verified through November 26, 2026.
+For concise updates and setup reminders, visit the [PMER Codex tool channel (Chinese)](https://pmer.cn/ai-tools/codex/#updates). This book's facts are verified through December 20, 2026.
 
 ---
 
@@ -2814,7 +2931,7 @@ For concise updates and setup reminders, visit the [PMER Codex tool channel (Chi
 
 # 《Codex 蓝皮书：从入门到架构大师》
 
-**v1.5.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.5.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Codex 实战蓝皮书](./images/cover.jpg)
 
@@ -2972,7 +3089,7 @@ For concise updates and setup reminders, visit the [PMER Codex tool channel (Chi
 # Ch.02 跨端掌控：Codex 多端生产力矩阵搭建
 
 > **具体工程麻烦**：新手急着和 AI 对话写代码，本地 Node 依赖错乱、权限没开对、客户端版本过旧，导致终端疯狂报错、白白烧掉几万 Token。  
-> **可运行实战代码与落地收益**：提供基于 2026 年 11 月 CLI 0.172.0 的安装与版本核对方案，ChatGPT 桌面端代码模式（Code Mode）与 Computer Use 权限核验命令，多端联调清单。
+> **可运行实战代码与落地收益**：提供基于 2026 年 12 月 CLI 0.179.0 的安装与版本核对方案，ChatGPT 桌面端代码模式（Code Mode）与 Computer Use 权限核验命令，多端联调清单。
 > **社交传播 / 截图金句**：“AI 编程第一步，先配稳你的指挥舱。别让本地依赖报错吃光你的宝贵 Token。”
 
 很多新手第一天用 Codex，急着直接让 AI 写完整项目，结果 Node 版本不匹配、沙盒权限没开对，终端反复报错，几分钟烧掉几万 Token。做 AI 原生开发，第一步是先把本地“指挥舱”配稳。
@@ -3007,7 +3124,7 @@ For concise updates and setup reminders, visit the [PMER Codex tool channel (Chi
    ```
    浏览器将自动弹出 ChatGPT 登录窗口，登录你的账号完成快速绑定。
 2. **步骤二：确认版本并选择当前模型**
-   先运行 `codex --version`。截至 2026 年 11 月 26 日，官方更新日志列出的 CLI 版本是 `0.172.0`（支持线程深链跳转、斜杠命令 `Tab` 补全与 MCP 懒启动）；本机版本可能不同。[更新日志](https://learn.chatgpt.com/docs/changelog)
+   先运行 `codex --version`，与[官方发布记录](https://learn.chatgpt.com/docs/changelog)核对。12 月 17 日发布的 `0.179.0` 支持逐条展开合并显示的命令。升级后先看 `/status` 和 `/model`，确认工作区权限与可用模型。
    在账号可用时，用以下命令启动 GPT-6.2 Sol；现有 `~/.codex/config.toml` 不会被覆盖：
    ```bash
    codex --version
@@ -3147,7 +3264,9 @@ winget install OpenAI.ChatGPT
 | `--full-auto` 显示弃用警告 | 旧调用仍走兼容入口 | 新的非交互调用使用 `--sandbox workspace-write` |
 | `SyntaxError: Unexpected token ...` (Node 报错) | 本地 Node.js 版本低于 20 | 运行 `node -v` 检查，使用 `nvm use 20` 或 `nvm install 20` 升级 Node |
 | `Permission denied: Screen Recording` | macOS 未开启屏幕录制权限 | 打开「系统设置 → 隐私与安全性 → 屏幕录制」，将 ChatGPT / Terminal 勾选开启并重启客户端 |
-| `gpt-5.4` 或 `gpt-5.6` 在 Codex 登录态不可用 | `gpt-5.4` 已于 2026-08-31 退役，`gpt-5.6` 将于 2026-12-23 退役 | 检查 `~/.codex/config.toml`，改用 `gpt-6.2-sol` 或 `gpt-6.1-terra` | ---
+| `gpt-5.4` 或 `gpt-5.6` 在 Codex 登录态不可用 | `gpt-5.4` 已于 2026-08-31 退役，`gpt-5.6` 将于 2026-12-23 退役 | 检查 `~/.codex/config.toml`，改用 `gpt-6.2-sol` 或 `gpt-6.1-terra` |
+
+---
 
 
 [当前模型与迁移详解](./chapters/ch13_2026_frontier.md) · [Codex 工具频道上手指南](https://pmer.cn/ai-tools/codex/#guide)
@@ -4750,11 +4869,11 @@ sendReport();
 
 # Ch.13 前沿瞭望：2026 Codex 生态全景升级
 
-> **具体工程麻烦**：工具迭代极快，客户端入口、CLI 命令、模型换代（GPT-6.2 Astra / Sol / GPT-6.1 Terra / Luna）与旧接口退役密集到来，旧指南极易误导。
-> **可运行实战代码与落地收益**：2026 年 11 月迁移命令作战清单（CLI 0.172.0 核对、MCP 懒启动与细粒度审批配置、11.30 与 12.23 退役排查脚本）。
+> **具体工程麻烦**：工具迭代极快，客户端入口、CLI 命令、模型换代（GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra / Luna）与旧接口退役密集到来，旧指南极易误导。
+> **可运行实战代码与落地收益**：2026 年 12 月迁移命令作战清单（CLI 0.179.0 核对、MCP 懒启动与细粒度审批配置、11.30 与 12.23 退役排查脚本）。
 > **社交传播 / 截图金句**：“工具每三个月换一轮血，心智才是护城河。这里没有空洞新闻，只有告诉你哪条命令和模型即将作废的作战地图。”
 
-前面十二章建立的是一套不依赖具体版本的编排方法论。方法论要落地，必须踩在真实工具版本上。本版资料核对至 **2026 年 11 月 26 日**，覆盖 10 月 21 日之后的 GPT-6.2 与 GPT-6.1 Terra 模型升级、Codex CLI `0.172.0` 变更以及近期退役硬节点。
+前面十二章建立的是一套不依赖具体版本的编排方法论。方法论要落地，必须踩在真实工具版本上。本版资料核对至 **2026 年 12 月 20 日**，覆盖 10 月 21 日之后的 GPT-6.2 与 GPT-6.1 Terra 模型升级、Codex CLI `0.179.0` 变更以及近期退役硬节点。
 
 ---
 
@@ -4764,7 +4883,7 @@ sendReport();
 
 ```Plaintext
 【驾驶心智】 ──> 你的飞行手册没有变：依然是目标驱动（起飞与降落目标）、边界约束（航线与安全高度）。
-【动力引擎】 ──> 动力系统升级为「GPT-6.2 Astra」（复杂工程与高阶推理旗舰）、
+【动力引擎】 ──> 动力系统升级为「GPT-6.3 Astra」（复杂工程与高阶推理旗舰）、
                  「GPT-6.2 Sol」（日常复杂编码主力）、「GPT-6.1 Terra」（视觉推理与桌面走查）
                  以及「GPT-6 Luna」（明确小任务巡航引擎）。
 【驾驶舱屏】 ──> 线程深链跳转、斜杠命令 Tab 补全、MCP 懒启动与工具级审批人配置继续提升效率；
@@ -4785,7 +4904,7 @@ sendReport();
    ```bash
    grep -rnE "gpt-5\.[3456]" ~/.codex/config.toml .
    ```
-2. **步骤二：检查本机 CLI，按需升级至 0.172.0+**
+2. **步骤二：检查本机 CLI，按需升级至 0.179.0+**
    先核对当前版本，再决定是否执行全局更新：
    ```bash
    codex --version
@@ -4819,27 +4938,31 @@ codex --version
 
 ---
 
-## 13.2 GPT-6.2 与 GPT-6.1 Terra：2026 年 11 月模型选型
+## 13.2 GPT-6.3 Astra、Sol 与 Terra 选型
 
-截至 **2026 年 11 月 26 日**，11 月中旬推出的 **GPT-6.2 Sol** 与 **GPT-6.2 Astra** 已进入 Codex、ChatGPT Work 与 API 主线，10 月下旬推出的 **GPT-6.1 Terra** 补齐了高性价比视觉推理与 Computer Use 档位。日常复杂编码优先使用 `gpt-6.2-sol`（或保留对照的 `gpt-6.1-sol`），高难实现与架构验证选 `gpt-6.2-astra`，高频视觉走查选 `gpt-6.1-terra`，明确小任务用 `gpt-6-luna`。[Codex 模型说明](https://learn.chatgpt.com/docs/models)
+日常修改先用 Sol。需要在多个模块反复定位、修改和验证时，在 `/model` 中确认 [GPT-6.3 Astra](https://developers.openai.com/codex/models) 已对当前工作区开放，再用 `codex -m gpt-6.3-astra` 启动。使用 [Responses API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 的持续推理时省略固定推理强度。
 
 | 模型 ID | 适合的工作 | `reasoning.effort` | 边界说明 |
 | :--- | :--- | :--- | :--- |
-| `gpt-6.2-astra` | 最复杂的跨代码、系统架构与深度验证任务 | `low`、`medium`、`high`、`xhigh`、`max` | 1.05M 上下文（922K 最大输入 / 128K 输出）；API 拒绝 `none` |
+| `gpt-6.3-astra` | 最复杂的跨代码、系统架构与深度验证任务 | `low`、`medium`、`high`、`xhigh`、`max` | 1.05M 上下文（922K 最大输入 / 128K 输出）；API 拒绝 `none` |
 | `gpt-6.2-sol` | 日常复杂编码、多步智能体与跨应用工作流 | `low`、`medium`、`high`、`xhigh`、`max` | 本版示例默认值；与 `gpt-6.1-sol` 同价但新一代编码推理增强 |
 | `gpt-6.1-terra` | 视觉推理、UI 像素还原与高阶 Computer Use | `low`、`medium`、`high`、`xhigh`、`max` | 2026 年 10 月下旬推出；视觉与桌面自动化性价比档 |
 | `gpt-6.1-sol` | 上一代日常主力（保留用于配置迁移对照） | `low`、`medium`、`high`、`xhigh`、`max` | 工具调用需使用 Responses API |
-| `gpt-6-luna` | 范围明确的修订、提取、摘要和高频小任务 | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 复杂度超限时切回 Sol 或 Astra | 工具调用优先使用 **Responses API**，内置 `openai-docs` 技能也已更新 GPT-6.2 迁移指引。Codex 界面中的 Max/Ultra 依账号开放，其中 Ultra 通过子智能体并行协同，不是 API 的 `reasoning.effort` 枚举值。[API 模型目录](https://developers.openai.com/api/docs/models) · [GPT-6 迁移指南](https://developers.openai.com/api/docs/guides/latest-model)
+| `gpt-6-luna` | 范围明确的修订、提取、摘要和高频小任务 | `none`、`low`、`medium`、`high`、`xhigh`、`max` | 复杂度超限时切回 Sol 或 Astra |
 
-**API 计费与 Codex 订阅用量分开看。** 下表为截至 2026 年 11 月 26 日的标准档每百万文本 token API 标价（不是 ChatGPT 订阅价，也不等同 Codex 额度换算）；超长上下文（>272K）、Batch 5 折、Fast（2×）与缓存写入另按[官方定价页](https://developers.openai.com/api/docs/pricing)核算。
+工具调用优先使用 **Responses API**，内置 `openai-docs` 技能也已更新 GPT-6.2 迁移指引。Codex 界面中的 Max/Ultra 依账号开放，其中 Ultra 通过子智能体并行协同，不是 API 的 `reasoning.effort` 枚举值。[API 模型目录](https://developers.openai.com/api/docs/models) · [GPT-6 迁移指南](https://developers.openai.com/api/docs/guides/latest-model)
+
+**API 计费与 Codex 订阅用量分开看。** 下表为截至 2026 年 12 月 20 日的标准档每百万文本 token API 标价（不是 ChatGPT 订阅价，也不等同 Codex 额度换算）；超长上下文（>272K）、Batch 5 折、Fast（2×）与缓存写入另按[官方定价页](https://developers.openai.com/api/docs/pricing)核算。
 
 | API 模型 | 输入 | 缓存输入 | 输出 | 备注 |
 | :--- | ---: | ---: | ---: | :--- |
-| `gpt-6.2-astra` | $8.00 | $0.40 | $40.00 | 较初代 `gpt-6-astra`（$10/$1/$50）直降，缓存读 95% 折扣 |
+| `gpt-6.3-astra` | $8.00 | $0.40 | $40.00 | 输入超过 272K 时，整次请求分别按 $16 / $0.80 / $60 计费 |
 | `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | Ultrafast 优惠期 3× 至 2027-02-28（3 月起 6×） |
 | `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | 视觉推理与高频 Computer Use 成本利器 |
 | `gpt-6.1-sol` | $2.00 | $0.10 | $10.00 | 保留对照；缓存写入标准档 $2.50/MTok |
-| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | 轻量化路由与结构化提取首选 | **速度档位独立控制。** `gpt-6.2-sol` / `gpt-6.1-sol` 的 Ultrafast 面向高阶套餐与符合条件的企业工作区开放；订阅内与按量计费倍率不同，且支持美区及 EEA+瑞士推理数据驻留。建议先用 Standard 跑熟基准任务，再按延迟收益决定是否开启。[速度与计费说明](https://learn.chatgpt.com/docs/agent-configuration/speed)
+| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | 轻量化路由与结构化提取首选 |
+
+**速度档位独立控制。** `gpt-6.2-sol` / `gpt-6.1-sol` 的 Ultrafast 面向高阶套餐与符合条件的企业工作区开放；订阅内与按量计费倍率不同，且支持美区及 EEA+瑞士推理数据驻留。建议先用 Standard 跑熟基准任务，再按延迟收益决定是否开启。[速度与计费说明](https://learn.chatgpt.com/docs/agent-configuration/speed)
 
 **选择模型：**
 
@@ -4873,16 +4996,19 @@ model = "gpt-6.2-sol"
 | 2026-10 下旬 | API / Codex / Work | **GPT-6.1 Terra** 发布（视觉推理与 Computer Use） |
 | 2026-11 中旬 | API / Codex / Work | **GPT-6.2 Astra & GPT-6.2 Sol** 发布 |
 | **2026-11-30** | **API / 平台工具** | **`/v1/prompts`、Agent Builder 停用；Evals Dashboard & API 转只读**（Prompt 迁入代码库，评测迁往 Promptfoo，编排迁往 Agents SDK） |
-| **2026-12-23** | **ChatGPT Work / Codex** | **GPT-5.6 Sol 与 GPT-5.6 Terra 退役**，请提前切至 `gpt-6.2-sol` / `gpt-6.1-terra` |
-| 2027-04-01 | API | `gpt-5.3-codex`、`gpt-5.4-nano`、`gpt-5.1` 停服，官方建议迁往 `gpt-6-sol` / `gpt-6-luna` 系列 | 随时核对 [API 退役公告](https://developers.openai.com/api/docs/deprecations) 与 [Codex 更新日志](https://learn.chatgpt.com/docs/changelog)，区分登录态退役与 API 下线的边界。
+| 2026-12-11 | API | GPT-6.3 Astra 开放，先用同一组用例对比成本和通过率 |
+| 2026-12-23（计划） | Work / Codex | [GPT-5.6 Sol 与 Terra 预计退役](https://help.openai.com/en/articles/9624314-model-release-notes)，核对当前账号的替代模型 |
+| 2027-04-01 | API | `gpt-5.3-codex`、`gpt-5.4-nano`、`gpt-5.1` 停服，官方建议迁往 `gpt-6-sol` / `gpt-6-luna` 系列 |
+
+随时核对 [API 退役公告](https://developers.openai.com/api/docs/deprecations) 与 [Codex 更新日志](https://learn.chatgpt.com/docs/changelog)，区分登录态退役与 API 下线的边界。
 
 ---
 
-## 13.3 Codex CLI：以 0.172.0 为本次核对点
+## 13.3 Codex CLI 0.179.0 的三个检查点
 
-截至本书 **2026 年 11 月 26 日**核对时，官方更新日志列出的最新 CLI 为 **`0.172.0`**（较上版 `0.163.0` 迭代了多个高频工程改进）。这是带日期的核对点，本机安装版本可能不同。[更新日志](https://learn.chatgpt.com/docs/changelog)
+[12 月 17 日版本](https://learn.chatgpt.com/docs/changelog)支持在终端按 `Ctrl+X` 后再按 `o` 隐藏或恢复两侧栏，展开命令组逐条检查执行记录，并在 `/mcp login` 后补全服务器名。先核对服务器，再决定是否登录。
 
-**`0.163.0 → 0.172.0` 关键实用更新：**
+**`0.163.0 → 0.179.0` 关键实用更新：**
 - **线程深链导航（Thread-Link）**：支持在搜索结果与会话记录中直接点击线程链接，跳转打开历史会话与嵌套子代理。
 - **终端交互提速**：按 `Tab` 自动补全斜杠命令参数（如 `/mcp lo` → `/mcp login`）；`Shift+Up` / `Shift+Down` 快速在任务组间切换（保留 `/config`、`/keymap`、`/daemon`）。
 - **MCP 懒启动机制**：带缓存工具清单的可选 `stdio` MCP Server 默认在首次工具调用时才启动，避免挂载十几个 MCP 拖慢 CLI 启动速度。
@@ -5111,7 +5237,7 @@ export function VendingMachineViewer() {
 
 ## 13.7 成本优化与弹性分流
 
-日常复杂编码从 `gpt-6.2-sol`（或对照的 `gpt-6.1-sol`）开始；高频视觉走查与桌面自动化选用 `gpt-6.1-terra`；范围明确的提取与小改动选 `gpt-6-luna`；最复杂的架构与跨应用深度验证评估 `gpt-6.2-astra`。先在自己的账号与客户端核对可用列表，再按实际质量、延迟与预算微调。[Codex 模型说明](https://learn.chatgpt.com/docs/models)
+日常复杂编码从 `gpt-6.2-sol`（或对照的 `gpt-6.1-sol`）开始；高频视觉走查与桌面自动化选用 `gpt-6.1-terra`；范围明确的提取与小改动选 `gpt-6-luna`；最复杂的架构与跨应用深度验证评估 `gpt-6.3-astra`。先在自己的账号与客户端核对可用列表，再按实际质量、延迟与预算微调。[Codex 模型说明](https://learn.chatgpt.com/docs/models)
 
 若项目使用多供应商备份，先独立验证其会话格式与工具能力。配套的 [Codex Switch](https://github.com/aipmer/codex-switch) 属于第三方开源工具，其兼容性以项目当前文档和实测为准。
 
@@ -5130,7 +5256,7 @@ codex plugin list
 
 1. 根据 [Codex 模型说明](https://learn.chatgpt.com/docs/models)核对账号与工作区的 GPT-6.2 / GPT-6.1 Terra 可用性。
 2. 扫描并清理保存的 `gpt-5.6`（2026-12-23 从 Codex 退役）、`gpt-5.4`、`/v1/prompts`（2026-11-30 停用）与 `--full-auto` 配置。
-3. 若使用 Hooks 或 MCP，对照 [Hooks 文档](https://learn.chatgpt.com/docs/hooks)核对事件数组结构，并在 `0.172.0+` 中检查 `stdio` MCP 懒启动与工具审批配置。
+3. 若使用 Hooks 或 MCP，对照 [Hooks 文档](https://learn.chatgpt.com/docs/hooks)核对事件数组结构，并在 `0.179.0+` 中检查 `stdio` MCP 懒启动与工具审批配置。
 
 ---
 
@@ -5138,10 +5264,12 @@ codex plugin list
 
 | 现象 | 检查动作 |
 | :--- | :--- |
-| 模型选择器没有 GPT-6.2 Sol 或 Terra | 核对 CLI 版本（0.172.0+）、账号套餐、推出进度和工作区管理员设置 |
+| 模型选择器没有 GPT-6.2 Sol 或 Terra | 核对 CLI 版本（0.179.0+）、账号套餐、推出进度和工作区管理员设置 |
 | `--full-auto` 显示弃用警告 | 新的非交互调用改用 `--sandbox workspace-write`；旧入口仍保留兼容 |
 | 配置的模型无法使用 | 区分 Codex 登录态与 API 权限，在 `/model` 选择当前可用模型 |
-| Hooks 未执行 | 检查事件数组结构，并在 `/hooks` 查看是否需要信任 | ---
+| Hooks 未执行 | 检查事件数组结构，并在 `/hooks` 查看是否需要信任 |
+
+---
 
 ## 13.9 不随版本变化的原则
 
@@ -5152,21 +5280,21 @@ codex plugin list
 
 ## 关联工具频道
 
-查看 [PMER Codex 工具频道的版本演进](https://pmer.cn/ai-tools/codex/#updates)，快速了解近期变化与上手提醒；本章提供详细配置。本书资料核对至 2026 年 11 月 26 日。
+查看 [PMER Codex 工具频道的版本演进](https://pmer.cn/ai-tools/codex/#updates)，快速了解近期变化与上手提醒；本章提供详细配置。本书资料核对至 2026 年 12 月 20 日。
 
 ---
 
 
 ---
 
-# Claude Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)
+# Claude Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)
 Source: https://book.pmer.cn/claude/
 
 ## English Edition
 
 # Claude Practical Blue Book: Programmable Primitives, Canvases & Legacy Governance
 
-**v1.0.0 · Sources verified November 26, 2026**
+**v1.0.0 · Updated December 20, 2026**
 
 ![Claude Practical Blue Book Cover](./images/claude_cover.jpg)
 
@@ -5215,9 +5343,22 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 Most engineers install Claude Code and immediately use it like a browser chat box: paste a stack trace, wait for a patch, repeat. That works for a five-file demo. On a multi-module legacy repository, terminal logs quickly drown your context window and you end up repeating the same project rules five times a day.
 
-As of **November 26, 2026**, Anthropic's Claude 5.5 family (Opus / Sonnet / Haiku 5.5) and Fable 5.2 share a **1-million-token context window and 128K max output**, while Claude Code has matured into a programmable engineering platform. This chapter establishes your foundation: model economics, clean setup, and who triggers each of the five core primitives.
+As of **December 20, 2026**, Anthropic's Claude 5.5 family (Opus / Sonnet / Haiku 5.5) and Fable 5.2 share a **1-million-token context window and 128K max output**, while Claude Code has matured into a programmable engineering platform. This chapter establishes your foundation: model economics, clean setup, and who triggers each of the five core primitives.
 
 ---
+
+## Check permissions and output after upgrading
+
+[Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) warns about Windows-style sandbox paths on macOS and Linux and managed settings that disable the sandbox. Run these checks in the repository.
+
+```bash
+claude --version
+claude doctor
+```
+
+When parsing `claude -p --output-format json`, use `result` for the final answer. A background task can start another turn and produce an optional `earlier_results` field. Keep those earlier replies separate to avoid counting one task twice.
+
+[Plan mode](https://code.claude.com/docs/en/permissions) can still permit shell commands for exploration. If the review forbids commands, restrict shell tools explicitly and check effective permissions.
 
 ## Intuitive Metaphor: Moving From a Freelance Typist to a Structured Factory
 
@@ -5252,14 +5393,16 @@ As of **November 26, 2026**, Anthropic's Claude 5.5 family (Opus / Sonnet / Haik
 
 ## 1.1 Claude 5.5 & Fable 5.2 Routing Ledger
 
-Picking one frontier model for every keystroke is the fastest way to blow a team budget. Reference standard API text pricing as of **November 26, 2026** (per 1M tokens; verify plan quotas and cache rates on [Anthropic Pricing](https://www.anthropic.com/pricing)):
+Picking one frontier model for every keystroke is the fastest way to blow a team budget. Reference standard API text pricing as of **December 20, 2026** (per 1M tokens; verify plan quotas and cache rates on [Anthropic Pricing](https://www.anthropic.com/pricing)):
 
 | Model Tier | Role | Input (/1M) | Output (/1M) | Recommended Engineering Fit |
 | :--- | :--- | ---: | ---: | :--- |
 | **Claude Fable 5.2** | Extreme architecture & deep reasoning | $8.00 | $40.00 | Hardest system designs or bugs where high-effort Opus stalls |
 | **Claude Opus 5.5** | Default flagship workhorse | $4.00 | $20.00 | Multi-file refactoring, legacy decoupling, heavy engineering (~40% cheaper than Opus 5) |
 | **Claude Sonnet 5.5** | Fast daily execution | $2.00 | $10.00 | Feature delivery, routine bug fixes, unit tests (30%+ faster than Opus at half the rate) |
-| **Claude Haiku 5.5** | Ultra-fast routing & subagents | $0.10 | $0.50 | Read-only codebase exploration, log triage, extraction, parallel lightweight subagents | Rule of thumb: keep **Opus 5.5** or **Sonnet 5.5** in the driver's seat, and route read-only repo scans to **Haiku 5.5** subagents.
+| **Claude Haiku 5.5** | Ultra-fast routing & subagents | $0.10 | $0.50 | Read-only codebase exploration, log triage, extraction, parallel lightweight subagents |
+
+Rule of thumb: keep **Opus 5.5** or **Sonnet 5.5** in the driver's seat, and route read-only repo scans to **Haiku 5.5** subagents.
 
 ---
 
@@ -5273,7 +5416,9 @@ The fastest way to master Claude Code's extension model is to track **who pulls 
 | **`Skills`** | Model (semantic match) or User (`/name`) | On-demand procedural SOPs (`SKILL.md` + scripts) | Low (loaded only when relevant) |
 | **`Subagents`** | Model or User | Parallel isolated exploration, refactors, and reviews | Isolated (returns summary only) |
 | **`Hooks`** | Harness (lifecycle events) | Deterministic security blocks, auto-formatting, audit logs | Zero (runs as local shell/HTTP) |
-| **`MCP`** | Model / Server startup | External tools, live data, and remote `server:skill` flows | Varies by tool payload | ---
+| **`MCP`** | Model / Server startup | External tools, live data, and remote `server:skill` flows | Varies by tool payload |
+
+---
 
 ## 1.3 Hands-On: 10-Minute Read-Only Audit for a 100k-LOC Repo
 
@@ -5299,7 +5444,9 @@ Verify the commands in `docs/repo-diagnosis.md`, then distill them into a lean `
 | :--- | :--- | :--- |
 | **Claude forgets early instructions after 40 turns** | Verbose terminal logs crowded context and triggered compaction | Use `/compact` with explicit focus notes, and move invariants to `CLAUDE.md` / `Hooks` |
 | **Quota drains rapidly on simple edits** | Running Opus/Fable for routine searches and small patches | Switch daily loops to Sonnet 5.5 via `/model` and pin explorer subagents to Haiku 5.5 |
-| **12 files edited in the wrong direction** | Skipped `plan` mode and live `/diff` review | Lock file scope in `--permission-mode plan` before granting edits | ---
+| **12 files edited in the wrong direction** | Skipped `plan` mode and live `/diff` review | Lock file scope in `--permission-mode plan` before granting edits |
+
+---
 
 ---
 
@@ -6199,7 +6346,7 @@ That reinforces the thesis of this entire book: durable engineering leverage liv
 
 # 《Claude 实战蓝皮书：可编程工程原语、画布协同与复杂系统重构指南》
 
-**v1.0.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Claude 实战蓝皮书封面](./images/claude_cover.jpg)
 
@@ -6248,9 +6395,22 @@ That reinforces the thesis of this entire book: durable engineering leverage liv
 
 很多工程师装上 Claude Code 之后，用法和网页版聊天几乎没有区别：开一个终端，贴一段报错，等它改完，再贴下一段。面对三五个文件的 Demo，这套用法没问题；一旦进入几十个模块、跨团队维护的存量仓库，上下文很快被日志撑爆，同一条代码规范要反复提醒五六遍。
 
-截至 **2026 年 11 月 26 日**，Anthropic 的 Claude 5.5 家族（Opus / Sonnet / Haiku 5.5）与 Fable 5.2 全系具备 **100 万 Token 上下文窗口与 128K 输出上限**，Claude Code 本身也演进成了具备明确分层机制的可编程工程平台。本章先立住地基：怎么选模型、怎么接管环境，以及五大原语各自归谁触发。
+截至 **2026 年 12 月 20 日**，Anthropic 的 Claude 5.5 家族（Opus / Sonnet / Haiku 5.5）与 Fable 5.2 全系具备 **100 万 Token 上下文窗口与 128K 输出上限**，Claude Code 本身也演进成了具备明确分层机制的可编程工程平台。本章先立住地基：怎么选模型、怎么接管环境，以及五大原语各自归谁触发。
 
 ---
+
+## 升级后先检查会话权限与输出
+
+[Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) 在 macOS 和 Linux 上能提示沙盒路径写错或组织策略关闭沙盒。先在项目目录检查版本和诊断结果。
+
+```bash
+claude --version
+claude doctor
+```
+
+维护 `claude -p --output-format json` 脚本时，把 `result` 当作最终答复。后台任务触发下一轮时，可能还会收到 `earlier_results`。只需要最终答复的工具应忽略此前结果，避免将一项任务重复写入报告。
+
+[计划模式](https://code.claude.com/docs/en/permissions)仍允许部分探索命令。只读评审若禁止终端操作，需要额外限制命令工具，并核对实际生效的权限。
 
 ## 生活化直觉隐喻：从“雇外包写手”到“搭自动化工厂流水线”
 
@@ -6289,14 +6449,16 @@ That reinforces the thesis of this entire book: durable engineering leverage liv
 
 ## 1.1 Claude 5.5 与 Fable 5.2 模型选型与成本账本
 
-选错模型是工程团队账单失控的首要原因。下表为截至 **2026 年 11 月 26 日** 的标准 API 文本参考定价（每百万 Token，不含订阅套餐额度折算，最新细则以 [Anthropic 官方定价](https://www.anthropic.com/pricing) 为准）：
+选错模型是工程团队账单失控的首要原因。下表为截至 **2026 年 12 月 20 日** 的标准 API 文本参考定价（每百万 Token，不含订阅套餐额度折算，最新细则以 [Anthropic 官方定价](https://www.anthropic.com/pricing) 为准）：
 
 | 模型层级 | 典型定位 | 参考输入 | 参考输出 | 推荐工程分工 |
 | :--- | :--- | ---: | ---: | :--- |
 | **Claude Fable 5.2** | 极限架构与长程推理 | $8.00 | $40.00 | 跨系统架构定案、极端疑难根因定位（当 Opus 高档推理仍不满意时升级） |
 | **Claude Opus 5.5** | 重度研发默认旗舰 | $4.00 | $20.00 | 复杂多文件重构、存量业务解耦、高可靠工程交付（较 Opus 5 降本约 40%，缓存读极低） |
 | **Claude Sonnet 5.5** | 高速日常主力 | $2.00 | $10.00 | 常规功能迭代、Bug 修复、单测补齐（比 Opus 快 30%+ 且成本减半） |
-| **Claude Haiku 5.5** | 极速路由与轻量子代理 | $0.10 | $0.50 | 代码库只读检索、日志分类、批量文本提取与轻量并行子代理 | 选型铁律：**不要全程锁死最贵模型。** 主会话用 `Opus 5.5` 或 `Sonnet 5.5` 把控规划与改动，把只读搜索和格式扫描下放给 `Haiku 5.5` 子代理，单任务成本通常可压低一半以上。
+| **Claude Haiku 5.5** | 极速路由与轻量子代理 | $0.10 | $0.50 | 代码库只读检索、日志分类、批量文本提取与轻量并行子代理 |
+
+选型铁律：**不要全程锁死最贵模型。** 主会话用 `Opus 5.5` 或 `Sonnet 5.5` 把控规划与改动，把只读搜索和格式扫描下放给 `Haiku 5.5` 子代理，单任务成本通常可压低一半以上。
 
 ---
 
@@ -6310,7 +6472,9 @@ That reinforces the thesis of this entire book: durable engineering leverage liv
 | **`Skills`** | 模型按语义匹配，或用户 `/skill` | 可复用的领域 SOP（如数据库迁移、发布检查） | 低（仅在命中时按需加载） |
 | **`Subagents`** | 模型分派或用户指定 | 在独立上下文窗口内并行探索、重构或评审 | 隔离（仅向主会话回传精炼摘要） |
 | **`Hooks`** | Harness（生命周期事件强制触发） | 确定性安全拦截、自动格式化、审计留痕 | 零（以本地 Shell/HTTP 脚本运行） |
-| **`MCP`** | 模型按需调用 / 服务端暴露 | 连接外部数据库、Figma、工单与远端 `server:skill` | 视工具返回体积而定 | ---
+| **`MCP`** | 模型按需调用 / 服务端暴露 | 连接外部数据库、Figma、工单与远端 `server:skill` | 视工具返回体积而定 |
+
+---
 
 ## 1.3 实战：10 分钟生成十万行存量仓库全景诊断报告
 
@@ -6336,7 +6500,9 @@ claude --permission-mode plan -p "
 | :--- | :--- | :--- |
 | **单次会话聊了 40 轮后 AI 忘记开头规则** | 终端日志塞满窗口，触发多次压缩稀释指令 | 用 `/compact` 显式保留关键约束，或把核心指令迁入 `CLAUDE.md` 与 `Hooks` |
 | **所有子任务全用 Opus/Fable 导致配额秒空** | 未按任务复杂度分层路由模型 | 常规任务用 `/model` 切至 Sonnet 5.5，检索类子代理在 frontmatter 指定 Haiku 5.5 |
-| **改完 12 个文件才发现方向理解错** | 未先跑 `--permission-mode plan` 与 `/diff` | 先在 plan 模式确认修改清单，改动过程中随时用 `/diff` 双栏核查 | ---
+| **改完 12 个文件才发现方向理解错** | 未先跑 `--permission-mode plan` 与 `/diff` | 先在 plan 模式确认修改清单，改动过程中随时用 `/diff` 双栏核查 |
+
+---
 
 ---
 
@@ -7398,14 +7564,14 @@ Anthropic 为 Team 与 Enterprise 推出了桌面级 **Computer Use（Beta）**�
 
 ---
 
-# Gemini Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)
+# Gemini Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)
 Source: https://book.pmer.cn/gemini/
 
 ## English Edition
 
 # Gemini Practical Blue Book: Multimodal Orchestration Across the Google Stack
 
-**v1.0.0 · Sources verified November 26, 2026**
+**v1.0.0 · Updated December 20, 2026**
 
 ![Gemini Practical Blue Book Cover](./images/gemini_cover.jpg)
 
@@ -7448,15 +7614,9 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 # Ch.01 Beyond Single-Loop CLIs: Google Antigravity & Gemini 4 Model Matrix
 
-> **Engineering pain solved**: Facing four product names (`Antigravity App`, `Antigravity IDE`, `agy CLI`, and GCP `gemini` CLI) plus four elemental Gemini 4 model tiers leads teams to install the wrong runtime, burn through Pro quotas in 30 minutes, or miss the December 1, 2026 Argon rate step-up.
->
-> **What you ship**: A clear boundary between Antigravity and enterprise GCP tooling, a verified November 26, 2026 Gemini 4 pricing ledger, runnable Orchestrator settings, and a 5-minute migration path from Cursor, Claude Code, or Codex rules.
->
-> **Bottom line**: Single-loop CLIs serialize every edit through one context window; Antigravity unifies multi-model routing, Git worktree swarms, and browser visual audits under one control plane.
+> Separate the development subscription from API usage in your application. Compare Helium and Carbon on the same workload and reject over-budget batches locally.
 
-Most developers hit a naming wall the first day they evaluate Google's late-2026 developer stack. Desktop has Antigravity 2.x, the terminal has `agy`, and Google Cloud documentation talks about Gemini Code Assist and `gemini` CLI. Picking the wrong entry point cuts you off from `/swarm`, browser visual verification, and one-click AI Studio exports.
-
-Treat them as two distinct products built for different organizational boundaries.
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) lets you add a browser selection to chat. Select the affected component, describe the action, observed behavior and expected result, then ask the agent to trace the code. Helium became available as an Orchestrator executor on December 18.
 
 ---
 
@@ -7470,41 +7630,46 @@ GCP's `gemini` CLI and Code Assist target strict cloud-compliance environments c
 | **Multi-Model Routing** | Native **Orchestrator** (Neon/Carbon plans + Hydrogen executes) | Fixed endpoint bindings |
 | **Concurrency** | Native **`/swarm`** (Coordinator + Git Worktrees + Adversarial Verifier) | Single-session or external CI scripting |
 | **Multimodal & Preview** | Built-in browser subagent, native image gen, AI Studio export | Code completion and Cloud Shell workflows |
-| **Auth & Identity** | Google AI Pro / Ultra subscription, or `AGY_ADC_AUTH` for enterprise gateways | GCP project IAM + Vertex AI billing | If your company mandates traffic through an internal Vertex AI gateway, you still do not have to abandon Antigravity: set `AGY_ADC_AUTH=1` to authenticate via Application Default Credentials while keeping local plugins and `/swarm`.
+| **Auth & Identity** | Google AI Pro / Ultra subscription, or `AGY_ADC_AUTH` for enterprise gateways | GCP project IAM + Vertex AI billing |
+
+If your company mandates traffic through an internal Vertex AI gateway, you still do not have to abandon Antigravity: set `AGY_ADC_AUTH=1` to authenticate via Application Default Credentials while keeping local plugins and `/swarm`.
 
 ---
 
-## 1.2 Gemini 4 Pricing & Tier Ledger (Verified November 26, 2026)
+## 1.2 Model selection and budget checks
 
-Gemini 4 replaces ambiguous `Pro / Flash / Ultra` naming with four elemental tiers, all sharing a **1M-token context window**:
+The [Gemini API release notes](https://ai.google.dev/gemini-api/docs/changelog) confirm introductory Carbon and Argon pricing ended December 1. Since December 15, new projects cannot use `gemini-4-argon`. Existing requests route to `gemini-4-carbon` at Carbon rates. Update the model ID and retest latency, output length and cost.
 
-| Model ID | Engineering Role | Standard Input (/1M) | Cached Read (/1M) | Output (/1M) | Key Operational Note |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| `gemini-4-hydrogen` | High-speed execution, swarm workers, batch ops | \$1.50 | Discounted | \$7.50 | Flat 1M pricing; default workhorse for edits and test fixes |
-| `gemini-4-neon` | Coding sweet spot, default Orchestrator coordinator | \$3.00 | \$0.15 | \$15.00 | Configurable `Low / Medium / High / XHigh` thinking tiers |
-| `gemini-4-argon` | Enterprise engineering and deep knowledge work | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **Deadline alert**: \$2/\$10 intro rate ends **2026-11-30**; doubles **2026-12-01** |
-| `gemini-4-carbon` | Flagship long-horizon reasoning & hard debugging | \$2.00 (intro tier) | Discounted | \$10.00 (intro tier) | Consumes Pro/Ultra quota fastest; reserve for tough architecture or root-cause bugs | > **Cost guardrail**: Audit any production script pinning `gemini-4-argon` before **December 1, 2026**. Route routine PR checks and bulk edits to `gemini-4-hydrogen` (\$1.50/\$7.50) or `gemini-4-neon`, keeping Argon and Carbon for high-leverage reasoning.
+[Standard API rates](https://ai.google.dev/gemini-api/docs/pricing) are in USD per million tokens. Charge cached input only at the cache-read rate.
 
-Test the exact cost delta with the zero-dependency companion script [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs):
+| Model | Input | Cached read | Output | Example |
+| --- | ---: | ---: | ---: | --- |
+| `gemini-helium` | $1.50 | $0.075 | $7.50 | Frequent edits and parallel work |
+| `gemini-4-hydrogen` | $1.50 | $0.075 | $7.50 | Existing batch workflows |
+| `gemini-4-neon` | $3.00 | $0.15 | $15.00 | Multi-step coding |
+| `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | Cross-module debugging |
+
+Helium supports up to 1M context with a 64K per-request default. PDF processing uses page images by default. Include `page_text` when you need extracted text, and budget for the additional tokens.
+
+Run the [budget check](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) from the repository root with 900K input tokens, including 300K cache hits, and 150K output tokens.
 
 ```bash
-# Compare the same Argon workload before and after the December 1, 2026 rate change
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-11-28 \
+  --model gemini-helium --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-12-05 \
+  --model gemini-4-carbon --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 ```
 
-The second command prints `BLOCKED_OVER_BUDGET` and exits with code `2`, making it drop-in ready as a CI or batch preflight gate.
+Helium passes at $2.0475. Carbon costs $5.46, exceeds the $5 budget and returns `BLOCKED_OVER_BUDGET` with exit code `2`.
 
 ---
 
 ## 1.3 Orchestrator Routing & Everyday `agy` CLI Commands
 
-Teams complain about latency when they point a flagship reasoning model at one-line CSS tweaks. Antigravity's **Orchestrator** fixes that mismatch by pairing `gemini-4-neon` (or `carbon`) for planning and verification with `gemini-4-hydrogen` for routine file writes and test iterations—cutting end-to-end wall time by roughly 19% while stretching Google AI Pro (\$19.99/mo) quotas.
+Let the planner define file ownership and acceptance criteria. Compare runtime, success rate and quota use on the same tasks before adopting Orchestrator.
 
 ```mermaid
 flowchart LR
@@ -7581,8 +7746,10 @@ Teammates staying on Codex or Claude Code continue reading their existing config
 | Failure Mode | Root Cause | Immediate Fix |
 | :--- | :--- | :--- |
 | Pro quota drains in 30 minutes | Default pinned to `gemini-4-carbon` with `XHigh` effort on trivial edits | Switch default to `gemini-4-neon` (`medium`) with Orchestrator offloading execution to `gemini-4-hydrogen` |
-| API bill doubles in December | Production scripts hardcode `gemini-4-argon` past the Nov 30 intro rate | Run `check_gemini_quota.mjs --date 2026-12-01`, move routine jobs to `gemini-4-hydrogen`, and enable Context Caching |
-| Migrated rules contradict each other | Duplicate legacy prompts coexist with newly generated `.agents/rules/` | Run `/plugin` to inspect loaded bundles and keep one source of truth (`AGENTS.md` + scoped `.agents/rules/`) | ---
+| Higher bills on an old project | Argon now routes to Carbon | Use an explicit model ID and rerun the budget check |
+| Migrated rules contradict each other | Duplicate legacy prompts coexist with newly generated `.agents/rules/` | Run `/plugin` to inspect loaded bundles and keep one source of truth (`AGENTS.md` + scoped `.agents/rules/`) |
+
+---
 
 ---
 
@@ -7893,7 +8060,11 @@ Gemini Live streams audio and JPEG frames over one stateful WebSocket and suppor
 | **Upstream Audio** | Raw 16-bit PCM, `16kHz`, Little-Endian, mono | Capture via `AudioWorklet` in 100ms chunks |
 | **Upstream Video** | JPEG frames, `<= 1 FPS`, `768px` long edge | 1 FPS handles inspection/coaching without burning bandwidth |
 | **Downstream Audio** | Raw 16-bit PCM, `24kHz`, Little-Endian | Flush queued audio buffers immediately on `interrupted: true` |
-| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code | ```typescript
+| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code |
+
+This example uses `gemini-live-1` (December 16) with `BidiGenerateContent`. Mint an [ephemeral token](https://ai.google.dev/gemini-api/docs/ephemeral-tokens) on the server via `/v1beta/auth_tokens`. Live Interactions requires a different, interaction-scoped token.
+
+```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(
@@ -7901,10 +8072,10 @@ export async function startLiveAssistant(
   onAudioChunk: (pcm24kBase64: string) => void,
   onInterrupt: () => void
 ) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: process.env.GEMINI_LIVE_MODEL || "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -7966,7 +8137,9 @@ export async function startLiveAssistant(
 | :--- | :--- | :--- |
 | Live audio plays slow-motion or chipmunk-pitched | 24kHz server PCM played on a 16kHz or 48kHz `AudioContext` | Construct playback `AudioContext({ sampleRate: 24000 })` while resampling mic capture to `16000` |
 | Old audio keeps playing after user interrupts | Client ignores `serverContent.interrupted` | Call `.stop()` on all queued `AudioBufferSourceNode` instances and reset playback cursor on interrupt |
-| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` | ---
+| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` |
+
+---
 
 ---
 
@@ -8570,7 +8743,7 @@ Keep developer tooling spend and production runtime spend strictly separated:
 | **Daily local coding, debugging, plugins** | **Google AI Pro (\$19.99/mo)** + Orchestrator (Neon + Hydrogen) | Predictable flat fee; offloading ~70% of routine edits to Hydrogen doubles effective quota |
 | **Heavy `/swarm` refactors & high concurrency** | **Google AI Ultra** or enterprise **`AGY_ADC_AUTH`** | Larger concurrency and flagship Carbon/Neon burst budgets |
 | **Production SaaS APIs, CI, batch media** | **Gemini API / Vertex AI pay-as-you-go** (never proxy personal plans) | Clean SLA, project isolation, `gemini-4-hydrogen` (\$1.50/\$7.50) baseline + Context Caching |
-| **2026-12-01 Argon rate transition** | Audit every `gemini-4-argon` endpoint | Intro \$2/\$10 rate ends Nov 30; migrate routine calls to Hydrogen/Neon before standard \$4/\$20 pricing kicks in | Target a healthy solo-builder ratio: predictable fixed tooling cost plus production API spend capped at **15%–20% of paid SaaS revenue** via your credit guard.
+| **December migration** | Audit `gemini-4-argon` calls | Since December 15 existing projects use Carbon rates and new projects must select another model |
 
 ---
 
@@ -8602,7 +8775,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 ## 3-Step Quickstart
 
-1. **Audit your billing split**: Confirm local dev uses subscriptions/ADC while every live server reads its own `GEMINI_API_KEY`, and check for any `gemini-4-argon` jobs ahead of December 1, 2026.
+1. Check subscription and API usage separately. Follow the [migration notice](https://ai.google.dev/gemini-api/docs/changelog) for Argon and use measured cache hits to estimate cost.
 2. **Bookmark primary mirrors**: Save `https://antigravity.google/llms.txt` and the Gemini API pricing page for monthly model reviews.
 3. **Pair your second agent**: Review the [2026 Four-Agent Comparison Matrix](/en/compare) to decide when to pair **Gemini Antigravity** with **Codex**, **Claude Code**, or **Kimi Code**.
 
@@ -8614,7 +8787,9 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | :--- | :--- | :--- |
 | Switching production straight to a day-one preview model breaks JSON parsing | Preview endpoints shift formatting and rate limits without warning | Keep production pinned to stable/verified IDs and canary new models at 5% traffic first |
 | Adding a 3D product preview tanks Lighthouse score site-wide | `three` statically imported in root layout bundle | Lazy-load 3D bundles per route or on click and enforce initial JS size budgets |
-| CI scripts fail after upgrading global `agy` CLI | Deprecated flags changed without checking `/changelog` | Run `agy --help` and `/changelog`, and pin CI pipelines to tested stable flags | ---
+| CI scripts fail after upgrading global `agy` CLI | Deprecated flags changed without checking `/changelog` | Run `agy --help` and `/changelog`, and pin CI pipelines to tested stable flags |
+
+---
 
 ---
 
@@ -8623,7 +8798,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 # 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》
 
-**v1.0.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Gemini 实战蓝皮书封面](./images/gemini_cover.jpg)
 
@@ -8666,15 +8841,9 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 # Ch.01 告别单线程 CLI：Google Antigravity 架构与 Gemini 4 模型矩阵
 
-> **本章解决的工程麻烦**：面对 `Antigravity App`、`Antigravity IDE`、`agy CLI` 和企业版 `gemini` CLI 四个名字，以及 Gemini 4 的四个化学元素代号，不知道该装哪一套、什么时候用订阅配额、什么时候走 API，结果要么把 Pro 配额半小时烧光，要么 12 月 1 日 Argon 涨价翻倍才发现账单失控。
->
-> **实战落地收益**：明确 Antigravity 与 GCP 企业工具的选型边界，掌握 **Gemini 4（Carbon / Argon / Neon / Hydrogen）** 截至 2026 年 11 月 26 日的真实定价账本、**Orchestrator** 混排配置，以及 5 分钟将现有 Cursor / Claude / Codex 规则无损迁入 Antigravity Plugin。
->
-> **一句话结论**：单线程 CLI 只能线性串行改代码，Antigravity 把多模型路由、独立 Git Worktree 蜂群和内置浏览器视觉验证收进同一个调度平面。
+> 先分清开发工具的订阅额度与应用调用 API 的费用。下文以同一批请求比较 Helium 和 Carbon，并给出预算超限时退出的本地脚本。
 
-大多数开发者刚接触 Google 2026 年底的编码工具链时，第一道坎卡在命名上：桌面端有 Antigravity 2.x，终端里有 `agy`，谷歌云文档里还有一套 Gemini Code Assist 和 `gemini` CLI。装错入口，后面所有关于 `/swarm`、内置浏览器巡检和 AI Studio 一键导出的工作流都跑不通。
-
-把它们当成两套面向不同组织边界的产品，事情就清楚了。
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) 支持将浏览器选区加入对话。复现界面问题时，选中出错的组件，说明触发动作、实际结果和预期结果，再让智能体检查对应代码。12 月 18 日起，Helium 也能作为 Orchestrator 的执行模型。
 
 ---
 
@@ -8688,35 +8857,40 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | **多模型混排** | 原生 **Orchestrator**（Neon/Carbon 规划 + Hydrogen 执行） | 偏固定模型端点绑定 |
 | **并发架构** | 原生 **`/swarm`**（Coordinator + Git Worktrees + 对抗性 Verifier） | 单会话或外部 CI 编排 |
 | **多模态与预览** | 内置浏览器子代理、原生生图、AI Studio 带上下文一键导出 | 侧重代码补全与 Cloud Shell 集成 |
-| **身份与认证** | Google AI Pro / Ultra 个人订阅，或设置 `AGY_ADC_AUTH` 走企业网关 | GCP 项目账号与 Vertex AI IAM 绑定 | 日常写业务、做多模态应用、需要一边改代码一边让代理打开浏览器测响应式排版，直接装 **Antigravity + `agy` CLI**。如果公司要求所有流量必须经由内部 Vertex AI 网关审计，依然可以用 `agy`，只需开启 `AGY_ADC_AUTH` 走 Application Default Credentials，不用放弃 `/swarm` 和本地定制插件。
+| **身份与认证** | Google AI Pro / Ultra 个人订阅，或设置 `AGY_ADC_AUTH` 走企业网关 | GCP 项目账号与 Vertex AI IAM 绑定 |
+
+日常写业务、做多模态应用、需要一边改代码一边让代理打开浏览器测响应式排版，直接装 **Antigravity + `agy` CLI**。如果公司要求所有流量必须经由内部 Vertex AI 网关审计，依然可以用 `agy`，只需开启 `AGY_ADC_AUTH` 走 Application Default Credentials，不用放弃 `/swarm` 和本地定制插件。
 
 ---
 
-## 1.2 Gemini 4 四大金刚选型账本（2026-11-26 核对）
+## 1.2 模型选型与预算
 
-Gemini 4 放弃了过去 `Pro / Flash / Ultra` 容易混淆的版本号，改用化学元素区分定位，全系标配 **1M 统一上下文窗口**。下面这份价格表直接关系到你的月度账单和配额续航：
+[Gemini API 更新记录](https://ai.google.dev/gemini-api/docs/changelog)显示，12 月 1 日 Carbon 和 Argon 结束首发价。自 12 月 15 日起，新项目无法调用 `gemini-4-argon`，存量项目自动路由到 `gemini-4-carbon` 并按 Carbon 计费。建议显式替换模型 ID，复测延迟、输出长度和预算。
 
-| 模型 ID | 工程定位 | 标准输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 关键提醒 |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| `gemini-4-hydrogen` | 极速日常执行、并行执行代理、批处理 | \$1.50 | 缓存优惠 | \$7.50 | 1M 窗口一口价，最适合跑高频文件修改与单测修复 |
-| `gemini-4-neon` | 复杂编码甜点、Orchestrator 默认协调器 | \$3.00 | \$0.15 | \$15.00 | 支持 `Low / Medium / High / XHigh` 四档思考力度 |
-| `gemini-4-argon` | 企业级复杂工程与长程知识推理 | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **硬节点预警：\$2/\$10 首发价截至 2026-11-30，12 月 1 日起翻倍** |
-| `gemini-4-carbon` | 旗舰深度探索、安全审计、硬核长链路排障 | \$2.00（首发档） | 缓存优惠 | \$10.00（首发档） | Pro / Ultra 订阅配额消耗最快，只用在真正卡壳的架构与根因定位 | > **账单防踩坑**：如果你在生产脚本或 CI 中绑定了 `gemini-4-argon`，请在 **2026 年 12 月 1 日** 之前复核月预算。常规代码修改和 PR 扫描优先切到 `gemini-4-hydrogen`（\$1.50/\$7.50）或 `gemini-4-neon`，把 Argon 和 Carbon 留给高价值架构评审。
+[标准 API 价格](https://ai.google.dev/gemini-api/docs/pricing)按每百万 Token 计，单位为美元。输入总量中命中缓存的部分只按缓存读取单价计算。
 
-你可以直接运行配套仓库中的零依赖脚本 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 测算 12 月前后同一批任务的真实差价：
+| 模型 | 输入 | 缓存读取 | 输出 | 示例任务 |
+| --- | ---: | ---: | ---: | --- |
+| `gemini-helium` | $1.50 | $0.075 | $7.50 | 高频编码、并行子任务 |
+| `gemini-4-hydrogen` | $1.50 | $0.075 | $7.50 | 已上线的批处理任务 |
+| `gemini-4-neon` | $3.00 | $0.15 | $15.00 | 多步编码 |
+| `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | 跨模块排障 |
+
+Helium 支持最高 1M 上下文，单次请求默认 64K。分析 PDF 时默认使用页面图像，需要原文再显式加入 `page_text`，并计入新增文本费用。
+
+从仓库根目录运行[预算脚本](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)。下例输入 90 万，其中缓存命中 30 万，输出 15 万。
 
 ```bash
-# 对比 2026-11-28 与 2026-12-05 运行同一批 Argon 任务的费用差异
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-11-28 \
+  --model gemini-helium --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-12-05 \
+  --model gemini-4-carbon --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 ```
 
-第二条命令会直接返回 `BLOCKED_OVER_BUDGET` 并以退出码 `2` 拦截，适合挂在 CI 或批处理脚本入口做硬限流。
+Helium 估算 $2.0475，通过检查。Carbon 估算 $5.46，超出 $5 预算，返回 `BLOCKED_OVER_BUDGET` 并以状态码 `2` 退出。
 
 ---
 
@@ -8724,7 +8898,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 很多团队抱怨“Gemini 4 强是很强，但改个小按钮也要思考十几秒”。根本原因是把旗舰推理模型当成了流水线打字机。
 
-Antigravity 2.x 的 **Orchestrator** 解决的就是这个错配问题：由 `gemini-4-neon` 或 `gemini-4-carbon` 负责读需求、拆步骤、审边界，把具体文件读写、测试补全和样式微调分发给 `gemini-4-hydrogen`。实测复杂任务整体耗时下降约 19%，同时 Google AI Pro（\$19.99/月）订阅配额续航翻倍。
+让规划模型拆解需求并标注验收条件，执行模型按文件分工。对同一批任务记录耗时、通过率和额度消耗，再决定是否启用 Orchestrator。
 
 ```mermaid
 flowchart LR
@@ -8804,8 +8978,10 @@ agy -p "运行 migrate-agent-settings，扫描当前项目的 .claude/、.cursor
 | 故障现象 | 致命根因 | 即刻自救方案 |
 | :--- | :--- | :--- |
 | Pro 订阅配额半小时见底，频繁触发冷却 | 全局默认锁死了 `gemini-4-carbon` + `XHigh` 思考档位，连改文案都在烧旗舰额度 | 切换默认模型为 `gemini-4-neon`（`medium`）并开启 Orchestrator 下放给 `gemini-4-hydrogen`；仅在复杂排障时临时点名 Carbon |
-| 12 月初 API 账单突然比 11 月翻倍 | 脚本中硬编码了 `gemini-4-argon`，未留意 2026-12-01 从 \$2/\$10 恢复为 \$4/\$20 标准价 | 用 `check_gemini_quota.mjs --date 2026-12-01` 复算所有批处理任务，日常任务改走 `gemini-4-hydrogen` 并开启 Context Caching |
-| 迁移 Cursor / Claude 配置后规则互相打架 | 同时保留了旧全局提示词与重复的 `.agents/rules/`，导致模型指令冲突 | 执行 `/plugin` 查看已加载插件清单，只保留一份唯一真相源（根目录 `AGENTS.md` + 路径级 `.agents/rules/`） | ---
+| 旧项目账单变高 | Argon 已按 Carbon 路由和计费 | 改用明确的模型 ID，重新运行预算脚本 |
+| 迁移 Cursor / Claude 配置后规则互相打架 | 同时保留了旧全局提示词与重复的 `.agents/rules/`，导致模型指令冲突 | 执行 `/plugin` 查看已加载插件清单，只保留一份唯一真相源（根目录 `AGENTS.md` + 路径级 `.agents/rules/`） |
+
+---
 
 ---
 
@@ -9165,16 +9341,20 @@ diagnoseBugVideo("./bug-repro.mp4").catch(console.error);
 | **上行音频** | Raw 16-bit PCM, `16kHz`, Little-Endian, 单声道 | 前端用 `AudioWorklet` 按 100ms 切片推送，勿用主线程 `ScriptProcessorNode` |
 | **上行视频** | JPEG 抽帧，`<= 1 FPS`，长边 `768px` | 绝大多数陪练/质检场景 1 FPS 足够清晰，盲目推 15 FPS 只会爆账单与带宽 |
 | **下行音频** | Raw 16-bit PCM, `24kHz`, Little-Endian | 客户端维护抖动缓冲队列；收到 `interrupted: true` 时立即清空播放队列 |
-| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token | 下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token |
+
+下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+
+本例使用 12 月 16 日发布的 `gemini-live-1` 和 `BidiGenerateContent`。后端通过 `/v1beta/auth_tokens` 签发[短效令牌](https://ai.google.dev/gemini-api/docs/ephemeral-tokens)。Live Interactions 需要按会话签发另一类令牌，不能混用。
 
 ```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (pcm24kBase64: string) => void, onInterrupt: () => void) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -9242,7 +9422,9 @@ export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (
 | :--- | :--- | :--- |
 | Live API 播报像机器人慢放或尖声加速 | 把服务端返回的 `24kHz` PCM 按 `16kHz` 或 `48kHz` 喂给了 Web Audio `AudioContext` | 创建播放上下文时显式指定 `sampleRate: 24000`，上行采集单独做重采样到 `16000` |
 | 用户打断说话后，旧回答还在继续念完 | 未监听 `serverContent.interrupted` 事件，本地已排队的 `AudioBufferSourceNode` 没有立刻停止 | 收到 `interrupted` 标志时，遍历调用队列中所有待播节点的 `.stop()` 并重置播放时间戳 |
-| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 | ---
+| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 |
+
+---
 
 ---
 
@@ -9928,7 +10110,7 @@ export async function withCreditGuard<T>(
 | **本地日常写代码、单会话调试、轻量插件开发** | **Google AI Pro（\$19.99/月）** + Orchestrator（Neon + Hydrogen） | 月费固定可预期；开启 Orchestrator 把 70% 文件读写下沉给 Hydrogen，Pro 额度够大多数独立开发者全天高强度编码 |
 | **高并发 多智能体协作、重度长程重构** | **Google AI Ultra** 或 **Antigravity + 企业 `AGY_ADC_AUTH`** | 更高并发窗口与更充裕的 Carbon / Neon 速率配额，减少高峰期排队冷却 |
 | **对外 SaaS 线上接口、CI 自动化、大批量音视频处理** | **Gemini API / Vertex AI 按量计费**（严禁拿个人订阅做服务中转） | 合法合规且具备独立 SLA、项目级配额隔离；默认 `gemini-4-hydrogen`（\$1.50/\$7.50）兜底，长系统提示词与共享文档全部挂 Context Caching |
-| **2026-12-01 价格切换专项复核** | 检查所有 `gemini-4-argon` 调用点 | 2026-11-30 后 Argon 恢复 \$4/\$20 标准价；无需极限推理的线上接口提前切至 `gemini-4-hydrogen` 或 `gemini-4-neon` | 一套典型的“一人公司健康账单”结构应该是：**研发工具固定月费可控 + 线上每个付费用户的多模态 API 成本被 Credits 网关死死锁在营收的 15%–20% 以内。**
+| **12 月模型迁移** | 审核 `gemini-4-argon` 调用点 | 12 月 15 日起旧项目按 Carbon 路由和计费，新项目直接选择可用模型 |
 
 ---
 
@@ -9969,7 +10151,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 ## 新手极速上手 3 步走
 
-1. **做一次账单分流体检**：检查你手头所有项目，确认开发机编码走订阅/企业网关、线上服务全部走独立服务端 `GEMINI_API_KEY`，且无任何 `gemini-4-argon` 遗留未评估 12 月 1 日调价。
+1. 分开核对开发订阅与生产 API 账单，按[官方更新](https://ai.google.dev/gemini-api/docs/changelog)迁移 Argon，并以实际缓存命中量测算费用。
 2. **收藏官方一手校验入口**：把 `https://antigravity.google/llms.txt` 与 Gemini API 定价页加入团队书签，每月固定做一次模型 ID 与配额复盘。
 3. **横向对比选准第二把主力工具**：回到 [2026 四大 AI 编程智能体横向选型总表](/compare)，结合你的仓库规模决定如何把 **Gemini Antigravity** 与 **Codex**（极速全栈 MVP）、**Claude Code**（Hooks 与大型存量治理）或 **Kimi Code**（高性价比 ACP 蜂群）组合使用。
 
@@ -9981,21 +10163,23 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | :--- | :--- | :--- |
 | 盲目把线上默认模型切换为当天新发布的 preview 版导致线上 JSON 解析大面积报错 | Preview 模型输出格式或限流档位尚未稳定，且未经回归测试直接切全量 | 生产环境只绑定稳定版或经过灰度评测的模型 ID，通过环境变量灰度切流 5% 观察 24 小时再放量 |
 | 引入 Three.js 3D 预览后整站 Lighthouse 性能分暴跌 | 把 Three.js 静态 `import` 进了全局布局，导致不需要 3D 的页面首屏也下载大包 | 改为路由级动态 `import("three")` 或点击预览按钮后再加载，并监控首屏 JS 体积预算 |
-| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 | ---
+| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 |
+
+---
 
 ---
 
 
 ---
 
-# Kimi Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Verified 2026-11-26)
+# Kimi Practical Blue Book Plain-Markdown Corpus (v1.0.0 · Updated 2026-12-20)
 Source: https://book.pmer.cn/kimi/
 
 ## English Edition
 
 # Kimi Practical Blue Book: K3.1 Swarms, Regulated Verticals & Slides/3D Workflows
 
-**v1.0.0 · Sources verified November 26, 2026**
+**v1.0.0 · Updated December 20, 2026**
 
 ![Kimi Practical Blue Book Cover](./images/kimi_cover.jpg)
 
@@ -10040,7 +10224,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 > **Engineering pain solved**: Treating Kimi as a consumer web chat tool misses its real engineering leverage—an open-weight ~2.8T MoE model priced at \$2/\$10 (\$0.20 cached) paired with a fast TypeScript **Kimi Code CLI** (`kimi` / `kimi web` / `kimi acp`).
 >
-> **What you ship**: A verified November 26, 2026 architecture and pricing ledger comparing `kimi-k3.1-pro`, `kimi-k3`, and `kimi-k2.5`, plus a working local `kimi` TUI and `kimi web` setup.
+> **What you ship**: A verified December 20, 2026 architecture and pricing ledger comparing `kimi-k3.1-pro`, `kimi-k3`, and `kimi-k2.5`, plus a working local `kimi` TUI and `kimi web` setup.
 >
 > **Bottom line**: Kimi pairs flagship open weights, 90%-discounted 1M-token caching, cross-IDE ACP, and native Slides/3D pipelines inside one cost-efficient stack.
 
@@ -10054,35 +10238,27 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ---
 
-## 1.2 Generation & Pricing Ledger (Verified November 26, 2026)
+## 1.2 Generation & Pricing Ledger (Verified December 20, 2026)
 
 | Model / Tier | Architecture & Weights | Input (/1M) | Cached Read (/1M) | Output (/1M) | Best Engineering Fit |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | **`kimi-k3.1-pro`** | ~2.8T MoE (104B active), 1M context, **Open Weights** | **\$2.00** | **\$0.20** (90% off) | **\$10.00** | Default for coding, `/swarm`, finance/legal audits, and 3D spatial coding |
-| `kimi-k3.1-pro-highspeed` | Low-latency tier | ~\$4.00 | Discounted | ~\$20.00 | Latency-critical interactive coding and live demos |
+| `kimi-k3.1-pro-highspeed` | Low-latency tier | \$4.00 | \$0.20 | \$20.00 | Latency-critical interactive coding and live demos |
 | `kimi-k3` (predecessor) | 1M context, Open Weights | \$3.00 | \$0.30 | \$15.00 | Legacy benchmark comparisons and narrow exact-recall pipelines |
-| `kimi-k2.5` | Lighter open weights | Lower GPU floor | Supported | Self-hosted | Department-scale offline clusters and domain LoRA fine-tuning | > **Immediate savings**: Any pipeline still pinned to `kimi-k3` (\$3/\$15) should evaluate upgrading to `kimi-k3.1-pro` (\$2/\$10, \$0.20 cached)—cutting cost by a third while upgrading sparse attention and coding/spatial capability.
+| `kimi-k2.5` | Lighter open weights | Lower GPU floor | Supported | Self-hosted | Department-scale offline clusters and domain LoRA fine-tuning |
 
 ---
 
-## 1.3 Installing TypeScript Kimi Code CLI (`kimi` & `kimi web`)
+## 1.3 Install Kimi Code CLI and choose a model
 
-Rewritten in TypeScript for fast startup and isolated subagent orchestration, **Kimi Code** runs in three modes—interactive terminal (`kimi`), local browser dashboard (`kimi web`), and editor protocol daemon (`kimi acp`):
+[Kimi Code Plan](https://www.kimi.com/code/docs/en/) is retiring `k3` and `k3-256k`. Check `/model` for `k3.1-pro`. Thinking is required and the 1M context limit depends on your plan. The [international API](https://platform.kimi.ai/) uses `kimi-k3.1-pro` and bills in USD. Check [K2 API usage](https://platform.moonshot.ai/docs/pricing/chat) separately ahead of the planned end-of-December retirement.
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) applies MCP server changes automatically. Sending `/compact` during a reply schedules compaction after the current turn. Sign in when prompted and start in Plan mode from a test repository.
 
 ```bash
-# 1. Install TypeScript Kimi Code CLI (Node.js >= 20)
-npm install -g @moonshot-ai/kimi-code
-
-# 2. Export API key from your local secrets environment
-export MOONSHOT_API_KEY="sk-your-moonshot-key"
-
-# 3. Verify installation and launch in a repository root
+npm install -g @moonshot-ai/kimi-code@2.10.1
 kimi --version
-cd /path/to/your-repo
-kimi
-
-# 4. Or launch the local visual session dashboard (loopback only)
-kimi web --port 4310
+kimi --plan
 ```
 
 ---
@@ -10091,7 +10267,7 @@ kimi web --port 4310
 
 1. **Verify CLI & caching**: Run `kimi --version` and execute one read-only architecture summary in a test repo.
 2. **Try `kimi web`**: Launch `kimi web` to inspect side-by-side diffs and tool timelines in your browser.
-3. **Apply the baseline config**: Copy [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) to `~/.kimi-code/config.toml` with `prompt_caching = true`.
+3. Merge the [permission settings](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) into the current file, keeping the login and model aliases intact.
 
 ---
 
@@ -10101,7 +10277,9 @@ kimi web --port 4310
 | :--- | :--- | :--- |
 | `kimi` throws Python traceback or lacks `acp` subcommand | Legacy Python `kimi-cli` precedes TypeScript CLI in `PATH` | Run `which -a kimi`, uninstall the legacy pip binary, and keep the npm/official TS binary |
 | Multi-turn bill misses the \$0.20 cached read tier | Dynamic timestamps or random IDs injected at the top of system prompts bust prefix cache | Keep static `AGENTS.md` and reference docs at the prompt prefix; append dynamic queries at the end |
-| `kimi web` unreachable from another device | Binds to `127.0.0.1` by default for safety | Never expose `0.0.0.0` directly; tunnel securely via `ssh -L 4310:127.0.0.1:4310` | ---
+| `kimi web` unreachable from another device | Binds to `127.0.0.1` by default for safety | Never expose `0.0.0.0` directly; tunnel securely via `ssh -L 4310:127.0.0.1:4310` |
+
+---
 
 ---
 
@@ -10117,40 +10295,14 @@ kimi web --port 4310
 
 ## 2.1 `~/.kimi-code/config.toml` & Shared `AGENTS.md`
 
-Kimi Code separates runtime behavior (`~/.kimi-code/config.toml`) from UI styling (`~/.kimi-code/tui.toml`) and reads root `AGENTS.md` natively—zero duplicate rule files alongside Codex or Antigravity:
+Keep project instructions in `AGENTS.md`. Merge these top-level fields into `~/.kimi-code/config.toml` before any table headers. Preserve the provider and model aliases created when signing in.
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-Keep `approval_mode = "always_ask"` on local workspaces; pass `--auto` only inside isolated containers or disposable Git worktrees.
+The [configuration reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) limits `default_plan_mode` to new interactive sessions. Use `kimi --plan` for one session. [Non-interactive calls](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) with `kimi -p` ignore this default. For reviews that prohibit commands, add a Bash denial in `[[permission.rules]]` and check the other tool permissions.
 
 ---
 
@@ -10207,7 +10359,9 @@ In **JetBrains IDEs**, add a Custom ACP Agent pointing to `kimi` with argument `
 | :--- | :--- | :--- |
 | `kimi acp` exits immediately inside Zed/JetBrains | GUI app did not inherit `.zshrc` `PATH` or `MOONSHOT_API_KEY` | Set the absolute path from `which kimi` in editor ACP settings and pass env vars explicitly |
 | Figma MCP hangs on startup | `FIGMA_API_KEY` missing or first `npx` fetch blocked by proxy | Pre-warm with `npx -y figma-developer-mcp --help` in terminal, then re-test via `/mcp-config` |
-| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary | ---
+| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary |
+
+---
 
 ---
 
@@ -10227,7 +10381,9 @@ In **JetBrains IDEs**, add a Custom ACP Agent pointing to `kimi` with argument `
 | :--- | :--- | :--- | :--- |
 | **`explore`** | Read-only | Symbol map, dependency graph, blast radius | Absorbs raw search noise; returns a concise 1-page map |
 | **`plan`** | Zero writes | Phased rollout plan, disjoint directory slices, test commands | Surfaces architectural conflicts before touching source files |
-| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter | ```mermaid
+| **`coder`** | Scoped writes + shell tests | Atomic diff + passing test output | Executes cleanly against frozen specs without stale chatter |
+
+```mermaid
 flowchart LR
     Req["Large Refactor Goal"] --> Exp["explore (Read-only repo scan)"]
     Exp -->|"Compact dependency map"| Plan["plan (Disjoint slices + assertions)"]
@@ -10244,7 +10400,7 @@ flowchart LR
 
 ## 3.2 Throttled `/swarm` Execution & Cached-Prefix Economics
 
-Cap parallel workers explicitly to avoid `429` storms while keeping all workers hitting the same **\$0.20/1M cached prefix** (`AGENTS.md` + frozen shared interfaces):
+The [environment variable reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html) limits this cap to the initial ramp. It does not enforce requests or tokens per minute. On a 429, reduce the batch size and wait for the rate limit to reset.
 
 ```bash
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
@@ -10263,9 +10419,9 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 Three-Strike Loop Protection
 
-Enforce three guardrails in `AGENTS.md` and `config.toml`:
+Write these review rules in `AGENTS.md`. For a hard retry limit, also enforce the cap in CI.
 1. State root-cause hypothesis before every retry;
-2. Hard-stop after `max_retries_per_error = 3` on the same failure;
+2. Stop after three attempts at the same failure.
 3. Forbid `@ts-ignore`, `.skip()`, or `|| true` workarounds to fake green CI.
 
 ---
@@ -10284,7 +10440,9 @@ Enforce three guardrails in `AGENTS.md` and `config.toml`:
 | :--- | :--- | :--- |
 | Swarm workers flood `429 Too Many Requests` | Uncapped concurrency exceeds account RPM/TPM | Set `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` or `3` and batch slices |
 | Worker deletes failing unit tests to pass | Test diff not audited and weakening assertions not explicitly forbidden | Audit `git diff -- '*.test.*' '*.spec.*'` and reject skipped assertions |
-| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` | ---
+| Slices pass locally but fail combined build | Shared exports changed mid-swarm without freezing contracts | Freeze shared types on base branch first, then run repo-wide `tsc --noEmit` |
+
+---
 
 ---
 
@@ -10769,7 +10927,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
 | :--- | :--- | :--- | :--- |
 | **Large bank / enterprise platform** | **Kimi K3.1 Pro** (~2.8T MoE FP8) | Multi-node H200 / B200 + **vLLM / SGLang** (TP + EP + Prefix Caching) | Firm-wide research, 1M compliance audits, internal coding hub |
 | **Mid-size law firm / hospital / R&D lab** | **Kimi K2.5** (or fine-tuned domain variant) | Single-node 8×H100 / H20 + **SGLang / vLLM** | Contract review, clinical extraction, private knowledge base |
-| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows | > **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
+| **Project-based strict isolation** | Dedicated customer VPC endpoint | On-demand isolated cloud GPU instances | M&A diligence sprints and peak annual audit windows |
+
+> **License check**: Always review the current **Open-Weights License** on Hugging Face `moonshotai/` for scale-based attribution terms prior to commercial rollout.
 
 Launch an internal OpenAI-compatible gateway with prefix caching and tool parsing enabled (adjust `--tensor-parallel-size` and parser flags to match your cluster and vLLM version):
 
@@ -10787,15 +10947,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-Point Kimi Code CLI at the private gateway via `~/.kimi-code/config.toml`—zero application rewrites:
+This [provider and model configuration](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html) matches the local service above. Check the served model name, context limit and endpoint before switching to a remote gateway.
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -10828,7 +10993,9 @@ Charge **per diligence case or per seat (\$299–\$2,000/mo or annual on-prem li
 | :--- | :--- | :--- |
 | Immediate GPU OOM when enabling 1M context | KV cache allocation exceeds VRAM under high concurrency | Start with `--max-model-len 262144`, enable FP8 KV cache + `--gpu-memory-utilization 0.90`, and scale with telemetry |
 | Air-gapped security scanner flags outbound HTTPS calls | Container tried to fetch tokenizer files from Hugging Face Hub at boot | Pre-stage full weights and tokenizer locally and run with `HF_HUB_OFFLINE=1` |
-| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` | ---
+| Tool calls return raw text instead of structured `tool_calls` | Missing `--enable-auto-tool-choice` or mismatched `--tool-call-parser` | Verify parser compatibility against the K3.1 Pro model card and smoke-test one tool call via `curl` |
+
+---
 
 ---
 
@@ -10848,10 +11015,12 @@ Maintain shared repository boundaries once in root **`AGENTS.md`** (native in Co
 
 | Stage | Primary Agent | Why It Wins Here |
 | :--- | :--- | :--- |
-| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.2 + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
+| **0→1 MVPs, local tunneling & mobile duty alerts** | **OpenAI Codex** (GPT-6.3 Astra + Feishu Assistant) | Fast full-stack shipping, mobile approvals, Codex Switch failover |
 | **High-risk legacy refactors, deterministic CI & `/design`** | **Claude Code** (Claude 5.5 + Hooks + `/ship`) | Hard `PreToolUse` command gates, `/design` artboards, PR Steward |
 | **Multimodal apps, Workspace/Colab & visual QA** | **Gemini Antigravity** (Gemini 4 + `/swarm`) | AI Studio context handoff, Orchestrator speed, Workspace MCP & Colab Agent Extension |
-| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting | ```mermaid
+| **High-ROI IDE swarms, verticals, Slides, 3D CAD & on-prem** | **Kimi Code** (K3.1 Pro + `kimi acp` + open weights) | \$2/\$0.20/\$10 pricing, Zed/JetBrains ACP, finance/legal/medical, Slides/FreeCAD & self-hosting |
+
+```mermaid
 flowchart LR
     Spec["Single Root AGENTS.md (Source of Truth)"]
     Spec --> S1["Prototyping & Design: Gemini AI Studio / Claude /design"]
@@ -10866,7 +11035,7 @@ flowchart LR
 
 1. **One writer per directory at any time**: Isolate concurrent agents via Git worktrees or mutually exclusive directory ownership.
 2. **Vendor-neutral verification scripts**: Encode tests, lint, link checks, 3-viewport probes, and citation verifiers as standard repo commands (`npm run` / `python3`) so every agent clears the same bar.
-3. **Monthly lifecycle & pricing reviews**: Track upcoming vendor deadlines—**2026-11-30** OpenAI `/v1/prompts` & Agent Builder deprecation, **2026-12-01** Gemini 4 Argon rate doubling to \$4/\$20, and **2026-12-23** GPT-5.6 Sol/Terra Codex retirement—and keep developer subscriptions strictly separated from production API keys.
+3. **Check migrations monthly.** Existing [Argon requests](https://ai.google.dev/gemini-api/docs/changelog) have routed to Carbon since December 15. Audit K3 in [Kimi Code Plan](https://www.kimi.com/code/docs/en/) separately from K2 in the [Kimi API](https://platform.moonshot.ai/docs/pricing/chat). Record the replacement model, test cases and budget.
 
 ---
 
@@ -10877,7 +11046,9 @@ flowchart LR
 | **Kimi / Moonshot** | `@Kimi_Moonshot` | `kimi.com` · `platform.moonshot.ai` · Hugging Face `moonshotai/` |
 | **OpenAI Codex** | `@OpenAIDevs` · `@OpenAI` | `learn.chatgpt.com/docs/changelog` · `developers.openai.com/api/docs/deprecations` |
 | **Anthropic Claude** | `@AnthropicAI` · `@claudeai` | `docs.anthropic.com` · `anthropic.com/news` |
-| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` | ---
+| **Google Gemini / Antigravity** | `@GoogleAI` · `@GoogleDeepMind` | `antigravity.google/llms.txt` · `ai.google.dev` |
+
+---
 
 ## Series Finale 3-Step Action Plan
 
@@ -10893,7 +11064,9 @@ flowchart LR
 | :--- | :--- | :--- |
 | Four tools drift into four incompatible code styles | Missing shared `AGENTS.md` and automated formatting gate | Commit one root `AGENTS.md`, import it via `@AGENTS.md` in `CLAUDE.md`, and enforce formatting in CI |
 | Unattended agent triggers accidental production push or email | External side effects not separated from local sandbox work | Require explicit human confirmation before `git push`, production deploys, payments, or outbound messages |
-| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly | ---
+| Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly |
+
+---
 
 ---
 
@@ -10902,7 +11075,7 @@ flowchart LR
 
 # 《Kimi 实战蓝皮书：K3.1 全栈多智能体协作、垂直行业深水区与 PPT/3D 跃迁指南》
 
-**v1.0.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Kimi 实战蓝皮书封面](./images/kimi_cover.jpg)
 
@@ -10947,7 +11120,7 @@ flowchart LR
 
 > **本章解决的工程麻烦**：很多人把 Kimi 当成单纯的“网页长文档问答工具”，既没意识到 **Kimi K3.1 Pro** 已经开源权重且 API 成本只有同类旗舰的几分之一，也没用上 TypeScript 重写后的 **Kimi Code CLI** 与本地可视化会话台 `kimi web`。
 >
-> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 11 月 26 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
+> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 12 月 20 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
 >
 > **一句话结论**：Kimi 最大的护城河在于把 2.8T 级开源权重、90% 缓存折扣的百万上下文、跨 IDE 协议（ACP）和原生 PPT/3D 交付压进了同一套低成本工程栈。
 
@@ -10967,38 +11140,27 @@ flowchart LR
 
 ---
 
-## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-11-26 核对）
+## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-12-20 核对）
 
 | 模型 / 档位 | 架构与授权状态 | 标准输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 最佳适用场景 |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | **`kimi-k3.1-pro`** | ~2.8T MoE（104B 激活），1M 窗口，**开源权重** | **\$2.00** | **\$0.20**（90% 折扣） | **\$10.00** | 全栈编码、多智能体协作、金融建模、3D 空间编码默认主力 |
-| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | ~\$4.00 | 缓存优惠 | ~\$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
+| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | \$4.00 | \$0.20 | \$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
 | `kimi-k3`（前代基准） | 1M 窗口，开源权重 | \$3.00 | \$0.30 | \$15.00 | 特定法条精确召回与既有评测基线对照（注意 K3.1 Pro 反而更便宜且更强） |
-| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 | > **选型重点**：如果团队还在旧脚本里调用 `kimi-k3`（\$3/\$15），立即评估迁移至 **`kimi-k3.1-pro`（\$2/\$10，缓存读 \$0.20）**——单价直降三分之一，同时长上下文稀疏注意力和编码/3D 能力显著增强。并且 K3.1 Pro 已在 Hugging Face 公开开源权重（带商用分级署名条款），允许金融、律所和医院在离线内网自建集群。
+| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 |
 
 ---
 
-## 1.3 一键部署 Kimi Code CLI：`kimi` 终端与 `kimi web` 双形态
+## 1.3 Kimi Code CLI 的安装与模型选择
 
-2026 年的 **Kimi Code CLI** 已完成从早期 Python 版本到 **TypeScript 原生重构**，冷启动速度、流式渲染与子代理隔离能力全面升级，支持三种工作形态：
-- **`kimi`**：目录级终端交互 TUI，直接读写代码、执行 Shell、挂载 MCP 并调用内置子代理；
-- **`kimi web`**：在本地起一个轻量 Web 会话工作台，方便带代码高亮、Diff 审阅和历史会话筛选的可视化操作；
-- **`kimi acp`**：Agent Client Protocol 服务端模式，让 Zed、JetBrains 等外部编辑器直接把 Kimi 当成原生后端引擎（第 2 章详拆）。
+[Kimi Code Plan](https://www.kimi.com/code/docs/) 即将下线 `k3` 和 `k3-256k`。进入 `/model` 检查当前账号能否选择 `k3.1-pro`。该型号要求开启思考，最高 1M 上下文取决于套餐。连接[国际版 API](https://platform.kimi.ai/) 时模型 ID 为 `kimi-k3.1-pro`，价格按美元计。另请排查 [K2 系列 API 迁移](https://platform.moonshot.ai/docs/pricing/chat)，官方计划在 12 月底下线该系列。
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) 会自动应用新增或更新的 MCP 服务配置。长任务中输入 `/compact` 会在本轮结束后压缩上下文。首次运行按提示登录，从测试项目目录启动计划模式。
 
 ```bash
-# 1. 全局安装最新 TypeScript 版 Kimi Code CLI（Node.js >= 20）
-npm install -g @moonshot-ai/kimi-code
-
-# 2. 配置 API Key（写入本机受控环境，切勿提交到仓库）
-export MOONSHOT_API_KEY="sk-your-moonshot-key"
-
-# 3. 核验版本并进入当前项目根目录启动交互式指挥舱
+npm install -g @moonshot-ai/kimi-code@2.10.1
 kimi --version
-cd /path/to/your-repo
-kimi
-
-# 4. 或者启动本地浏览器可视化工作台（自动绑定本机回环地址）
-kimi web --port 4310
+kimi --plan
 ```
 
 ---
@@ -11007,7 +11169,7 @@ kimi web --port 4310
 
 1. **装好 CLI 并测通密钥**：运行 `kimi --version`，在任意测试仓库执行一次只读诊断，确认 API 响应与缓存命中正常。
 2. **体验 `kimi web` 可视化面板**：运行 `kimi web`，在浏览器中对比多个会话分支的 Diff 视图与工具调用轨迹，感受它与纯黑框终端的差异。
-3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
+3. 参考[权限配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)，将所需字段合并到已有文件，保留登录信息与模型别名。
 
 ---
 
@@ -11017,7 +11179,9 @@ kimi web --port 4310
 | :--- | :--- | :--- |
 | 终端运行 `kimi` 报缺少 Python 依赖或版本过旧 | 机器上残留了早期 Python 版 `kimi-cli`，PATH 优先级盖过了新版 TypeScript CLI | 执行 `which -a kimi` 排查冲突路径，卸载旧 pip 包后保留新版 `npm` / 官方二进制安装路径 |
 | 多轮长仓库对话费用高于预期，没有享受到 \$0.20 缓存价 | 每次提问都在系统提示词开头插入了动态时间戳或随机 UUID，导致前缀缓存全部失效 | 保持 `AGENTS.md` 与静态参考文档位于提示词最前方且内容稳定，仅把变化问题放在末尾 |
-| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） | ---
+| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） |
+
+---
 
 ---
 
@@ -11037,44 +11201,14 @@ Kimi Code 选择了一条更开放的协议路线：**`AGENTS.md` 承接项目�
 
 ## 2.1 零摩擦配置：`~/.kimi-code/config.toml` 与 `AGENTS.md` 继承
 
-Kimi Code 将运行时配置拆分为两个清爽文件：
-- `~/.kimi-code/config.toml`：模型、供应商端点、权限审批档位、多智能体并行上限与 MCP 配置；
-- `~/.kimi-code/tui.toml`：终端主题、快捷键与界面排版偏好。
-
-以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
+根目录 `AGENTS.md` 写项目约定，`~/.kimi-code/config.toml` 管理运行设置。已登录的用户只需把以下字段合并到配置顶层，置于所有表头之前。保留原有供应商和模型别名，避免覆盖登录配置。
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-权限档位建议遵守一条铁律：日常本地仓库保持 `always_ask`（高危写文件和 Shell 命令必须人工放行）；只有在隔离容器或独立 Git Worktree 跑自动化任务时，再按需传 `--auto`。至于项目规范，直接复用仓库根目录已有的 `AGENTS.md`——Codex、Antigravity 与 Kimi Code 全部原生读取，无需写三份重复文档。
+[配置参考](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)中，`default_plan_mode` 控制新建交互会话。用 `kimi --plan` 可以临时进入计划模式。[非交互调用](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) `kimi -p` 不应用该默认值。若评审不允许命令执行，再用 `[[permission.rules]]` 拒绝 Bash，并核对其他工具权限。
 
 ---
 
@@ -11133,7 +11267,9 @@ flowchart LR
 | :--- | :--- | :--- |
 | Zed / JetBrains 启动 `kimi acp` 立即断开报错 | GUI 编辑器未继承终端 `.zshrc` 的 `PATH` 或 `MOONSHOT_API_KEY` | 在编辑器 ACP 配置中填写 `kimi` 的绝对路径（`which kimi`），并显式声明密钥读取方式 |
 | 挂载 Figma MCP 后一直卡在初始化超时 | `FIGMA_API_KEY` 未导出或 `npx` 首次冷下载被网络代理阻塞 | 先在终端手动跑一次 `npx -y figma-developer-mcp --help` 预热缓存，再用 `/mcp-config` 复测连通性 |
-| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 | ---
+| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 |
+
+---
 
 ---
 
@@ -11157,7 +11293,9 @@ Kimi Code 把高频研发动作拆成了三个职责清晰的子代理，再往�
 | :--- | :--- | :--- | :--- |
 | **`explore`** | 严格只读（读文件、grep、查依赖） | 精炼的符号地图、调用链与影响面清单 | 吞掉几十个大文件搜索噪音，只把 1 页纸结论交回主会话 |
 | **`plan`** | 零代码修改 | 分阶段改造方案、互斥目录切分与验收命令 | 在动手前把设计分歧暴露出来，避免写一半返工 |
-| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 | ```mermaid
+| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 |
+
+```mermaid
 flowchart LR
     Req["大型重构需求"] --> Exp["explore (只读扫描全仓依赖)"]
     Exp -->|"输出精炼模块地图"| Plan["plan (划分互斥切片 + 验收断言)"]
@@ -11174,10 +11312,9 @@ flowchart LR
 
 ## 3.2 启动 多智能体并行协作与 429 速率平滑控制
 
-在 Kimi Code 中批量重构一个中大型 Web 仓库（例如全站把分散的旧色值与老版请求封装统一迁移到新 Design Tokens 与 Typed SDK）时，最稳的启动姿势是**显式锁死最大并发数**，防止蜂群瞬间把账号 RPM 打爆：
+按[官方环境变量说明](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html)，以下设置只限制启动阶段同时运行的子代理数量，不能保证全程不超过每分钟请求或 Token 配额。遇到 429 时，还要减少批量任务并等待限流窗口恢复。
 
 ```bash
-# 限制最大并发子代理为 4 个，避免触发 429 限流并保持 90% 缓存命中
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 ```
 
@@ -11199,10 +11336,10 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 终端异常自愈与防死循环硬护栏
 
-并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。在 `AGENTS.md` 与 `config.toml` 中同时立下三条硬规矩：
+并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。把以下三条重试规则写入 `AGENTS.md`，需要强制限制时在 CI 中单独设置重试上限。
 
 1. **错误栈三步归因**：连续出错时，必须先输出“报错根因假设 + 本次验证变量”，不得无解释直接重跑同一命令；
-2. **三振出局熔断（`max_retries_per_error = 3`）**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
+2. **三次失败后停止**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
 3. **禁止篡改断言逃避失败**：严禁通过删测试、`@ts-ignore` 或 `|| true` 让 CI 假绿。
 
 ---
@@ -11221,7 +11358,9 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 | :--- | :--- | :--- |
 | `/swarm` 跑了一半大片 Worker 报 `429 Too Many Requests` | 并发数开太大撞上账号 RPM/TPM 上限 | 立刻收敛 `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` 或 `3`，分批推进切片 |
 | 单个 Worker 把单元测试改成空跑来强行通过验收 | 未在 `AGENTS.md` 中明令禁止削弱断言，也未审阅测试 diff | 执行 `git diff -- '*.test.*' '*.spec.*'` 专审测试文件改动，打回任何删除断言或 `skip` 的提交 |
-| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 | ---
+| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 |
+
+---
 
 ---
 
@@ -11781,7 +11920,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
 | :--- | :--- | :--- | :--- |
 | **大型金融机构 / 央国企 / 云厂商专有区** | **Kimi K3.1 Pro**（~2.8T MoE / FP8 量化权重） | 多节点 H200 / B200 集群 + **vLLM / SGLang**（TP + EP 专家并行 + Prefix Caching） | 全行级投研审计、百万字合规与跨仓库内部编程中台 |
 | **中型律所 / 研发中心 / 区域医院** | **Kimi K2.5** 或领域微调版 | 单机 8×H100 / H20 + **SGLang / vLLM** | 部门级合同审查、病历结构化与内部知识库问答 |
-| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 | > **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
+| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 |
+
+> **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
 
 以下是使用 **vLLM** 启动兼容 OpenAI `/v1/chat/completions` 接口、并开启前缀缓存与工具调用解析的标准内网启动模板（以实际拉取的本地权重路径与集群并行度为准）：
 
@@ -11800,15 +11941,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-一旦内网网关跑起来，你的业务代码和员工电脑上的 **Kimi Code CLI** 完全无需重写，只需把 `~/.kimi-code/config.toml` 的 `base_url` 指向内网网关地址：
+以下[供应商与模型配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html)对应上面本机 8000 端口的服务。先检查模型名和服务端长度上限，内网部署时按实际地址调整。
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -11846,7 +11992,9 @@ flowchart LR
 | :--- | :--- | :--- |
 | 私有化集群拉起 1M 上下文后显存瞬间 OOM 崩溃 | `--max-model-len` 直接拉满 1M 但 KV Cache 显存与并发槽位估算不足 | 先按实际业务分布设 `--max-model-len 262144` 并启用 FP8 KV Cache 与 `--gpu-memory-utilization 0.90`，再按实测并发逐步上调 |
 | 客户内网安全扫描报出出网外连告警 | 容器启动时试图从 Hugging Face Hub 在线下载 tokenizer 或依赖脚本 | 提前在内网制品库完整落盘模型权重、tokenizer 与离线容器镜像，运行时设置 `HF_HUB_OFFLINE=1` 彻底断网验证 |
-| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code | ---
+| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code |
+
+---
 
 ---
 
@@ -11870,10 +12018,12 @@ flowchart LR
 
 | 研发 / 交付阶段 | 首选主力智能体 | 为什么这一步交给它最值 |
 | :--- | :--- | :--- |
-| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.2 + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
+| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.3 Astra + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
 | **高风险存量重构、CI 安全门禁与 `/design` 画板** | **Claude Code**（Claude 5.5 + Hooks + `/ship`） | 确定性 `PreToolUse` Hooks 零妥协挡危命，`/design` 到源码与 `/ship` 自动合并最稳 |
-| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab Colab 代理扩展 全家桶闭环 |
-| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 | ```mermaid
+| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab 代理扩展 全家桶闭环 |
+| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 |
+
+```mermaid
 flowchart LR
     Spec["共享根目录 AGENTS.md (唯一真相源)"]
     Spec --> S1["需求与多模态原型: Gemini AI Studio / Claude /design"]
@@ -11890,7 +12040,7 @@ flowchart LR
 
 1. **同一时间、同一目录只有一个写者**：无论是 Antigravity `/swarm`、Claude Subagents 还是 Kimi `coder`，并行开发必须用 Git Worktree 或互斥目录物理隔离，合入前统一跑仓库同一套构建与测试命令。
 2. **用统一脚本收口质量门禁**：不要依赖某一家厂商私有的检查口令；把单测、类型检查、死链扫描、三视口浏览器探针和引用校验全写成仓库内的 `npm run` / `python3` 脚本，四款工具全部运行同一套验收门禁。
-3. **每月做一次配额与定价复盘**：重点核对各家模型退役与调价节点（例如 2026-11-30 OpenAI `/v1/prompts` 与 Agent Builder 停用、2026-12-01 Gemini 4 Argon 恢复 \$4/\$20 标准价、2026-12-23 OpenAI GPT-5.6 Sol/Terra 从 Codex 退役），把固定研发订阅与生产按量 API 账单彻底分开核算。
+3. **核对迁移时间**。12 月 15 日起，旧项目的 [Argon 请求](https://ai.google.dev/gemini-api/docs/changelog)转到 Carbon。分别检查 [Kimi Code Plan](https://www.kimi.com/code/docs/) 的 K3 型号与 [Kimi API](https://platform.moonshot.ai/docs/pricing/chat) 的 K2 依赖，记录替代型号、回归样例和预算。
 
 ---
 
@@ -11921,6 +12071,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | 团队同时引入四款工具后，大家各写各的提示词导致代码风格撕裂 | 缺少共享仓库级 `AGENTS.md` 与统一 CI 格式化/Lint 门禁 | 立即收敛唯一 `AGENTS.md` 进 Git 主干，所有工具通过 `CLAUDE.md (@AGENTS.md)` 或原生读取共享规则，风格交给 Biome/ESLint/Prettier 强制执行 |
 | 盲目追求“全自动无人值守”导致线上误发布或误发客户消息 | 混淆了本地沙盒自动化与外部副作用操作（生产部署、推送、外发邮件、付款） | 在四款工具的规则中统一立下红线：任何提交推送、生产发布、外部发送与配置覆盖必须显式人工确认 |
-| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 | ---
+| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 |
+
+---
 
 ---

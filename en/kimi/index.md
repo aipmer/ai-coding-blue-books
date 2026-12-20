@@ -1,7 +1,7 @@
 ---
 title: "Kimi Practical Blue Book: Moonshot AI K3.1 Pro & Kimi Code Guide"
 description: "Overview of Moonshot AI, Kimi K3.1 Pro open weights, Kimi Code CLI/Web/ACP, finance/legal/medical pipelines, Kimi Slides, and 3D Make, with all 10 chapters and PDFs."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 # Kimi Practical Blue Book: K3.1 Multi-Agent Workflows, Verticals & Slides/3D
@@ -10,12 +10,14 @@ lastUpdated: 2026-11-26
 
 **Moonshot AI** (founded in 2023 in Beijing) specializes in ultra-long-context reasoning and high-efficiency open-weight MoE architectures. **Kimi K3.1 Pro** is its flagship open-weight multimodal model (~2.8T total / ~104B active parameters, native 1M context, MoonViT-V2 vision). **Kimi Code** brings that engine into terminal (`kimi`), local browser (`kimi web`), IDE protocol (`kimi acp` for Zed and JetBrains), and parallel multi-agent collaboration—complemented by **Kimi Slides** (native editable `.pptx`) and **3D Make** spatial coding.
 
-> **Book Focus**: Harness K3.1 Pro open weights and Kimi Code across IDE collaboration, regulated finance/legal/medical audits, Kimi Slides, 3D CAD, and on-prem vLLM deployments (verified **November 26, 2026**, edition `v1.0.0`).
+> **Book Focus**: Harness K3.1 Pro open weights and Kimi Code across IDE collaboration, regulated finance/legal/medical audits, Kimi Slides, 3D CAD, and on-prem vLLM deployments (verified **December 20, 2026**, edition `v1.0.0`).
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) applies MCP server updates automatically. Sending `/compact` during a reply queues compaction for the end of the turn.
 
 - [Start Reading Ch.01](/en/kimi/ch01_k31_architecture_cli)
 - [Download English PDF](/downloads/kimi_blue_book_en.pdf) · [中文版 PDF](/downloads/kimi_blue_book_zh.pdf)
 - [Companion Kimi Config, Citation Verifier & FreeCAD Kit](https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit)
-- [Generate Kimi `AGENTS.md` + `config.toml`](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate Kimi `AGENTS.md` + `config.toml`](/en/generator?agent=kimi) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#kimi)
 
 ---
 

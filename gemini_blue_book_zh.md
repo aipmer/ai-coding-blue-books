@@ -1,6 +1,6 @@
 # 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》
 
-**v1.0.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Gemini 实战蓝皮书封面](./images/gemini_cover.jpg)
 
@@ -43,15 +43,9 @@
 
 # Ch.01 告别单线程 CLI：Google Antigravity 架构与 Gemini 4 模型矩阵
 
-> **本章解决的工程麻烦**：面对 `Antigravity App`、`Antigravity IDE`、`agy CLI` 和企业版 `gemini` CLI 四个名字，以及 Gemini 4 的四个化学元素代号，不知道该装哪一套、什么时候用订阅配额、什么时候走 API，结果要么把 Pro 配额半小时烧光，要么 12 月 1 日 Argon 涨价翻倍才发现账单失控。
->
-> **实战落地收益**：明确 Antigravity 与 GCP 企业工具的选型边界，掌握 **Gemini 4（Carbon / Argon / Neon / Hydrogen）** 截至 2026 年 11 月 26 日的真实定价账本、**Orchestrator** 混排配置，以及 5 分钟将现有 Cursor / Claude / Codex 规则无损迁入 Antigravity Plugin。
->
-> **一句话结论**：单线程 CLI 只能线性串行改代码，Antigravity 把多模型路由、独立 Git Worktree 蜂群和内置浏览器视觉验证收进同一个调度平面。
+> 先分清开发工具的订阅额度与应用调用 API 的费用。下文以同一批请求比较 Helium 和 Carbon，并给出预算超限时退出的本地脚本。
 
-大多数开发者刚接触 Google 2026 年底的编码工具链时，第一道坎卡在命名上：桌面端有 Antigravity 2.x，终端里有 `agy`，谷歌云文档里还有一套 Gemini Code Assist 和 `gemini` CLI。装错入口，后面所有关于 `/swarm`、内置浏览器巡检和 AI Studio 一键导出的工作流都跑不通。
-
-把它们当成两套面向不同组织边界的产品，事情就清楚了。
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) 支持将浏览器选区加入对话。复现界面问题时，选中出错的组件，说明触发动作、实际结果和预期结果，再让智能体检查对应代码。12 月 18 日起，Helium 也能作为 Orchestrator 的执行模型。
 
 ---
 
@@ -65,35 +59,40 @@
 | **多模型混排** | 原生 **Orchestrator**（Neon/Carbon 规划 + Hydrogen 执行） | 偏固定模型端点绑定 |
 | **并发架构** | 原生 **`/swarm`**（Coordinator + Git Worktrees + 对抗性 Verifier） | 单会话或外部 CI 编排 |
 | **多模态与预览** | 内置浏览器子代理、原生生图、AI Studio 带上下文一键导出 | 侧重代码补全与 Cloud Shell 集成 |
-| **身份与认证** | Google AI Pro / Ultra 个人订阅，或设置 `AGY_ADC_AUTH` 走企业网关 | GCP 项目账号与 Vertex AI IAM 绑定 | 日常写业务、做多模态应用、需要一边改代码一边让代理打开浏览器测响应式排版，直接装 **Antigravity + `agy` CLI**。如果公司要求所有流量必须经由内部 Vertex AI 网关审计，依然可以用 `agy`，只需开启 `AGY_ADC_AUTH` 走 Application Default Credentials，不用放弃 `/swarm` 和本地定制插件。
+| **身份与认证** | Google AI Pro / Ultra 个人订阅，或设置 `AGY_ADC_AUTH` 走企业网关 | GCP 项目账号与 Vertex AI IAM 绑定 |
+
+日常写业务、做多模态应用、需要一边改代码一边让代理打开浏览器测响应式排版，直接装 **Antigravity + `agy` CLI**。如果公司要求所有流量必须经由内部 Vertex AI 网关审计，依然可以用 `agy`，只需开启 `AGY_ADC_AUTH` 走 Application Default Credentials，不用放弃 `/swarm` 和本地定制插件。
 
 ---
 
-## 1.2 Gemini 4 四大金刚选型账本（2026-11-26 核对）
+## 1.2 模型选型与预算
 
-Gemini 4 放弃了过去 `Pro / Flash / Ultra` 容易混淆的版本号，改用化学元素区分定位，全系标配 **1M 统一上下文窗口**。下面这份价格表直接关系到你的月度账单和配额续航：
+[Gemini API 更新记录](https://ai.google.dev/gemini-api/docs/changelog)显示，12 月 1 日 Carbon 和 Argon 结束首发价。自 12 月 15 日起，新项目无法调用 `gemini-4-argon`，存量项目自动路由到 `gemini-4-carbon` 并按 Carbon 计费。建议显式替换模型 ID，复测延迟、输出长度和预算。
 
-| 模型 ID | 工程定位 | 标准输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 关键提醒 |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| `gemini-4-hydrogen` | 极速日常执行、并行执行代理、批处理 | \$1.50 | 缓存优惠 | \$7.50 | 1M 窗口一口价，最适合跑高频文件修改与单测修复 |
-| `gemini-4-neon` | 复杂编码甜点、Orchestrator 默认协调器 | \$3.00 | \$0.15 | \$15.00 | 支持 `Low / Medium / High / XHigh` 四档思考力度 |
-| `gemini-4-argon` | 企业级复杂工程与长程知识推理 | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **硬节点预警：\$2/\$10 首发价截至 2026-11-30，12 月 1 日起翻倍** |
-| `gemini-4-carbon` | 旗舰深度探索、安全审计、硬核长链路排障 | \$2.00（首发档） | 缓存优惠 | \$10.00（首发档） | Pro / Ultra 订阅配额消耗最快，只用在真正卡壳的架构与根因定位 | > **账单防踩坑**：如果你在生产脚本或 CI 中绑定了 `gemini-4-argon`，请在 **2026 年 12 月 1 日** 之前复核月预算。常规代码修改和 PR 扫描优先切到 `gemini-4-hydrogen`（\$1.50/\$7.50）或 `gemini-4-neon`，把 Argon 和 Carbon 留给高价值架构评审。
+[标准 API 价格](https://ai.google.dev/gemini-api/docs/pricing)按每百万 Token 计，单位为美元。输入总量中命中缓存的部分只按缓存读取单价计算。
 
-你可以直接运行配套仓库中的零依赖脚本 [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) 测算 12 月前后同一批任务的真实差价：
+| 模型 | 输入 | 缓存读取 | 输出 | 示例任务 |
+| --- | ---: | ---: | ---: | --- |
+| `gemini-helium` | $1.50 | $0.075 | $7.50 | 高频编码、并行子任务 |
+| `gemini-4-hydrogen` | $1.50 | $0.075 | $7.50 | 已上线的批处理任务 |
+| `gemini-4-neon` | $3.00 | $0.15 | $15.00 | 多步编码 |
+| `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | 跨模块排障 |
+
+Helium 支持最高 1M 上下文，单次请求默认 64K。分析 PDF 时默认使用页面图像，需要原文再显式加入 `page_text`，并计入新增文本费用。
+
+从仓库根目录运行[预算脚本](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs)。下例输入 90 万，其中缓存命中 30 万，输出 15 万。
 
 ```bash
-# 对比 2026-11-28 与 2026-12-05 运行同一批 Argon 任务的费用差异
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-11-28 \
+  --model gemini-helium --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-12-05 \
+  --model gemini-4-carbon --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 ```
 
-第二条命令会直接返回 `BLOCKED_OVER_BUDGET` 并以退出码 `2` 拦截，适合挂在 CI 或批处理脚本入口做硬限流。
+Helium 估算 $2.0475，通过检查。Carbon 估算 $5.46，超出 $5 预算，返回 `BLOCKED_OVER_BUDGET` 并以状态码 `2` 退出。
 
 ---
 
@@ -101,7 +100,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 很多团队抱怨“Gemini 4 强是很强，但改个小按钮也要思考十几秒”。根本原因是把旗舰推理模型当成了流水线打字机。
 
-Antigravity 2.x 的 **Orchestrator** 解决的就是这个错配问题：由 `gemini-4-neon` 或 `gemini-4-carbon` 负责读需求、拆步骤、审边界，把具体文件读写、测试补全和样式微调分发给 `gemini-4-hydrogen`。实测复杂任务整体耗时下降约 19%，同时 Google AI Pro（\$19.99/月）订阅配额续航翻倍。
+让规划模型拆解需求并标注验收条件，执行模型按文件分工。对同一批任务记录耗时、通过率和额度消耗，再决定是否启用 Orchestrator。
 
 ```mermaid
 flowchart LR
@@ -181,8 +180,10 @@ agy -p "运行 migrate-agent-settings，扫描当前项目的 .claude/、.cursor
 | 故障现象 | 致命根因 | 即刻自救方案 |
 | :--- | :--- | :--- |
 | Pro 订阅配额半小时见底，频繁触发冷却 | 全局默认锁死了 `gemini-4-carbon` + `XHigh` 思考档位，连改文案都在烧旗舰额度 | 切换默认模型为 `gemini-4-neon`（`medium`）并开启 Orchestrator 下放给 `gemini-4-hydrogen`；仅在复杂排障时临时点名 Carbon |
-| 12 月初 API 账单突然比 11 月翻倍 | 脚本中硬编码了 `gemini-4-argon`，未留意 2026-12-01 从 \$2/\$10 恢复为 \$4/\$20 标准价 | 用 `check_gemini_quota.mjs --date 2026-12-01` 复算所有批处理任务，日常任务改走 `gemini-4-hydrogen` 并开启 Context Caching |
-| 迁移 Cursor / Claude 配置后规则互相打架 | 同时保留了旧全局提示词与重复的 `.agents/rules/`，导致模型指令冲突 | 执行 `/plugin` 查看已加载插件清单，只保留一份唯一真相源（根目录 `AGENTS.md` + 路径级 `.agents/rules/`） | ---
+| 旧项目账单变高 | Argon 已按 Carbon 路由和计费 | 改用明确的模型 ID，重新运行预算脚本 |
+| 迁移 Cursor / Claude 配置后规则互相打架 | 同时保留了旧全局提示词与重复的 `.agents/rules/`，导致模型指令冲突 | 执行 `/plugin` 查看已加载插件清单，只保留一份唯一真相源（根目录 `AGENTS.md` + 路径级 `.agents/rules/`） |
+
+---
 
 ---
 
@@ -542,16 +543,20 @@ diagnoseBugVideo("./bug-repro.mp4").catch(console.error);
 | **上行音频** | Raw 16-bit PCM, `16kHz`, Little-Endian, 单声道 | 前端用 `AudioWorklet` 按 100ms 切片推送，勿用主线程 `ScriptProcessorNode` |
 | **上行视频** | JPEG 抽帧，`<= 1 FPS`，长边 `768px` | 绝大多数陪练/质检场景 1 FPS 足够清晰，盲目推 15 FPS 只会爆账单与带宽 |
 | **下行音频** | Raw 16-bit PCM, `24kHz`, Little-Endian | 客户端维护抖动缓冲队列；收到 `interrupted: true` 时立即清空播放队列 |
-| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token | 下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+| **鉴权安全** | 后端签发 **Ephemeral Token（短效令牌）** | 浏览器绝不直连暴露长效 `GEMINI_API_KEY`，由服务端签发分钟级会话 Token |
+
+下面是一段标准 Live Session 连接与打断处理核心逻辑（`@google/genai`）：
+
+本例使用 12 月 16 日发布的 `gemini-live-1` 和 `BidiGenerateContent`。后端通过 `/v1beta/auth_tokens` 签发[短效令牌](https://ai.google.dev/gemini-api/docs/ephemeral-tokens)。Live Interactions 需要按会话签发另一类令牌，不能混用。
 
 ```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (pcm24kBase64: string) => void, onInterrupt: () => void) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -619,7 +624,9 @@ export async function startLiveAssistant(ephemeralToken: string, onAudioChunk: (
 | :--- | :--- | :--- |
 | Live API 播报像机器人慢放或尖声加速 | 把服务端返回的 `24kHz` PCM 按 `16kHz` 或 `48kHz` 喂给了 Web Audio `AudioContext` | 创建播放上下文时显式指定 `sampleRate: 24000`，上行采集单独做重采样到 `16000` |
 | 用户打断说话后，旧回答还在继续念完 | 未监听 `serverContent.interrupted` 事件，本地已排队的 `AudioBufferSourceNode` 没有立刻停止 | 收到 `interrupted` 标志时，遍历调用队列中所有待播节点的 `.stop()` 并重置播放时间戳 |
-| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 | ---
+| 长视频分析直接报错超时或账单暴涨 | 未压缩原始 4K 60fps 录屏，或对 1 小时视频全量高帧率扫描 | 先用 `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` 降采样再上传 |
+
+---
 
 ---
 
@@ -1305,7 +1312,7 @@ export async function withCreditGuard<T>(
 | **本地日常写代码、单会话调试、轻量插件开发** | **Google AI Pro（\$19.99/月）** + Orchestrator（Neon + Hydrogen） | 月费固定可预期；开启 Orchestrator 把 70% 文件读写下沉给 Hydrogen，Pro 额度够大多数独立开发者全天高强度编码 |
 | **高并发 多智能体协作、重度长程重构** | **Google AI Ultra** 或 **Antigravity + 企业 `AGY_ADC_AUTH`** | 更高并发窗口与更充裕的 Carbon / Neon 速率配额，减少高峰期排队冷却 |
 | **对外 SaaS 线上接口、CI 自动化、大批量音视频处理** | **Gemini API / Vertex AI 按量计费**（严禁拿个人订阅做服务中转） | 合法合规且具备独立 SLA、项目级配额隔离；默认 `gemini-4-hydrogen`（\$1.50/\$7.50）兜底，长系统提示词与共享文档全部挂 Context Caching |
-| **2026-12-01 价格切换专项复核** | 检查所有 `gemini-4-argon` 调用点 | 2026-11-30 后 Argon 恢复 \$4/\$20 标准价；无需极限推理的线上接口提前切至 `gemini-4-hydrogen` 或 `gemini-4-neon` | 一套典型的“一人公司健康账单”结构应该是：**研发工具固定月费可控 + 线上每个付费用户的多模态 API 成本被 Credits 网关死死锁在营收的 15%–20% 以内。**
+| **12 月模型迁移** | 审核 `gemini-4-argon` 调用点 | 12 月 15 日起旧项目按 Carbon 路由和计费，新项目直接选择可用模型 |
 
 ---
 
@@ -1346,7 +1353,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 ## 新手极速上手 3 步走
 
-1. **做一次账单分流体检**：检查你手头所有项目，确认开发机编码走订阅/企业网关、线上服务全部走独立服务端 `GEMINI_API_KEY`，且无任何 `gemini-4-argon` 遗留未评估 12 月 1 日调价。
+1. 分开核对开发订阅与生产 API 账单，按[官方更新](https://ai.google.dev/gemini-api/docs/changelog)迁移 Argon，并以实际缓存命中量测算费用。
 2. **收藏官方一手校验入口**：把 `https://antigravity.google/llms.txt` 与 Gemini API 定价页加入团队书签，每月固定做一次模型 ID 与配额复盘。
 3. **横向对比选准第二把主力工具**：回到 [2026 四大 AI 编程智能体横向选型总表](/compare)，结合你的仓库规模决定如何把 **Gemini Antigravity** 与 **Codex**（极速全栈 MVP）、**Claude Code**（Hooks 与大型存量治理）或 **Kimi Code**（高性价比 ACP 蜂群）组合使用。
 
@@ -1358,6 +1365,8 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | :--- | :--- | :--- |
 | 盲目把线上默认模型切换为当天新发布的 preview 版导致线上 JSON 解析大面积报错 | Preview 模型输出格式或限流档位尚未稳定，且未经回归测试直接切全量 | 生产环境只绑定稳定版或经过灰度评测的模型 ID，通过环境变量灰度切流 5% 观察 24 小时再放量 |
 | 引入 Three.js 3D 预览后整站 Lighthouse 性能分暴跌 | 把 Three.js 静态 `import` 进了全局布局，导致不需要 3D 的页面首屏也下载大包 | 改为路由级动态 `import("three")` 或点击预览按钮后再加载，并监控首屏 JS 体积预算 |
-| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 | ---
+| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 |
+
+---
 
 ---

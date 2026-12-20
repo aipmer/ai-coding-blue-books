@@ -1,7 +1,7 @@
 ---
 title: "Ch.09 政企合规与商业化落地：vLLM / SGLang 私有化部署与垂直 Agent 产品化"
 description: "释放 Kimi K3.1 Pro 与 K2.5 开源权重红利，基于 vLLM / SGLang 搭建金融、律所与医院内网离线推理集群，并将长文档审计与原生 PPT 封装为高客单价垂直 SaaS。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Kimi 专页](/kimi/) | [上一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)
@@ -28,7 +28,9 @@ lastUpdated: 2026-11-26
 | :--- | :--- | :--- | :--- |
 | **大型金融机构 / 央国企 / 云厂商专有区** | **Kimi K3.1 Pro**（~2.8T MoE / FP8 量化权重） | 多节点 H200 / B200 集群 + **vLLM / SGLang**（TP + EP 专家并行 + Prefix Caching） | 全行级投研审计、百万字合规与跨仓库内部编程中台 |
 | **中型律所 / 研发中心 / 区域医院** | **Kimi K2.5** 或领域微调版 | 单机 8×H100 / H20 + **SGLang / vLLM** | 部门级合同审查、病历结构化与内部知识库问答 |
-| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 | > **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
+| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 |
+
+> **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
 
 以下是使用 **vLLM** 启动兼容 OpenAI `/v1/chat/completions` 接口、并开启前缀缓存与工具调用解析的标准内网启动模板（以实际拉取的本地权重路径与集群并行度为准）：
 
@@ -47,15 +49,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-一旦内网网关跑起来，你的业务代码和员工电脑上的 **Kimi Code CLI** 完全无需重写，只需把 `~/.kimi-code/config.toml` 的 `base_url` 指向内网网关地址：
+以下[供应商与模型配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html)对应上面本机 8000 端口的服务。先检查模型名和服务端长度上限，内网部署时按实际地址调整。
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -93,6 +100,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | 私有化集群拉起 1M 上下文后显存瞬间 OOM 崩溃 | `--max-model-len` 直接拉满 1M 但 KV Cache 显存与并发槽位估算不足 | 先按实际业务分布设 `--max-model-len 262144` 并启用 FP8 KV Cache 与 `--gpu-memory-utilization 0.90`，再按实测并发逐步上调 |
 | 客户内网安全扫描报出出网外连告警 | 容器启动时试图从 Hugging Face Hub 在线下载 tokenizer 或依赖脚本 | 提前在内网制品库完整落盘模型权重、tokenizer 与离线容器镜像，运行时设置 `HF_HUB_OFFLINE=1` 彻底断网验证 |
-| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code | ---
+| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code |
+
+---
 
 [返回 Kimi 专页](/kimi/) | [上一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)

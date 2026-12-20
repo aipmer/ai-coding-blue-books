@@ -1,7 +1,7 @@
 ---
 title: "AI Collaboration Rules Generator: Codex, Claude Code, Gemini Antigravity & Kimi Code"
 description: "Generate ready-to-drop project rules and tool-specific configs in 30 seconds for OpenAI Codex (AGENTS.md), Claude Code (CLAUDE.md + Hooks), Gemini Antigravity (.agents/rules), and Kimi Code (config.toml)."
-lastUpdated: 2026-11-27
+lastUpdated: 2026-12-20
 ---
 
 # AI Collaboration Rules Generator (AGENTS.md / CLAUDE.md)
@@ -10,6 +10,10 @@ lastUpdated: 2026-11-27
 
 <ClientOnly>
 <div class="generator-app">
+<div class="rule-preferences">
+  <span>{{ storageAvailable ? 'Settings and project name are saved in this browser.' : 'Browser storage unavailable. Changes last until you leave.' }}</span>
+  <button type="button" @click="resetPreferences">Reset settings</button>
+</div>
 <div class="form-grid">
   <div class="form-group">
     <label class="label">0. Select Target AI Coding Agent (matches rules format & companion config):</label>
@@ -38,35 +42,37 @@ lastUpdated: 2026-11-27
     </select>
   </div>
   <div class="form-group">
-    <label class="label">2. Project Name:</label>
-    <input type="text" v-model="projectName" class="text-input" placeholder="e.g.: my-awesome-saas" />
+    <label class="label" for="project-name">2. Project Name:</label>
+    <input id="project-name" required :aria-invalid="!validName" :aria-describedby="validName ? undefined : 'project-error'" type="text" v-model="projectName" class="text-input" placeholder="e.g.: my-awesome-saas" />
+    <p v-if="!validName" id="project-error" role="alert">Enter a project name. Spaces alone are invalid.</p>
   </div>
   <div class="form-group">
     <label class="label">3. Execution Environment & Permissions:</label>
     <select v-model="sandboxLevel" class="select-input">
       <option value="standard">Standard Development Mode (Install, test, build allowed; no production writes or secret leakage)</option>
       <option value="strict">Strict Read-Only Protection (AI only proposes plans/diffs; terminal execution banned; human PR review required)</option>
-      <option value="local">Local Integration Mode (Allow local ports, Docker DBs, and staging APIs; destructive or prod actions require confirmation)</option>
+      <option value="local">Local integration (request service access as needed, keep workspace restrictions)</option>
     </select>
   </div>
   <div class="form-group">
     <label class="label">4. Core Safety Guardrails:</label>
     <div class="checkbox-group">
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.antiLoop" />
         <span>Stop Infinite Loops (Prevent Loop): Abort on 2 consecutive test/build failures and emit diagnostic notes instead of blindly retrying</span>
       </label>
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.noPlaceholder" />
         <span>Ban Fake Stubs (No Placeholders): Strictly forbid TODOs, mock stubs, or empty functions; all delivered code must be runnable</span>
       </label>
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.noExternalDeps" />
         <span>Dependency Guard: Prefer standard libraries and built-in APIs; forbid unapproved heavy third-party packages</span>
       </label>
       <label class="checkbox-item">
         <input type="checkbox" v-model="rules.enforceValidation" />
-        <span>Deliver with Tests (Verification Specs): Must run automated tests and production build checks with exit code 0 before delivery</span>
+        <span v-if="strict">Include a checklist for a human to run. The agent only proposes a plan.</span>
+        <span v-else>Deliver with Tests (Verification Specs): Must run automated tests and production build checks with exit code 0 before delivery</span>
       </label>
     </div>
   </div>
@@ -76,10 +82,10 @@ lastUpdated: 2026-11-27
   <div class="output-header">
     <span class="output-title">Primary Project Rules: <code>{{ primaryFile.path }}</code></span>
     <div class="output-actions">
-      <button type="button" class="btn-secondary" @click="downloadFile(primaryFile.downloadName, primaryContent)">
+      <button type="button" class="btn-secondary" :disabled="!validName" @click="downloadFile(primaryFile.downloadName, primaryContent)">
         Download {{ primaryFile.downloadName }}
       </button>
-      <button type="button" class="btn-copy" @click="copyText(primaryContent, 'primary')">
+      <button type="button" class="btn-copy" :disabled="!validName" @click="copyText(primaryContent, 'primary')">
         {{ copiedKey === 'primary' ? 'Copied to Clipboard' : 'Copy Rules' }}
       </button>
     </div>
@@ -91,37 +97,25 @@ lastUpdated: 2026-11-27
   <div class="output-header">
     <span class="output-title">Companion Tool Config: <code>{{ companionFile.path }}</code></span>
     <div class="output-actions">
-      <button type="button" class="btn-secondary" @click="downloadFile(companionFile.downloadName, companionContent)">
+      <button type="button" class="btn-secondary" :disabled="!validName" @click="downloadFile(companionFile.downloadName, companionContent)">
         Download {{ companionFile.downloadName }}
       </button>
-      <button type="button" class="btn-copy" @click="copyText(companionContent, 'companion')">
+      <button type="button" class="btn-copy" :disabled="!validName" @click="copyText(companionContent, 'companion')">
         {{ copiedKey === 'companion' ? 'Copied to Clipboard' : 'Copy Config' }}
       </button>
     </div>
   </div>
   <p class="companion-hint">{{ companionFile.hint }}</p>
+  <p v-if="strict" class="companion-hint">A read-only sandbox or plan mode can still permit some commands. Disable terminal tools in the client to enforce a complete ban.</p>
   <pre class="code-preview"><code>{{ companionContent }}</code></pre>
 </div>
 </div>
 </ClientOnly>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
-type AgentKey = 'codex' | 'claude' | 'gemini' | 'kimi'
-
-const selectedAgent = ref<AgentKey>('codex')
-const selectedStack = ref('nextjs')
-const projectName = ref('my-saas-mvp')
-const sandboxLevel = ref('standard')
-const copiedKey = ref<'' | 'primary' | 'companion'>('')
-
-const rules = ref({
-  antiLoop: true,
-  noPlaceholder: true,
-  noExternalDeps: true,
-  enforceValidation: true
-})
+import { useRulePreferences, toolConfig, useRuleExport, type AgentKey } from '../.vitepress/ruleExports'
 
 const stackConfigs: Record<string, { name: string; buildCmd: string; testCmd: string; specificRules: string[] }> = {
   nextjs: {
@@ -240,10 +234,14 @@ const stackConfigs: Record<string, { name: string; buildCmd: string; testCmd: st
   }
 }
 
+const { selectedAgent, selectedStack, projectName, sandboxLevel, rules, resetPreferences, storageAvailable } =
+  useRulePreferences(Object.keys(stackConfigs))
+const strict = computed(() => sandboxLevel.value === 'strict')
+
 const sandboxText: Record<string, string> = {
   standard: '- Standard Development Mode: Package installation, testing, and building are allowed. Production writes and credential leakage are strictly forbidden.',
   strict: '- Strict Read-Only Protection: Agent operates read-only. Terminal commands are forbidden and all changes require human review via Pull Requests.',
-  local: '- Local Integration Mode: Allow local ports, Docker databases, and staging APIs. Destructive actions, force pushes, or production deploys require explicit human confirmation.'
+  local: '- Local integration: Work within the project. Check the target and request access to local services, Docker or test APIs as needed. Get approval before deleting data, replacing configuration, pushing or deploying.'
 }
 
 const primaryFile = computed(() => {
@@ -258,22 +256,22 @@ const companionFile = computed(() => {
     codex: {
       path: '~/.codex/config.toml',
       downloadName: 'config.toml',
-      hint: 'Controls OpenAI Codex CLI default model, approval policy, and sandbox boundary.'
+      hint: 'Merge into your config to keep model settings. Local integration does not grant unrestricted network or file access.'
     },
     claude: {
       path: '.claude/settings.json',
       downloadName: 'settings.json',
-      hint: 'Deterministic PreToolUse hook that inspects every Bash command and exits with code 2 to block rm -rf /, .env reads, or git push --force.'
+      hint: 'Read-only mode denies shell and editing tools. Development modes use a Node.js PreToolUse hook for selected risky commands.'
     },
     gemini: {
       path: '.agents/rules/project.md',
       downloadName: 'project.md',
-      hint: 'Save under .agents/rules/ so Google Antigravity automatically enforces responsive QA, dual-review planning, and model routing.'
+      hint: 'Save under .agents/rules/ alongside the root AGENTS.md.'
     },
     kimi: {
       path: '~/.kimi-code/config.toml',
       downloadName: 'config.toml',
-      hint: 'Configures Kimi Code with kimi-k3.1-pro, 1M context budget, permission mode, and explore/plan/coder subagents.'
+      hint: 'Merge at the top level and keep your signed-in provider and model. Plan mode applies to new interactive sessions.'
     }
   }
   return map[selectedAgent.value]
@@ -281,11 +279,20 @@ const companionFile = computed(() => {
 
 const primaryContent = computed(() => {
   const stack = stackConfigs[selectedStack.value]
-  const pName = projectName.value || 'my-project'
+  const pName = projectName.value.trim()
+  if (!pName) return ''
 
   let core = `## Project Signature\n`
   core += `- **Project Name**: ${pName}\n`
   core += `- **Target Stack**: ${stack.name}\n`
+  if (strict.value) {
+    core += `\n${sandboxText.strict}\n`
+    core += "Inspect existing material and report findings, suggestions and unverified items. Do not edit files, run commands or delegate execution.\n"
+    if (rules.value.enforceValidation) {
+      core += `\n## Manual verification for the human reviewer only\n\n\`\`\`bash\n${stack.testCmd}\n${stack.buildCmd}\n\`\`\`\n`
+    }
+    return '# ' + primaryFile.value.path + '\n\n' + core
+  }
   core += `- **Collaboration Principle**: Prefer small, verifiable edits; inspect existing code first and never fabricate unverified configs or test passes\n\n`
 
   core += `## Execution Boundaries\n`
@@ -321,71 +328,26 @@ const primaryContent = computed(() => {
 })
 
 const companionContent = computed(() => {
-  const isStrict = sandboxLevel.value === 'strict'
-  const isLocal = sandboxLevel.value === 'local'
-
-  if (selectedAgent.value === 'codex') {
-    const approval = isStrict ? 'untrusted' : 'on-request'
-    const sandbox = isStrict ? 'read-only' : isLocal ? 'danger-full-access' : 'workspace-write'
-    return `# ~/.codex/config.toml (OpenAI Codex CLI)\nmodel = "gpt-6.2-sol"\nmodel_reasoning_effort = "medium"\napproval_policy = "${approval}"\nsandbox_mode = "${sandbox}"\n\n[profiles.deep-debug]\nmodel = "gpt-6.2-astra"\nmodel_reasoning_effort = "high"\n`
-  }
-
-  if (selectedAgent.value === 'claude') {
-    const guardCmd = `node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));const cmd=(d.tool_input&&d.tool_input.command)||'';const blocked=[/rm\\s+-rf\\s+(\\/|~|\\.)/,/git\\s+push\\s+.*--force/,/\\.env\\b/];if(blocked.some(r=>r.test(cmd))){console.error('[Hook Blocked] Dangerous command rejected: '+cmd);process.exit(2);}"`
-    return JSON.stringify(
-      {
-        hooks: {
-          PreToolUse: [
-            {
-              matcher: 'Bash',
-              hooks: [
-                {
-                  type: 'command',
-                  command: guardCmd
-                }
-              ]
-            }
-          ]
-        }
-      },
-      null,
-      2
-    )
-  }
-
-  if (selectedAgent.value === 'gemini') {
-    return `---\ntrigger: always_on\ndescription: "${projectName.value || 'my-project'} visual QA and dual-review guardrails"\n---\n\n# Antigravity Project Rules\n\n## Visual & Cross-Device QA\n- Verify UI changes across 390px, 768px, and 1440px viewports with >= 12px visible text and zero horizontal overflow.\n- Validate real user flows in the browser; a passing build does not replace visual verification.\n\n## Dual-Review Planning & Model Routing\n- Draft major architecture or data plans with Gemini 4 Carbon / Argon and run an adversarial review pass before bulk edits.\n- Let Antigravity Orchestrator route routine edits and test loops to Gemini 4 Hydrogen for lower latency and quota cost.\n`
-  }
-
-  return `# ~/.kimi-code/config.toml (Kimi Code)\n[runtime]\nmodel = "kimi-k3.1-pro"\npermission_mode = "${isStrict ? 'always_ask' : 'auto'}"\nmax_context_tokens = 1000000\n\n[subagents]\nexplore = true\nplan = true\ncoder = true\n`
+  const name = projectName.value.trim()
+  return name ? toolConfig(selectedAgent.value, sandboxLevel.value, name, true) : ''
 })
 
-async function copyText(text: string, key: 'primary' | 'companion') {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedKey.value = key
-    setTimeout(() => {
-      if (copiedKey.value === key) copiedKey.value = ''
-    }, 2500)
-  } catch (err) {
-    alert('Failed to copy. Please manually select and copy.')
-  }
-}
-
-function downloadFile(filename: string, content: string) {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  URL.revokeObjectURL(url)
-}
+const { validName, copiedKey, copyText, downloadFile } = useRuleExport(
+  projectName, primaryContent, companionContent, true
+)
 </script>
 
 <style scoped>
+#project-error {
+  color: var(--vp-c-danger-1);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.output-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .generator-app {
   margin-top: 24px;
   max-width: 100%;

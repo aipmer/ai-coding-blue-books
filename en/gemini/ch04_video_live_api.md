@@ -1,7 +1,7 @@
 ---
 title: "Ch.04 Video Understanding & Gemini Live API Real-Time Applications"
 description: "Turn bug screen recordings into timestamped root-cause diagnoses, build low-latency bidirectional audio/video assistants with @google/genai Live API, and eliminate multimodal hallucination."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [Back to Gemini Hub](/en/gemini/) | [Prev: AI Studio Handoff](/en/gemini/ch03_ai_studio_handoff) | [Next: Workspace MCP Automation](/en/gemini/ch05_workspace_mcp)
@@ -96,7 +96,11 @@ Gemini Live streams audio and JPEG frames over one stateful WebSocket and suppor
 | **Upstream Audio** | Raw 16-bit PCM, `16kHz`, Little-Endian, mono | Capture via `AudioWorklet` in 100ms chunks |
 | **Upstream Video** | JPEG frames, `<= 1 FPS`, `768px` long edge | 1 FPS handles inspection/coaching without burning bandwidth |
 | **Downstream Audio** | Raw 16-bit PCM, `24kHz`, Little-Endian | Flush queued audio buffers immediately on `interrupted: true` |
-| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code | ```typescript
+| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code |
+
+This example uses `gemini-live-1` (December 16) with `BidiGenerateContent`. Mint an [ephemeral token](https://ai.google.dev/gemini-api/docs/ephemeral-tokens) on the server via `/v1beta/auth_tokens`. Live Interactions requires a different, interaction-scoped token.
+
+```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(
@@ -104,10 +108,10 @@ export async function startLiveAssistant(
   onAudioChunk: (pcm24kBase64: string) => void,
   onInterrupt: () => void
 ) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: process.env.GEMINI_LIVE_MODEL || "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -169,6 +173,8 @@ export async function startLiveAssistant(
 | :--- | :--- | :--- |
 | Live audio plays slow-motion or chipmunk-pitched | 24kHz server PCM played on a 16kHz or 48kHz `AudioContext` | Construct playback `AudioContext({ sampleRate: 24000 })` while resampling mic capture to `16000` |
 | Old audio keeps playing after user interrupts | Client ignores `serverContent.interrupted` | Call `.stop()` on all queued `AudioBufferSourceNode` instances and reset playback cursor on interrupt |
-| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` | ---
+| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` |
+
+---
 
 [Back to Gemini Hub](/en/gemini/) | [Prev: AI Studio Handoff](/en/gemini/ch03_ai_studio_handoff) | [Next: Workspace MCP Automation](/en/gemini/ch05_workspace_mcp)

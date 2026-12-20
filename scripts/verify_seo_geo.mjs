@@ -61,6 +61,8 @@ const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
 for (const url of [
   'https://book.pmer.cn/',
   'https://book.pmer.cn/en/',
+  'https://book.pmer.cn/updates',
+  'https://book.pmer.cn/en/updates',
   'https://book.pmer.cn/compare',
   'https://book.pmer.cn/en/compare',
   'https://book.pmer.cn/codex/',

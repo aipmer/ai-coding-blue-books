@@ -311,7 +311,7 @@ describe('Tier 1 - Feature Coverage', () => {
     for (const link of internalLinks) {
       if (link.startsWith('http')) continue;
       // Resolve path
-      let clean = link.replace(/^\//, '');
+      const clean = new URL(link, 'https://book.pmer.cn').pathname.slice(1);
       if (!clean.endsWith('.md') && !clean.endsWith('.pdf') && !clean.endsWith('.html')) {
         const mdPath = `${clean}.md`;
         const indexPath = `${clean}/index.md`;

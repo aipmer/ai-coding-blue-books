@@ -1,7 +1,7 @@
 ---
 title: "Ch.10 2026 前沿瞭望：Gemini 4 演进路线、配额精算与跨界空间智能"
 description: "拆解 Google AI Pro/Ultra 订阅配额与 Gemini API 按量计费的混合省钱架构，前瞻 AI Studio Three.js 与 Web 3D 空间推理落地，附官方追踪清单与升级自检命令。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Gemini 专页](/gemini/) | [上一章：多模态商业化闭环实战](/gemini/ch09_multimodal_commercial_saas)
@@ -29,7 +29,7 @@ lastUpdated: 2026-11-26
 | **本地日常写代码、单会话调试、轻量插件开发** | **Google AI Pro（\$19.99/月）** + Orchestrator（Neon + Hydrogen） | 月费固定可预期；开启 Orchestrator 把 70% 文件读写下沉给 Hydrogen，Pro 额度够大多数独立开发者全天高强度编码 |
 | **高并发 多智能体协作、重度长程重构** | **Google AI Ultra** 或 **Antigravity + 企业 `AGY_ADC_AUTH`** | 更高并发窗口与更充裕的 Carbon / Neon 速率配额，减少高峰期排队冷却 |
 | **对外 SaaS 线上接口、CI 自动化、大批量音视频处理** | **Gemini API / Vertex AI 按量计费**（严禁拿个人订阅做服务中转） | 合法合规且具备独立 SLA、项目级配额隔离；默认 `gemini-4-hydrogen`（\$1.50/\$7.50）兜底，长系统提示词与共享文档全部挂 Context Caching |
-| **2026-12-01 价格切换专项复核** | 检查所有 `gemini-4-argon` 调用点 | 2026-11-30 后 Argon 恢复 \$4/\$20 标准价；无需极限推理的线上接口提前切至 `gemini-4-hydrogen` 或 `gemini-4-neon` | 一套典型的“一人公司健康账单”结构应该是：**研发工具固定月费可控 + 线上每个付费用户的多模态 API 成本被 Credits 网关死死锁在营收的 15%–20% 以内。**
+| **12 月模型迁移** | 审核 `gemini-4-argon` 调用点 | 12 月 15 日起旧项目按 Carbon 路由和计费，新项目直接选择可用模型 |
 
 ---
 
@@ -70,7 +70,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 ## 新手极速上手 3 步走
 
-1. **做一次账单分流体检**：检查你手头所有项目，确认开发机编码走订阅/企业网关、线上服务全部走独立服务端 `GEMINI_API_KEY`，且无任何 `gemini-4-argon` 遗留未评估 12 月 1 日调价。
+1. 分开核对开发订阅与生产 API 账单，按[官方更新](https://ai.google.dev/gemini-api/docs/changelog)迁移 Argon，并以实际缓存命中量测算费用。
 2. **收藏官方一手校验入口**：把 `https://antigravity.google/llms.txt` 与 Gemini API 定价页加入团队书签，每月固定做一次模型 ID 与配额复盘。
 3. **横向对比选准第二把主力工具**：回到 [2026 四大 AI 编程智能体横向选型总表](/compare)，结合你的仓库规模决定如何把 **Gemini Antigravity** 与 **Codex**（极速全栈 MVP）、**Claude Code**（Hooks 与大型存量治理）或 **Kimi Code**（高性价比 ACP 蜂群）组合使用。
 
@@ -82,6 +82,8 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | :--- | :--- | :--- |
 | 盲目把线上默认模型切换为当天新发布的 preview 版导致线上 JSON 解析大面积报错 | Preview 模型输出格式或限流档位尚未稳定，且未经回归测试直接切全量 | 生产环境只绑定稳定版或经过灰度评测的模型 ID，通过环境变量灰度切流 5% 观察 24 小时再放量 |
 | 引入 Three.js 3D 预览后整站 Lighthouse 性能分暴跌 | 把 Three.js 静态 `import` 进了全局布局，导致不需要 3D 的页面首屏也下载大包 | 改为路由级动态 `import("three")` 或点击预览按钮后再加载，并监控首屏 JS 体积预算 |
-| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 | ---
+| 升级工具后老脚本里的 CLI 参数报未知选项错误 | 未核对 `/changelog` 中的弃用说明就直接升级了全局 CLI | 运行 `agy --help` 与 `/changelog` 核对新参数签名，将自动化脚本锁在经过 CI 验证的稳定参数子集上 |
+
+---
 
 [返回 Gemini 专页](/gemini/) | [上一章：多模态商业化闭环实战](/gemini/ch09_multimodal_commercial_saas)

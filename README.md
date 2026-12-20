@@ -4,7 +4,7 @@
 
 [在线阅读站 book.pmer.cn](https://book.pmer.cn/) | [AI 协作规则生成器](https://book.pmer.cn/generator) | [工具对比](https://book.pmer.cn/compare) | [更多 AI 发现](https://pmer.cn/ai/) | [English Version](#english-version)
 
-> 面向独立开发者与工程团队的开源双语实战指南（资料核对至 **2026 年 11 月 27 日**），由 [pmer.cn](https://pmer.cn) 主理人 Hunk Wu（[@ai_pmer](https://x.com/ai_pmer)）独立编写维护。
+> 面向独立开发者与工程团队的开源双语实战指南（资料更新于 **2026 年 12 月 20 日**），由 [pmer.cn](https://pmer.cn) 主理人 Hunk Wu（[@ai_pmer](https://x.com/ai_pmer)）独立编写维护。
 >
 > 本仓库（`aipmer/ai-coding-blue-books`）是 **https://book.pmer.cn** 的唯一源码事实源，汇总四本蓝皮书的全部 86 篇中英双语章节、8 份离线 PDF、交互式规则生成器与全站测试；各书的独立内容与配套套件同时自动分发至下方 4 个纯净公开书仓。
 
@@ -47,6 +47,7 @@ npm run docs:build
 
 # 3. 运行全量 SEO/GEO 与 E2E 回归测试
 npm run verify:seo
+node --test tests/*.test.mjs
 node tests/e2e/run_all.js
 
 # 4. 预演或执行同步分发至 4 个独立书仓（零 force-push）

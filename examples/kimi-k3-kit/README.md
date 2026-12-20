@@ -4,7 +4,7 @@ Companion runnable kit for **Kimi Practical Blue Book (v1.0.0)** on [book.pmer.c
 
 ## What Is Inside
 
-- `config.toml`: Ready-to-use `~/.kimi-code/config.toml` template for `kimi-k3.1-pro`, tiered subagents (`explore` / `plan` / `coder`), swarm concurrency throttling, and MCP servers.
+- `config.toml`: Merge the two top-level keys into `~/.kimi-code/config.toml`. [Plan mode](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) applies to new interactive sessions. It can still run commands. Preserve your existing model aliases and login.
 - `scripts/verify_citations.py`: Zero-dependency Python verifier for regulated Finance / Legal / Medical pipelines. Verifies every quoted excerpt in an LLM JSON report verbatim against the source filing and exits with code `2` on any hallucinated citation.
 - `scripts/freecad_turbine_blade.py`: Parametric turbine rotor hub & blade CAD generator for `freecadcmd` (includes `--dry-run` geometry math check usable with standard Python 3).
 

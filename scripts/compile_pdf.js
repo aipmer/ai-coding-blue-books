@@ -43,6 +43,18 @@ function detectChromeExecutable() {
   return candidates.find((p) => fs.existsSync(p));
 }
 
+// md-to-pdf serves the HTML from a temporary local origin. Preserve in-document
+// anchors, but point links to other chapters and editions at the public routes.
+function resolveBookLinks() {
+  for (const link of document.links) {
+    if (link.origin !== location.origin || link.getAttribute('href').startsWith('#')) continue;
+    const route = link.pathname.endsWith('.pdf')
+      ? '/downloads/' + link.pathname.split('/').pop()
+      : link.pathname.replace(/\.md$/, '');
+    link.href = 'https://book.pmer.cn' + route + link.search + link.hash;
+  }
+}
+
 async function renderPdf(inputPath, rootOutPath, downloadOutPath) {
   const executablePath = detectChromeExecutable();
   const launchOptions = {
@@ -51,9 +63,15 @@ async function renderPdf(inputPath, rootOutPath, downloadOutPath) {
   if (executablePath) {
     launchOptions.executablePath = executablePath;
   }
+  const [book, , , lang] = path.basename(inputPath, '.md').split('_');
+  const name = book[0].toUpperCase() + book.slice(1);
+  const title = lang === 'zh' ? name + ' 实战蓝皮书（中文版）' : name + ' Blue Book (English)';
   const pdf = await mdToPdf(
     { path: inputPath },
     {
+      document_title: title,
+      script: [{ content: '(' + resolveBookLinks.toString() + ')()' }],
+      css: 'pre, code { white-space: pre-wrap; overflow-wrap: anywhere; } table { width: 100%; overflow-wrap: anywhere; } tr, h2, h3 { break-inside: avoid; } h2, h3 { break-after: avoid; }',
       launch_options: launchOptions,
       pdf_options: {
         format: 'A4',

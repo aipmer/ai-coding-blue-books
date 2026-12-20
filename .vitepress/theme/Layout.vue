@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import DefaultTheme, { useSidebar } from 'vitepress/theme'
-import { useData } from 'vitepress'
+import { useReading } from './reading'
+import { useData, withBase } from 'vitepress'
 
 const { Layout } = DefaultTheme
 const { hasSidebar } = useSidebar()
-const { lang } = useData()
+const { lang, frontmatter } = useData()
+const last = useReading()
 
 const STORAGE_KEY = 'book-sidebar-collapsed'
 const collapsed = ref(false)
@@ -54,6 +56,35 @@ onUnmounted(() => {
 
 <template>
   <Layout>
+    <template #home-hero-actions-after>
+      <a v-if="last" class="book-link resume-reading"
+        :href="withBase('/' + last.path.slice(0, -3)) + (last.hash ? '#' + last.hash : '')">
+        {{ isEnglish ? 'Continue reading' : '继续阅读' }} · {{ last.label }}
+      </a>
+    </template>
+    <template #home-features-before>
+      <nav class="book-starts" :aria-label="isEnglish ? 'Reading shortcuts' : '阅读快捷入口'">
+        <span>{{ isEnglish ? 'Start with chapter 1' : '从第一章开始' }}</span>
+        <a v-for="book in frontmatter.starts" :key="book.name" class="book-link"
+          :href="withBase(book.link)">{{ book.name }}</a>
+        <a class="book-link latest-updates" :href="withBase(isEnglish ? '/en/updates' : '/updates')">
+          {{ isEnglish ? 'Recent updates' : '最近更新' }}
+        </a>
+      </nav>
+    </template>
+    <template #doc-before>
+      <p v-if="frontmatter.readingMinutes" class="reading-time">
+        {{ isEnglish ? 'Estimated reading time · ' + frontmatter.readingMinutes + ' min' : '预计阅读 ' + frontmatter.readingMinutes + ' 分钟' }}
+      </p>
+    </template>
+    <template #doc-footer-before>
+      <div v-if="frontmatter.resource" class="vp-doc">
+        {{ isEnglish ? 'Further resources' : '配套资源' }} ·
+        <a class="book-link" :href="withBase(frontmatter.resource.link)"
+          :target="frontmatter.resource.link.startsWith('https:') ? '_blank' : undefined"
+          rel="noopener noreferrer">{{ frontmatter.resource.text }}</a>
+      </div>
+    </template>
     <template #nav-bar-content-before>
       <button
         v-if="hasSidebar"

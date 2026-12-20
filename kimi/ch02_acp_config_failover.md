@@ -1,7 +1,7 @@
 ---
 title: "Ch.02 全协议互联：config.toml、kimi acp 跨 IDE 直连与多源容灾矩阵"
 description: "配置 ~/.kimi-code/config.toml 与 AGENTS.md 规则继承，通过 kimi acp（Agent Client Protocol）直连 Zed 与 JetBrains 编辑器，并结合 Codex Switch 打造多供应商零断粮防线。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Kimi 专页](/kimi/) | [上一章：K3.1 Pro 架构与 CLI 部署](/kimi/ch01_k31_architecture_cli) | [下一章：分层子代理与 多智能体协作实战](/kimi/ch03_subagents_swarm)
@@ -22,44 +22,14 @@ Kimi Code 选择了一条更开放的协议路线：**`AGENTS.md` 承接项目�
 
 ## 2.1 零摩擦配置：`~/.kimi-code/config.toml` 与 `AGENTS.md` 继承
 
-Kimi Code 将运行时配置拆分为两个清爽文件：
-- `~/.kimi-code/config.toml`：模型、供应商端点、权限审批档位、多智能体并行上限与 MCP 配置；
-- `~/.kimi-code/tui.toml`：终端主题、快捷键与界面排版偏好。
-
-以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
+根目录 `AGENTS.md` 写项目约定，`~/.kimi-code/config.toml` 管理运行设置。已登录的用户只需把以下字段合并到配置顶层，置于所有表头之前。保留原有供应商和模型别名，避免覆盖登录配置。
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-权限档位建议遵守一条铁律：日常本地仓库保持 `always_ask`（高危写文件和 Shell 命令必须人工放行）；只有在隔离容器或独立 Git Worktree 跑自动化任务时，再按需传 `--auto`。至于项目规范，直接复用仓库根目录已有的 `AGENTS.md`——Codex、Antigravity 与 Kimi Code 全部原生读取，无需写三份重复文档。
+[配置参考](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)中，`default_plan_mode` 控制新建交互会话。用 `kimi --plan` 可以临时进入计划模式。[非交互调用](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) `kimi -p` 不应用该默认值。若评审不允许命令执行，再用 `[[permission.rules]]` 拒绝 Bash，并核对其他工具权限。
 
 ---
 
@@ -118,6 +88,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | Zed / JetBrains 启动 `kimi acp` 立即断开报错 | GUI 编辑器未继承终端 `.zshrc` 的 `PATH` 或 `MOONSHOT_API_KEY` | 在编辑器 ACP 配置中填写 `kimi` 的绝对路径（`which kimi`），并显式声明密钥读取方式 |
 | 挂载 Figma MCP 后一直卡在初始化超时 | `FIGMA_API_KEY` 未导出或 `npx` 首次冷下载被网络代理阻塞 | 先在终端手动跑一次 `npx -y figma-developer-mcp --help` 预热缓存，再用 `/mcp-config` 复测连通性 |
-| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 | ---
+| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 |
+
+---
 
 [返回 Kimi 专页](/kimi/) | [上一章：K3.1 Pro 架构与 CLI 部署](/kimi/ch01_k31_architecture_cli) | [下一章：分层子代理与 多智能体协作实战](/kimi/ch03_subagents_swarm)

@@ -1,6 +1,6 @@
 # Gemini Practical Blue Book: Multimodal Orchestration Across the Google Stack
 
-**v1.0.0 · Sources verified November 26, 2026**
+**v1.0.0 · Updated December 20, 2026**
 
 ![Gemini Practical Blue Book Cover](./images/gemini_cover.jpg)
 
@@ -43,15 +43,9 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 # Ch.01 Beyond Single-Loop CLIs: Google Antigravity & Gemini 4 Model Matrix
 
-> **Engineering pain solved**: Facing four product names (`Antigravity App`, `Antigravity IDE`, `agy CLI`, and GCP `gemini` CLI) plus four elemental Gemini 4 model tiers leads teams to install the wrong runtime, burn through Pro quotas in 30 minutes, or miss the December 1, 2026 Argon rate step-up.
->
-> **What you ship**: A clear boundary between Antigravity and enterprise GCP tooling, a verified November 26, 2026 Gemini 4 pricing ledger, runnable Orchestrator settings, and a 5-minute migration path from Cursor, Claude Code, or Codex rules.
->
-> **Bottom line**: Single-loop CLIs serialize every edit through one context window; Antigravity unifies multi-model routing, Git worktree swarms, and browser visual audits under one control plane.
+> Separate the development subscription from API usage in your application. Compare Helium and Carbon on the same workload and reject over-budget batches locally.
 
-Most developers hit a naming wall the first day they evaluate Google's late-2026 developer stack. Desktop has Antigravity 2.x, the terminal has `agy`, and Google Cloud documentation talks about Gemini Code Assist and `gemini` CLI. Picking the wrong entry point cuts you off from `/swarm`, browser visual verification, and one-click AI Studio exports.
-
-Treat them as two distinct products built for different organizational boundaries.
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) lets you add a browser selection to chat. Select the affected component, describe the action, observed behavior and expected result, then ask the agent to trace the code. Helium became available as an Orchestrator executor on December 18.
 
 ---
 
@@ -65,41 +59,46 @@ GCP's `gemini` CLI and Code Assist target strict cloud-compliance environments c
 | **Multi-Model Routing** | Native **Orchestrator** (Neon/Carbon plans + Hydrogen executes) | Fixed endpoint bindings |
 | **Concurrency** | Native **`/swarm`** (Coordinator + Git Worktrees + Adversarial Verifier) | Single-session or external CI scripting |
 | **Multimodal & Preview** | Built-in browser subagent, native image gen, AI Studio export | Code completion and Cloud Shell workflows |
-| **Auth & Identity** | Google AI Pro / Ultra subscription, or `AGY_ADC_AUTH` for enterprise gateways | GCP project IAM + Vertex AI billing | If your company mandates traffic through an internal Vertex AI gateway, you still do not have to abandon Antigravity: set `AGY_ADC_AUTH=1` to authenticate via Application Default Credentials while keeping local plugins and `/swarm`.
+| **Auth & Identity** | Google AI Pro / Ultra subscription, or `AGY_ADC_AUTH` for enterprise gateways | GCP project IAM + Vertex AI billing |
+
+If your company mandates traffic through an internal Vertex AI gateway, you still do not have to abandon Antigravity: set `AGY_ADC_AUTH=1` to authenticate via Application Default Credentials while keeping local plugins and `/swarm`.
 
 ---
 
-## 1.2 Gemini 4 Pricing & Tier Ledger (Verified November 26, 2026)
+## 1.2 Model selection and budget checks
 
-Gemini 4 replaces ambiguous `Pro / Flash / Ultra` naming with four elemental tiers, all sharing a **1M-token context window**:
+The [Gemini API release notes](https://ai.google.dev/gemini-api/docs/changelog) confirm introductory Carbon and Argon pricing ended December 1. Since December 15, new projects cannot use `gemini-4-argon`. Existing requests route to `gemini-4-carbon` at Carbon rates. Update the model ID and retest latency, output length and cost.
 
-| Model ID | Engineering Role | Standard Input (/1M) | Cached Read (/1M) | Output (/1M) | Key Operational Note |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| `gemini-4-hydrogen` | High-speed execution, swarm workers, batch ops | \$1.50 | Discounted | \$7.50 | Flat 1M pricing; default workhorse for edits and test fixes |
-| `gemini-4-neon` | Coding sweet spot, default Orchestrator coordinator | \$3.00 | \$0.15 | \$15.00 | Configurable `Low / Medium / High / XHigh` thinking tiers |
-| `gemini-4-argon` | Enterprise engineering and deep knowledge work | \$2.00 → **\$4.00** | \$0.10 → **\$0.20** | \$10.00 → **\$20.00** | **Deadline alert**: \$2/\$10 intro rate ends **2026-11-30**; doubles **2026-12-01** |
-| `gemini-4-carbon` | Flagship long-horizon reasoning & hard debugging | \$2.00 (intro tier) | Discounted | \$10.00 (intro tier) | Consumes Pro/Ultra quota fastest; reserve for tough architecture or root-cause bugs | > **Cost guardrail**: Audit any production script pinning `gemini-4-argon` before **December 1, 2026**. Route routine PR checks and bulk edits to `gemini-4-hydrogen` (\$1.50/\$7.50) or `gemini-4-neon`, keeping Argon and Carbon for high-leverage reasoning.
+[Standard API rates](https://ai.google.dev/gemini-api/docs/pricing) are in USD per million tokens. Charge cached input only at the cache-read rate.
 
-Test the exact cost delta with the zero-dependency companion script [check_gemini_quota.mjs](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs):
+| Model | Input | Cached read | Output | Example |
+| --- | ---: | ---: | ---: | --- |
+| `gemini-helium` | $1.50 | $0.075 | $7.50 | Frequent edits and parallel work |
+| `gemini-4-hydrogen` | $1.50 | $0.075 | $7.50 | Existing batch workflows |
+| `gemini-4-neon` | $3.00 | $0.15 | $15.00 | Multi-step coding |
+| `gemini-4-carbon` | $4.00 | $0.20 | $20.00 | Cross-module debugging |
+
+Helium supports up to 1M context with a 64K per-request default. PDF processing uses page images by default. Include `page_text` when you need extracted text, and budget for the additional tokens.
+
+Run the [budget check](https://github.com/aipmer/gemini-blue-book/blob/main/examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs) from the repository root with 900K input tokens, including 300K cache hits, and 150K output tokens.
 
 ```bash
-# Compare the same Argon workload before and after the December 1, 2026 rate change
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-11-28 \
+  --model gemini-helium --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 
 node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
-  --model gemini-4-argon --date 2026-12-05 \
+  --model gemini-4-carbon --date 2026-12-20 \
   --input-tokens 900000 --cached-tokens 300000 --output-tokens 150000 --budget 5
 ```
 
-The second command prints `BLOCKED_OVER_BUDGET` and exits with code `2`, making it drop-in ready as a CI or batch preflight gate.
+Helium passes at $2.0475. Carbon costs $5.46, exceeds the $5 budget and returns `BLOCKED_OVER_BUDGET` with exit code `2`.
 
 ---
 
 ## 1.3 Orchestrator Routing & Everyday `agy` CLI Commands
 
-Teams complain about latency when they point a flagship reasoning model at one-line CSS tweaks. Antigravity's **Orchestrator** fixes that mismatch by pairing `gemini-4-neon` (or `carbon`) for planning and verification with `gemini-4-hydrogen` for routine file writes and test iterations—cutting end-to-end wall time by roughly 19% while stretching Google AI Pro (\$19.99/mo) quotas.
+Let the planner define file ownership and acceptance criteria. Compare runtime, success rate and quota use on the same tasks before adopting Orchestrator.
 
 ```mermaid
 flowchart LR
@@ -176,8 +175,10 @@ Teammates staying on Codex or Claude Code continue reading their existing config
 | Failure Mode | Root Cause | Immediate Fix |
 | :--- | :--- | :--- |
 | Pro quota drains in 30 minutes | Default pinned to `gemini-4-carbon` with `XHigh` effort on trivial edits | Switch default to `gemini-4-neon` (`medium`) with Orchestrator offloading execution to `gemini-4-hydrogen` |
-| API bill doubles in December | Production scripts hardcode `gemini-4-argon` past the Nov 30 intro rate | Run `check_gemini_quota.mjs --date 2026-12-01`, move routine jobs to `gemini-4-hydrogen`, and enable Context Caching |
-| Migrated rules contradict each other | Duplicate legacy prompts coexist with newly generated `.agents/rules/` | Run `/plugin` to inspect loaded bundles and keep one source of truth (`AGENTS.md` + scoped `.agents/rules/`) | ---
+| Higher bills on an old project | Argon now routes to Carbon | Use an explicit model ID and rerun the budget check |
+| Migrated rules contradict each other | Duplicate legacy prompts coexist with newly generated `.agents/rules/` | Run `/plugin` to inspect loaded bundles and keep one source of truth (`AGENTS.md` + scoped `.agents/rules/`) |
+
+---
 
 ---
 
@@ -488,7 +489,11 @@ Gemini Live streams audio and JPEG frames over one stateful WebSocket and suppor
 | **Upstream Audio** | Raw 16-bit PCM, `16kHz`, Little-Endian, mono | Capture via `AudioWorklet` in 100ms chunks |
 | **Upstream Video** | JPEG frames, `<= 1 FPS`, `768px` long edge | 1 FPS handles inspection/coaching without burning bandwidth |
 | **Downstream Audio** | Raw 16-bit PCM, `24kHz`, Little-Endian | Flush queued audio buffers immediately on `interrupted: true` |
-| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code | ```typescript
+| **Auth Security** | Server-minted **Ephemeral Token** | Never embed long-lived `GEMINI_API_KEY` in client WebSocket code |
+
+This example uses `gemini-live-1` (December 16) with `BidiGenerateContent`. Mint an [ephemeral token](https://ai.google.dev/gemini-api/docs/ephemeral-tokens) on the server via `/v1beta/auth_tokens`. Live Interactions requires a different, interaction-scoped token.
+
+```typescript
 import { GoogleGenAI, Modality } from "@google/genai";
 
 export async function startLiveAssistant(
@@ -496,10 +501,10 @@ export async function startLiveAssistant(
   onAudioChunk: (pcm24kBase64: string) => void,
   onInterrupt: () => void
 ) {
-  const ai = new GoogleGenAI({ apiKey: ephemeralToken });
+  const ai = new GoogleGenAI({ apiKey: ephemeralToken, httpOptions: { apiVersion: "v1beta" } });
 
   const session = await ai.live.connect({
-    model: process.env.GEMINI_LIVE_MODEL || "gemini-live-2.5-flash-preview",
+    model: "gemini-live-1",
     config: {
       responseModalities: [Modality.AUDIO],
       systemInstruction:
@@ -561,7 +566,9 @@ export async function startLiveAssistant(
 | :--- | :--- | :--- |
 | Live audio plays slow-motion or chipmunk-pitched | 24kHz server PCM played on a 16kHz or 48kHz `AudioContext` | Construct playback `AudioContext({ sampleRate: 24000 })` while resampling mic capture to `16000` |
 | Old audio keeps playing after user interrupts | Client ignores `serverContent.interrupted` | Call `.stop()` on all queued `AudioBufferSourceNode` instances and reset playback cursor on interrupt |
-| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` | ---
+| Long video uploads time out or spike API bills | Raw 4K 60fps capture uploaded without downsampling | Transcode first: `ffmpeg -i raw.mp4 -vf "fps=1,scale=960:-2" -c:v libx264 -crf 28 trim.mp4` |
+
+---
 
 ---
 
@@ -1165,7 +1172,7 @@ Keep developer tooling spend and production runtime spend strictly separated:
 | **Daily local coding, debugging, plugins** | **Google AI Pro (\$19.99/mo)** + Orchestrator (Neon + Hydrogen) | Predictable flat fee; offloading ~70% of routine edits to Hydrogen doubles effective quota |
 | **Heavy `/swarm` refactors & high concurrency** | **Google AI Ultra** or enterprise **`AGY_ADC_AUTH`** | Larger concurrency and flagship Carbon/Neon burst budgets |
 | **Production SaaS APIs, CI, batch media** | **Gemini API / Vertex AI pay-as-you-go** (never proxy personal plans) | Clean SLA, project isolation, `gemini-4-hydrogen` (\$1.50/\$7.50) baseline + Context Caching |
-| **2026-12-01 Argon rate transition** | Audit every `gemini-4-argon` endpoint | Intro \$2/\$10 rate ends Nov 30; migrate routine calls to Hydrogen/Neon before standard \$4/\$20 pricing kicks in | Target a healthy solo-builder ratio: predictable fixed tooling cost plus production API spend capped at **15%–20% of paid SaaS revenue** via your credit guard.
+| **December migration** | Audit `gemini-4-argon` calls | Since December 15 existing projects use Carbon rates and new projects must select another model |
 
 ---
 
@@ -1197,7 +1204,7 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 
 ## 3-Step Quickstart
 
-1. **Audit your billing split**: Confirm local dev uses subscriptions/ADC while every live server reads its own `GEMINI_API_KEY`, and check for any `gemini-4-argon` jobs ahead of December 1, 2026.
+1. Check subscription and API usage separately. Follow the [migration notice](https://ai.google.dev/gemini-api/docs/changelog) for Argon and use measured cache hits to estimate cost.
 2. **Bookmark primary mirrors**: Save `https://antigravity.google/llms.txt` and the Gemini API pricing page for monthly model reviews.
 3. **Pair your second agent**: Review the [2026 Four-Agent Comparison Matrix](/en/compare) to decide when to pair **Gemini Antigravity** with **Codex**, **Claude Code**, or **Kimi Code**.
 
@@ -1209,6 +1216,8 @@ node examples/gemini-antigravity-kit/scripts/check_gemini_quota.mjs \
 | :--- | :--- | :--- |
 | Switching production straight to a day-one preview model breaks JSON parsing | Preview endpoints shift formatting and rate limits without warning | Keep production pinned to stable/verified IDs and canary new models at 5% traffic first |
 | Adding a 3D product preview tanks Lighthouse score site-wide | `three` statically imported in root layout bundle | Lazy-load 3D bundles per route or on click and enforce initial JS size budgets |
-| CI scripts fail after upgrading global `agy` CLI | Deprecated flags changed without checking `/changelog` | Run `agy --help` and `/changelog`, and pin CI pipelines to tested stable flags | ---
+| CI scripts fail after upgrading global `agy` CLI | Deprecated flags changed without checking `/changelog` | Run `agy --help` and `/changelog`, and pin CI pipelines to tested stable flags |
+
+---
 
 ---

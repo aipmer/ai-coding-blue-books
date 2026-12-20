@@ -1,8 +1,19 @@
 import { defineConfig, type HeadConfig } from 'vitepress'
 import { fileURLToPath } from 'node:url'
+import { indexWords, searchOptions } from './search.mjs'
 
 const base = (process.env.VITEPRESS_BASE || '/').replace(/\/?$/, '/')
 const ORIGIN = 'https://book.pmer.cn'
+
+const searchAliases: Record<string, string> = {
+  'updates.md': '最近更新 更新记录 更新日志 版本变化',
+  'en/updates.md': 'recent updates changelog release notes',
+  'generator.md': '规则生成器 生成器 严格只读 项目规则 配置生成器 规约生成器 生成规则',
+  'en/compare.md': 'compare tools',
+  'compare.md': '工具对比 对比 选型 横向选型 工具选型 模型对比 工具比较 价格对比',
+  'chapters/ch03_sandbox.md': '沙箱 沙箱权限 sandbox',
+  'chapters/ch08_mobile_workflow.md': '飞书助理 飞书助手'
+}
 
 function toCleanRoute(relativePath: string): string {
   const noIndex = relativePath.replace(/(^|\/)index\.md$/, '$1')
@@ -118,6 +129,14 @@ function buildJsonLd(
     }
   }
 
+  if (relativePath === 'updates.md' || relativePath === 'en/updates.md') {
+    return {
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: title, url: canonicalUrl, inLanguage, description, dateModified, author,
+      isPartOf: { '@type': 'WebSite', name: homeName, url: homeUrl }
+    }
+  }
+
   if (relativePath === 'generator.md' || relativePath === 'en/generator.md') {
     return {
       '@context': 'https://schema.org',
@@ -152,11 +171,11 @@ function buildJsonLd(
           },
           {
             q: 'How do I avoid hitting single-vendor rate limits during heavy refactors?',
-            a: 'Use Antigravity Orchestrator to route Carbon and Hydrogen, or use Codex Switch to switch between OpenAI, DeepSeek, and Kimi Code without losing conversation history.'
+            a: 'Check the limit, reduce concurrency, reuse context and set a budget before moving to a metered API.'
           },
           {
             q: 'Which late-2026 retirements require immediate migration?',
-            a: '/v1/prompts and Agent Builder deprecate and Evals becomes read-only on November 30, 2026; GPT-5.6 Sol and Terra retire from ChatGPT Work and Codex on December 23, 2026.'
+            a: 'Migrate Argon to Carbon, check the December 23 target for GPT-5.6 Sol and Terra in Work and Codex, and review Kimi Code Plan K3 and Kimi API K2 separately.'
           }
         ]
       : [
@@ -166,11 +185,11 @@ function buildJsonLd(
           },
           {
             q: '单靠订阅套餐容易触发限流怎么办？',
-            a: '在 Antigravity 开启 Orchestrator 自动混排，或在 Codex CLI 使用开源工具 Codex Switch 秒切供应商并继承历史会话上下文。'
+            a: '核对限额类型，降低并发并复用上下文。切换到按量计费的 API 前确认数据范围和预算。'
           },
           {
             q: '2026 年底有哪些必须立刻处理的模型退役风险？',
-            a: '2026 年 11 月 30 日 /v1/prompts 与 Agent Builder 停用、Evals 转只读；2026 年 12 月 23 日 GPT-5.6 Sol 与 Terra 从 ChatGPT Work 与 Codex 退役，应迁往 gpt-6.2-sol 或 gpt-6.1-terra。'
+            a: '迁移 Argon，复核 12 月 23 日 Work 和 Codex 的 GPT-5.6 Sol 与 Terra 退役计划，分别排查 Kimi Code Plan 的 K3 和 Kimi API 的 K2。'
           }
         ]
     return {
@@ -265,7 +284,7 @@ const codexSidebarZh = [
     items: [
       { text: 'Codex 蓝皮书专页 (v1.5.0)', link: '/codex/' },
       { text: 'Ch.01 AI 原生心智：把 AI 当全栈团队，甩掉打字机包袱', link: '/chapters/ch01_mindset' },
-      { text: 'Ch.02 多端指挥舱：CLI 0.172、桌面端与手机协同配置', link: '/chapters/ch02_setup' },
+      { text: 'Ch.02 多端指挥舱：CLI 0.179、桌面端与手机协同配置', link: '/chapters/ch02_setup' },
       { text: 'Ch.03 本地环境与端口打通：让云端 AI 顺畅访问本地数据库', link: '/chapters/ch03_sandbox' }
     ]
   },
@@ -300,7 +319,7 @@ const codexSidebarZh = [
     collapsed: false,
     items: [
       { text: 'Ch.12 一人公司增长飞轮：自动化 SEO、日常运营与变现路径', link: '/chapters/ch12_commercialization' },
-      { text: 'Ch.13 2026 前沿作战地图：GPT-6.2、Terra 与 CLI 0.172 迁移', link: '/chapters/ch13_2026_frontier' }
+      { text: 'Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移', link: '/chapters/ch13_2026_frontier' }
     ]
   },
   {
@@ -308,7 +327,7 @@ const codexSidebarZh = [
     collapsed: false,
     items: [
       { text: '工具对比', link: '/compare' },
-      { text: 'AI 协作规则生成器', link: '/generator' },
+      { text: 'AI 协作规则生成器', link: '/generator?agent=codex' },
       { text: 'Chrome 扩展沙盒样例 (Ch.06)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch06-chrome-extension' },
       { text: 'Next.js 全栈 SaaS 样例 (Ch.10)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch10-saas-mvp' },
       { text: 'Expo 移动端 App 样例 (Ch.11)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch11-expo-mobile' }
@@ -323,7 +342,7 @@ const codexSidebarEn = [
     items: [
       { text: 'Codex Blue Book Hub (v1.5.0)', link: '/en/codex/' },
       { text: 'Ch.01 AI-Native Mindset: Treat AI as a Full-Stack Team', link: '/en/ch01_mindset' },
-      { text: 'Ch.02 Multi-Surface Setup: CLI 0.172, Desktop & Mobile', link: '/en/ch02_setup' },
+      { text: 'Ch.02 Multi-Surface Setup: CLI 0.179, Desktop & Mobile', link: '/en/ch02_setup' },
       { text: 'Ch.03 Connect Local Environments & Ports: Access Local DB', link: '/en/ch03_sandbox' }
     ]
   },
@@ -358,7 +377,7 @@ const codexSidebarEn = [
     collapsed: false,
     items: [
       { text: 'Ch.12 One-Person SaaS Growth Flywheel: Automated SEO & Ops', link: '/en/ch12_commercialization' },
-      { text: 'Ch.13 2026 Codex Battle Map: GPT-6.2, Terra & CLI 0.172', link: '/en/ch13_2026_frontier' }
+      { text: 'Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179', link: '/en/ch13_2026_frontier' }
     ]
   },
   {
@@ -366,7 +385,7 @@ const codexSidebarEn = [
     collapsed: false,
     items: [
       { text: 'Tool Comparison', link: '/en/compare' },
-      { text: 'Multi-Agent Rules Generator', link: '/en/generator' },
+      { text: 'Multi-Agent Rules Generator', link: '/en/generator?agent=codex' },
       { text: 'Chrome Extension Sample (Ch.06)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch06-chrome-extension' },
       { text: 'Next.js SaaS MVP Sample (Ch.10)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch10-saas-mvp' },
       { text: 'Expo Mobile App Sample (Ch.11)', link: 'https://github.com/aipmer/codex-blue-book/tree/main/examples/ch11-expo-mobile' }
@@ -422,7 +441,7 @@ const claudeSidebarZh = [
     items: [
       { text: 'Hooks 与子代理可运行套件 (GitHub)', link: 'https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit' },
       { text: '工具对比', link: '/compare' },
-      { text: 'AI 协作规则生成器', link: '/generator' }
+      { text: 'AI 协作规则生成器', link: '/generator?agent=claude' }
     ]
   }
 ]
@@ -475,7 +494,7 @@ const claudeSidebarEn = [
     items: [
       { text: 'Runnable Hooks & Subagents Kit (GitHub)', link: 'https://github.com/aipmer/claude-blue-book/tree/main/examples/claude-hooks-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
-      { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
+      { text: 'Multi-Agent Rules Generator', link: '/en/generator?agent=claude' }
     ]
   }
 ]
@@ -528,7 +547,7 @@ const geminiSidebarZh = [
     items: [
       { text: 'Antigravity 规则与配额门禁套件 (GitHub)', link: 'https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit' },
       { text: '工具对比', link: '/compare' },
-      { text: 'AI 协作规则生成器', link: '/generator' }
+      { text: 'AI 协作规则生成器', link: '/generator?agent=gemini' }
     ]
   }
 ]
@@ -581,7 +600,7 @@ const geminiSidebarEn = [
     items: [
       { text: 'Antigravity Rules & Quota Kit (GitHub)', link: 'https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
-      { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
+      { text: 'Multi-Agent Rules Generator', link: '/en/generator?agent=gemini' }
     ]
   }
 ]
@@ -634,7 +653,7 @@ const kimiSidebarZh = [
     items: [
       { text: 'Kimi K3.1 配置、引用校验与 FreeCAD 套件 (GitHub)', link: 'https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit' },
       { text: '工具对比', link: '/compare' },
-      { text: 'AI 协作规则生成器', link: '/generator' }
+      { text: 'AI 协作规则生成器', link: '/generator?agent=kimi' }
     ]
   }
 ]
@@ -687,7 +706,7 @@ const kimiSidebarEn = [
     items: [
       { text: 'Kimi K3.1 Config, Citation & FreeCAD Kit (GitHub)', link: 'https://github.com/aipmer/kimi-blue-book/tree/main/examples/kimi-k3-kit' },
       { text: 'Tool Comparison', link: '/en/compare' },
-      { text: 'Multi-Agent Rules Generator', link: '/en/generator' }
+      { text: 'Multi-Agent Rules Generator', link: '/en/generator?agent=kimi' }
     ]
   }
 ]
@@ -740,7 +759,65 @@ const seriesSidebarEn = [
   }
 ]
 
+// Keep the resource destination in sync with each book's sidebar.
+const endResources = new Map<string, { text: string, link: string }>()
+for (const groups of [codexSidebarZh, codexSidebarEn, claudeSidebarZh, claudeSidebarEn,
+  geminiSidebarZh, geminiSidebarEn, kimiSidebarZh, kimiSidebarEn]) {
+  const chapters = groups.at(-2)!.items
+  endResources.set(chapters.at(-1)!.link, groups.at(-1)!.items[0])
+}
+
 export default defineConfig({
+  transformPageData(page) {
+    if (page.relativePath === 'index.md' || page.relativePath === 'en/index.md') {
+      const books = page.relativePath.startsWith('en/')
+        ? [codexSidebarEn, claudeSidebarEn, geminiSidebarEn, kimiSidebarEn]
+        : [codexSidebarZh, claudeSidebarZh, geminiSidebarZh, kimiSidebarZh]
+      page.frontmatter.starts = books.map((book, i) => ({
+        name: ['Codex', 'Claude', 'Gemini', 'Kimi'][i],
+        link: book.flatMap(group => group.items).find(item => item.link.includes('/ch01_'))!.link
+      }))
+    }
+    const resource = endResources.get('/' + page.relativePath.replace(/\.md$/, ''))
+    if (resource) Object.assign(page.frontmatter, { next: false, resource })
+  },
+  markdown: {
+    config(md) {
+      // Stable fragment aliases survive translated headings and direct page loads.
+      // Count rendered prose and nonblank code lines, excluding Markdown syntax and URLs.
+      md.core.ruler.push('chapter-reading-time', ({ tokens, env }) => {
+        if (!/(^|\/)ch\d+_/.test(env.relativePath)) return
+        let minutes = 0
+        for (const token of tokens) {
+          if (token.type === 'fence' || token.type === 'code_block') {
+            minutes += token.content.split('\n').filter(line => line.trim()).length / 30
+          } else if (token.type === 'inline') {
+            for (const part of token.children || []) {
+              if (part.type !== 'text' && part.type !== 'code_inline') continue
+              minutes += (part.content.match(/\p{Script=Han}/gu)?.length || 0) / 350
+              minutes += (part.content.match(/[a-zA-Z0-9]+/g)?.length || 0) / 200
+            }
+          }
+        }
+        env.frontmatter ??= {}
+        env.frontmatter.readingMinutes = Math.max(1, Math.ceil(minutes))
+      })
+      const render = md.renderer.rules.heading_open
+      md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
+        const html = render ? render(tokens, i, options, env, self) : self.renderToken(tokens, i, options)
+        if (!/(^|\/)ch\d+_/.test(env.relativePath)) return html
+        const tag = tokens[i].tag
+        if (tag === 'h2') {
+          env.sectionIndex = (env.sectionIndex || 0) + 1
+          env.childIndex = 0
+        } else if (tag === 'h3' && env.sectionIndex) {
+          env.childIndex++
+        } else return html
+        const suffix = env.childIndex ? '-' + env.childIndex : ''
+        return html + `<span id="section-${env.sectionIndex}${suffix}" aria-hidden="true"></span>`
+      }
+    }
+  },
   title: 'AI 编程实战蓝皮书',
   description: '面向开发者与独立产品构建者的双语 AI 智能体工程实战系列：Codex、Claude、Gemini 与 Kimi 蓝皮书',
   sitemap: {
@@ -980,7 +1057,18 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        _render(src, env, md) {
+          const html = md.render(src, env)
+          if (env.frontmatter?.search === false) return ''
+          const terms = searchAliases[env.relativePath]
+          return terms ? html.replace('</h1>', '</h1> ' + terms + ' ') : html
+        },
+        miniSearch: {
+          options: { tokenize: indexWords },
+          searchOptions
+        },
         locales: {
+          en: { translations: { modal: { noResultsText: 'Try “rules generator”, “comparison” or “sandbox”. No results for' } } },
           root: {
             translations: {
               button: {
@@ -988,7 +1076,7 @@ export default defineConfig({
                 buttonAriaLabel: '搜索全站'
               },
               modal: {
-                noResultsText: '无法找到相关结果',
+                noResultsText: '试试「规则生成器」「工具对比」「沙箱」或「飞书助理」。未找到匹配项',
                 resetButtonTitle: '清除查询条件',
                 footer: {
                   selectText: '选择',

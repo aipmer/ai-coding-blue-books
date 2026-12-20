@@ -1,7 +1,7 @@
 ---
 title: "Ch.01 从对话编程到可编程工程平台：Claude 5.5 与五大原语心智 | Claude 实战蓝皮书"
-description: "核对至 2026 年 11 月 26 日：拆解 Claude Opus/Sonnet/Haiku 5.5 与 Fable 5.2 选型账本、Claude Code 五大工程原语触发权矩阵与十万行仓库快速接入。"
-lastUpdated: 2026-11-26
+description: "核对至 2026 年 12 月 20 日：拆解 Claude Opus/Sonnet/Haiku 5.5 与 Fable 5.2 选型账本、Claude Code 五大工程原语触发权矩阵与十万行仓库快速接入。"
+lastUpdated: 2026-12-20
 ---
 
 [首页](/) | [Claude 目录](/claude/) | [下一章 (Ch.02)](./ch02_context_economics.md) | [English](/en/claude/ch01_programmable_platform)
@@ -14,9 +14,22 @@ lastUpdated: 2026-11-26
 
 很多工程师装上 Claude Code 之后，用法和网页版聊天几乎没有区别：开一个终端，贴一段报错，等它改完，再贴下一段。面对三五个文件的 Demo，这套用法没问题；一旦进入几十个模块、跨团队维护的存量仓库，上下文很快被日志撑爆，同一条代码规范要反复提醒五六遍。
 
-截至 **2026 年 11 月 26 日**，Anthropic 的 Claude 5.5 家族（Opus / Sonnet / Haiku 5.5）与 Fable 5.2 全系具备 **100 万 Token 上下文窗口与 128K 输出上限**，Claude Code 本身也演进成了具备明确分层机制的可编程工程平台。本章先立住地基：怎么选模型、怎么接管环境，以及五大原语各自归谁触发。
+截至 **2026 年 12 月 20 日**，Anthropic 的 Claude 5.5 家族（Opus / Sonnet / Haiku 5.5）与 Fable 5.2 全系具备 **100 万 Token 上下文窗口与 128K 输出上限**，Claude Code 本身也演进成了具备明确分层机制的可编程工程平台。本章先立住地基：怎么选模型、怎么接管环境，以及五大原语各自归谁触发。
 
 ---
+
+## 升级后先检查会话权限与输出
+
+[Claude Code 2.1.353](https://code.claude.com/docs/en/changelog) 在 macOS 和 Linux 上能提示沙盒路径写错或组织策略关闭沙盒。先在项目目录检查版本和诊断结果。
+
+```bash
+claude --version
+claude doctor
+```
+
+维护 `claude -p --output-format json` 脚本时，把 `result` 当作最终答复。后台任务触发下一轮时，可能还会收到 `earlier_results`。只需要最终答复的工具应忽略此前结果，避免将一项任务重复写入报告。
+
+[计划模式](https://code.claude.com/docs/en/permissions)仍允许部分探索命令。只读评审若禁止终端操作，需要额外限制命令工具，并核对实际生效的权限。
 
 ## 生活化直觉隐喻：从“雇外包写手”到“搭自动化工厂流水线”
 
@@ -55,14 +68,16 @@ lastUpdated: 2026-11-26
 
 ## 1.1 Claude 5.5 与 Fable 5.2 模型选型与成本账本
 
-选错模型是工程团队账单失控的首要原因。下表为截至 **2026 年 11 月 26 日** 的标准 API 文本参考定价（每百万 Token，不含订阅套餐额度折算，最新细则以 [Anthropic 官方定价](https://www.anthropic.com/pricing) 为准）：
+选错模型是工程团队账单失控的首要原因。下表为截至 **2026 年 12 月 20 日** 的标准 API 文本参考定价（每百万 Token，不含订阅套餐额度折算，最新细则以 [Anthropic 官方定价](https://www.anthropic.com/pricing) 为准）：
 
 | 模型层级 | 典型定位 | 参考输入 | 参考输出 | 推荐工程分工 |
 | :--- | :--- | ---: | ---: | :--- |
 | **Claude Fable 5.2** | 极限架构与长程推理 | $8.00 | $40.00 | 跨系统架构定案、极端疑难根因定位（当 Opus 高档推理仍不满意时升级） |
 | **Claude Opus 5.5** | 重度研发默认旗舰 | $4.00 | $20.00 | 复杂多文件重构、存量业务解耦、高可靠工程交付（较 Opus 5 降本约 40%，缓存读极低） |
 | **Claude Sonnet 5.5** | 高速日常主力 | $2.00 | $10.00 | 常规功能迭代、Bug 修复、单测补齐（比 Opus 快 30%+ 且成本减半） |
-| **Claude Haiku 5.5** | 极速路由与轻量子代理 | $0.10 | $0.50 | 代码库只读检索、日志分类、批量文本提取与轻量并行子代理 | 选型铁律：**不要全程锁死最贵模型。** 主会话用 `Opus 5.5` 或 `Sonnet 5.5` 把控规划与改动，把只读搜索和格式扫描下放给 `Haiku 5.5` 子代理，单任务成本通常可压低一半以上。
+| **Claude Haiku 5.5** | 极速路由与轻量子代理 | $0.10 | $0.50 | 代码库只读检索、日志分类、批量文本提取与轻量并行子代理 |
+
+选型铁律：**不要全程锁死最贵模型。** 主会话用 `Opus 5.5` 或 `Sonnet 5.5` 把控规划与改动，把只读搜索和格式扫描下放给 `Haiku 5.5` 子代理，单任务成本通常可压低一半以上。
 
 ---
 
@@ -76,7 +91,9 @@ lastUpdated: 2026-11-26
 | **`Skills`** | 模型按语义匹配，或用户 `/skill` | 可复用的领域 SOP（如数据库迁移、发布检查） | 低（仅在命中时按需加载） |
 | **`Subagents`** | 模型分派或用户指定 | 在独立上下文窗口内并行探索、重构或评审 | 隔离（仅向主会话回传精炼摘要） |
 | **`Hooks`** | Harness（生命周期事件强制触发） | 确定性安全拦截、自动格式化、审计留痕 | 零（以本地 Shell/HTTP 脚本运行） |
-| **`MCP`** | 模型按需调用 / 服务端暴露 | 连接外部数据库、Figma、工单与远端 `server:skill` | 视工具返回体积而定 | ---
+| **`MCP`** | 模型按需调用 / 服务端暴露 | 连接外部数据库、Figma、工单与远端 `server:skill` | 视工具返回体积而定 |
+
+---
 
 ## 1.3 实战：10 分钟生成十万行存量仓库全景诊断报告
 
@@ -102,6 +119,8 @@ claude --permission-mode plan -p "
 | :--- | :--- | :--- |
 | **单次会话聊了 40 轮后 AI 忘记开头规则** | 终端日志塞满窗口，触发多次压缩稀释指令 | 用 `/compact` 显式保留关键约束，或把核心指令迁入 `CLAUDE.md` 与 `Hooks` |
 | **所有子任务全用 Opus/Fable 导致配额秒空** | 未按任务复杂度分层路由模型 | 常规任务用 `/model` 切至 Sonnet 5.5，检索类子代理在 frontmatter 指定 Haiku 5.5 |
-| **改完 12 个文件才发现方向理解错** | 未先跑 `--permission-mode plan` 与 `/diff` | 先在 plan 模式确认修改清单，改动过程中随时用 `/diff` 双栏核查 | ---
+| **改完 12 个文件才发现方向理解错** | 未先跑 `--permission-mode plan` 与 `/diff` | 先在 plan 模式确认修改清单，改动过程中随时用 `/diff` 双栏核查 |
+
+---
 
 [首页](/) | [Claude 目录](/claude/) | [下一章 (Ch.02)](./ch02_context_economics.md) | [English](/en/claude/ch01_programmable_platform)

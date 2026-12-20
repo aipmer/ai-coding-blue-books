@@ -1,7 +1,7 @@
 ---
 title: "Ch.02 Protocol-First Connectivity: config.toml, kimi acp & Multi-Provider Failover"
 description: "Configure ~/.kimi-code/config.toml and shared AGENTS.md rules, attach Kimi Code natively to Zed and JetBrains via kimi acp, and wire Codex Switch multi-provider failover."
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: K3.1 Pro & CLI](/en/kimi/ch01_k31_architecture_cli) | [Next: Subagents & Multi-Agent Collaboration](/en/kimi/ch03_subagents_swarm)
@@ -18,40 +18,14 @@ lastUpdated: 2026-11-26
 
 ## 2.1 `~/.kimi-code/config.toml` & Shared `AGENTS.md`
 
-Kimi Code separates runtime behavior (`~/.kimi-code/config.toml`) from UI styling (`~/.kimi-code/tui.toml`) and reads root `AGENTS.md` natively—zero duplicate rule files alongside Codex or Antigravity:
+Keep project instructions in `AGENTS.md`. Merge these top-level fields into `~/.kimi-code/config.toml` before any table headers. Preserve the provider and model aliases created when signing in.
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-Keep `approval_mode = "always_ask"` on local workspaces; pass `--auto` only inside isolated containers or disposable Git worktrees.
+The [configuration reference](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html) limits `default_plan_mode` to new interactive sessions. Use `kimi --plan` for one session. [Non-interactive calls](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) with `kimi -p` ignore this default. For reviews that prohibit commands, add a Bash denial in `[[permission.rules]]` and check the other tool permissions.
 
 ---
 
@@ -108,6 +82,8 @@ In **JetBrains IDEs**, add a Custom ACP Agent pointing to `kimi` with argument `
 | :--- | :--- | :--- |
 | `kimi acp` exits immediately inside Zed/JetBrains | GUI app did not inherit `.zshrc` `PATH` or `MOONSHOT_API_KEY` | Set the absolute path from `which kimi` in editor ACP settings and pass env vars explicitly |
 | Figma MCP hangs on startup | `FIGMA_API_KEY` missing or first `npx` fetch blocked by proxy | Pre-warm with `npx -y figma-developer-mcp --help` in terminal, then re-test via `/mcp-config` |
-| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary | ---
+| Cross-provider session resume fails schema validation | Reasoning-field formatting differs slightly across providers | Use [Codex Switch](https://github.com/aipmer/codex-switch) normalization or run `/compact` to carry a clean summary |
+
+---
 
 [Back to Kimi Hub](/en/kimi/) | [Prev: K3.1 Pro & CLI](/en/kimi/ch01_k31_architecture_cli) | [Next: Subagents & Multi-Agent Collaboration](/en/kimi/ch03_subagents_swarm)

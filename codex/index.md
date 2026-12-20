@@ -1,21 +1,23 @@
 ---
 title: "Codex 蓝皮书：OpenAI AI 编程全栈实战指南"
-description: "介绍 OpenAI 与 Codex（CLI 0.172.0、ChatGPT 桌面端代码模式与 GPT-6.2 / GPT-6.1 Terra），提供 13 章双语实战目录、PDF 下载与配套开源工具。"
-lastUpdated: 2026-11-26
+description: "介绍 OpenAI 与 Codex（CLI 0.179.0、ChatGPT 桌面端代码模式与 GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra），提供 13 章双语实战目录、PDF 下载与配套开源工具。"
+lastUpdated: 2026-12-20
 ---
 
 # 《Codex 蓝皮书：从入门到架构大师》
 
 ## 关于 Codex 与 OpenAI
 
-**OpenAI** 成立于 2015 年，总部位于旧金山，是 ChatGPT 与 GPT 系列前沿大模型的研发机构。**OpenAI Codex** 是 OpenAI 面向软件工程推出的自主编程智能体产品线，当前涵盖终端工具 **Codex CLI（`0.172.0`）**、**ChatGPT 桌面端代码模式** 以及云端并行任务环境，底层由 **GPT-6.2 Astra / Sol**（复杂推理与日常主力编码）、**GPT-6.1 Terra**（屏幕视觉识别与桌面操作）与 **GPT-6 Luna**（轻量高速路由）驱动。
+**OpenAI** 成立于 2015 年，总部位于旧金山，是 ChatGPT 与 GPT 系列前沿大模型的研发机构。**OpenAI Codex** 是 OpenAI 面向软件工程推出的自主编程智能体产品线，当前涵盖终端工具 **Codex CLI（`0.179.0`）**、**ChatGPT 桌面端代码模式** 以及云端并行任务环境，底层由 **GPT-6.3 Astra / GPT-6.2 Sol**（复杂推理与日常主力编码）、**GPT-6.1 Terra**（屏幕视觉识别与桌面操作）与 **GPT-6 Luna**（轻量高速路由）驱动。
 
-> **本书定位**：面向独立开发者、技术产品经理与全栈工程师，带你把 Codex 从零配通到可上线收费的 Web 与 App 产品（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.5.0`）。
+> **本书定位**：面向独立开发者、技术产品经理与全栈工程师，带你把 Codex 从零配通到可上线收费的 Web 与 App 产品（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.5.0`）。
+
+[Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) 可展开合并显示的命令，适合逐条复核执行记录。用 `/model` 确认 [GPT-6.3 Astra](https://developers.openai.com/codex/models) 是否开放。
 
 - [立即从第一章开始阅读](/chapters/ch01_mindset)
-- [查看 2026 年 11 月前沿迁移地图（Ch.13）](/chapters/ch13_2026_frontier)
+- [查看 2026 年 12 月前沿迁移地图（Ch.13）](/chapters/ch13_2026_frontier)
 - [下载中文版 PDF](/downloads/codex_blue_book_zh.pdf) · [Download English PDF](/downloads/codex_blue_book_en.pdf)
-- [生成 Codex `AGENTS.md` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Codex `AGENTS.md` 项目规则](/generator?agent=codex) · [工具对比](/compare) · [最近更新](/updates#codex)
 
 ---
 
@@ -23,7 +25,7 @@ lastUpdated: 2026-11-26
 
 ### 第一部分：心智与基建（从打字员到指挥官）
 - [Ch.01 告别手写代码：Vibe Coding 时代的产品心智](/chapters/ch01_mindset)
-- [Ch.02 多端指挥舱：CLI 0.172、桌面端与手机协同配置避坑](/chapters/ch02_setup)
+- [Ch.02 多端指挥舱：CLI 0.179、桌面端与手机协同配置避坑](/chapters/ch02_setup)
 - [Ch.03 本地环境与端口打通：让云端 AI 顺畅访问本地数据库](/chapters/ch03_sandbox)
 
 ### 第二部分：规范与认知编排（立规矩、防失控）
@@ -42,7 +44,7 @@ lastUpdated: 2026-11-26
 
 ### 第五部分：商业化与 2026 前沿作战地图
 - [Ch.12 一人公司增长飞轮：自动化 SEO、日常运营与变现路径](/chapters/ch12_commercialization)
-- [Ch.13 2026 前沿作战地图：GPT-6.2、Terra 与 CLI 0.172 迁移指南](/chapters/ch13_2026_frontier)
+- [Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移指南](/chapters/ch13_2026_frontier)
 
 ---
 

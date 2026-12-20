@@ -1,7 +1,7 @@
 ---
 title: "AI 协作规则生成器：一键导出 Codex / Claude / Gemini / Kimi 项目规则"
 description: "30 秒生成适配 OpenAI Codex (AGENTS.md)、Claude Code (CLAUDE.md + Hooks)、Gemini Antigravity (.agents/rules) 与 Kimi Code (config.toml) 的项目协作规则与配套配置，支持一键复制与下载。"
-lastUpdated: 2026-11-27
+lastUpdated: 2026-12-20
 ---
 
 # AI 协作规则生成器（AGENTS.md / CLAUDE.md）
@@ -10,6 +10,10 @@ lastUpdated: 2026-11-27
 
 <ClientOnly>
 <div class="generator-app">
+<div class="rule-preferences">
+  <span>{{ storageAvailable ? '工具、项目名和规则设置会保存在此浏览器。' : '浏览器存储不可用，离开页面后设置将丢失。' }}</span>
+  <button type="button" @click="resetPreferences">恢复默认设置</button>
+</div>
 <div class="form-grid">
   <div class="form-group">
     <label class="label">0. 选择目标 AI 编程工具（自动匹配规则格式与配套配置文件）：</label>
@@ -38,35 +42,37 @@ lastUpdated: 2026-11-27
     </select>
   </div>
   <div class="form-group">
-    <label class="label">2. 项目名称：</label>
-    <input type="text" v-model="projectName" class="text-input" placeholder="例如: my-awesome-saas" />
+    <label class="label" for="project-name">2. 项目名称：</label>
+    <input id="project-name" required :aria-invalid="!validName" :aria-describedby="validName ? undefined : 'project-error'" type="text" v-model="projectName" class="text-input" placeholder="例如: my-awesome-saas" />
+    <p v-if="!validName" id="project-error" role="alert">请输入项目名称，不能只填空格。</p>
   </div>
   <div class="form-group">
     <label class="label">3. 运行环境与权限边界（防危险操作与数据泄漏）：</label>
     <select v-model="sandboxLevel" class="select-input">
       <option value="standard">标准开发模式（允许安装依赖、跑测试与编译构建；禁止越权访问生产密钥与外部部署）</option>
-      <option value="strict">严格只读保护（AI 仅分析代码与输出修改方案，禁止私自执行终端命令，全部变更走人工 PR 审查）</option>
-      <option value="local">本地联调模式（允许访问本地端口、Docker 数据库与受控外部 API，破坏性或线上操作必须人工确认）</option>
+      <option value="strict">严格只读保护（AI 仅分析代码与输出修改方案，禁止执行终端命令，全部变更走人工 PR 审查）</option>
+      <option value="local">本地联调模式（按需申请本地服务访问权限，保留工作区限制）</option>
     </select>
   </div>
   <div class="form-group">
     <label class="label">4. 激活核心安全护栏（防御常见失控场景）：</label>
     <div class="checkbox-group">
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.antiLoop" />
         <span>防自旋死循环：同一编译或测试报错连续修复 2 次不通过立即暂停，输出排错思路，严禁无脑烧 Token 乱试</span>
       </label>
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.noPlaceholder" />
         <span>防虚假伪造：严禁提交含有 // TODO、假 mock 数据或未实现的空函数，所有交付代码必须真实可编译</span>
       </label>
-      <label class="checkbox-item">
+      <label v-if="!strict" class="checkbox-item">
         <input type="checkbox" v-model="rules.noExternalDeps" />
         <span>防滥装依赖：常规逻辑优先使用原生标准库与内置 API，严禁未经确认私自安装体积庞大的非必要外部包</span>
       </label>
       <label class="checkbox-item">
         <input type="checkbox" v-model="rules.enforceValidation" />
-        <span>交付必带测试：阶段性修改完成后必须自动跑通测试与生产构建，退出码为 0 才算完成交付</span>
+        <span v-if="strict">附上供人工执行的验收命令，AI 仅提供方案。</span>
+        <span v-else>交付必带测试：阶段性修改完成后必须自动跑通测试与生产构建，退出码为 0 才算完成交付</span>
       </label>
     </div>
   </div>
@@ -76,10 +82,10 @@ lastUpdated: 2026-11-27
   <div class="output-header">
     <span class="output-title">主项目规则文件：<code>{{ primaryFile.path }}</code></span>
     <div class="output-actions">
-      <button type="button" class="btn-secondary" @click="downloadFile(primaryFile.downloadName, primaryContent)">
+      <button type="button" class="btn-secondary" :disabled="!validName" @click="downloadFile(primaryFile.downloadName, primaryContent)">
         下载 {{ primaryFile.downloadName }}
       </button>
-      <button type="button" class="btn-copy" @click="copyText(primaryContent, 'primary')">
+      <button type="button" class="btn-copy" :disabled="!validName" @click="copyText(primaryContent, 'primary')">
         {{ copiedKey === 'primary' ? '已复制到剪贴板' : '一键复制规则' }}
       </button>
     </div>
@@ -91,37 +97,25 @@ lastUpdated: 2026-11-27
   <div class="output-header">
     <span class="output-title">工具专属配套配置：<code>{{ companionFile.path }}</code></span>
     <div class="output-actions">
-      <button type="button" class="btn-secondary" @click="downloadFile(companionFile.downloadName, companionContent)">
+      <button type="button" class="btn-secondary" :disabled="!validName" @click="downloadFile(companionFile.downloadName, companionContent)">
         下载 {{ companionFile.downloadName }}
       </button>
-      <button type="button" class="btn-copy" @click="copyText(companionContent, 'companion')">
+      <button type="button" class="btn-copy" :disabled="!validName" @click="copyText(companionContent, 'companion')">
         {{ copiedKey === 'companion' ? '已复制到剪贴板' : '复制配套配置' }}
       </button>
     </div>
   </div>
   <p class="companion-hint">{{ companionFile.hint }}</p>
+  <p v-if="strict" class="companion-hint">只读规则约束协作方式。只读沙盒或计划模式仍可能允许部分命令，需要完全禁用终端时，请同时关闭客户端的命令工具。</p>
   <pre class="code-preview"><code>{{ companionContent }}</code></pre>
 </div>
 </div>
 </ClientOnly>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
-type AgentKey = 'codex' | 'claude' | 'gemini' | 'kimi'
-
-const selectedAgent = ref<AgentKey>('codex')
-const selectedStack = ref('nextjs')
-const projectName = ref('my-saas-mvp')
-const sandboxLevel = ref('standard')
-const copiedKey = ref<'' | 'primary' | 'companion'>('')
-
-const rules = ref({
-  antiLoop: true,
-  noPlaceholder: true,
-  noExternalDeps: true,
-  enforceValidation: true
-})
+import { useRulePreferences, toolConfig, useRuleExport, type AgentKey } from './.vitepress/ruleExports'
 
 const stackConfigs: Record<string, { name: string; buildCmd: string; testCmd: string; specificRules: string[] }> = {
   nextjs: {
@@ -240,10 +234,14 @@ const stackConfigs: Record<string, { name: string; buildCmd: string; testCmd: st
   }
 }
 
+const { selectedAgent, selectedStack, projectName, sandboxLevel, rules, resetPreferences, storageAvailable } =
+  useRulePreferences(Object.keys(stackConfigs))
+const strict = computed(() => sandboxLevel.value === 'strict')
+
 const sandboxText: Record<string, string> = {
   standard: '- 标准开发模式：允许在项目内执行依赖安装、测试与代码构建；严禁任何生产部署、外部密钥读取或越权写操作。',
-  strict: '- 严格只读保护：智能体仅具备文件阅读与方案输出权限，禁止私自执行终端命令；所有变更必须由人工审查后合并。',
-  local: '- 本地联调模式：允许访问本地端口、Docker 数据库与受控测试 API；涉及删库、覆盖配置、推送或线上部署必须提前人工确认。'
+  strict: '- 严格只读保护：智能体仅具备文件阅读与方案输出权限，禁止执行终端命令；所有变更必须由人工审查后合并。',
+  local: '- 本地联调模式：仅在项目内开发和验证。访问本地端口、Docker 或测试 API 前核对目标并按需申请权限。删库、覆盖配置、推送或部署须事先人工确认。'
 }
 
 const primaryFile = computed(() => {
@@ -258,22 +256,22 @@ const companionFile = computed(() => {
     codex: {
       path: '~/.codex/config.toml',
       downloadName: 'config.toml',
-      hint: '用于控制 Codex CLI 的主力模型、审批策略与沙盒边界，放于用户目录或项目级配置中。'
+      hint: '合并到已有配置，保留账号的模型选择。本地联调不自动开放网络或工作区外写入。'
     },
     claude: {
       path: '.claude/settings.json',
       downloadName: 'settings.json',
-      hint: '确定性 PreToolUse 门禁：执行 Bash 前自动校验命令，命中 rm -rf /、读取 .env 或 git push --force 时直接以退出码 2 拦截。'
+      hint: '只读时使用计划模式并拒绝命令和编辑工具。开发时用 Node.js 的 PreToolUse 示例检查常见危险命令。'
     },
     gemini: {
       path: '.agents/rules/project.md',
       downloadName: 'project.md',
-      hint: '放入项目 .agents/rules/ 目录，Antigravity 会按触发条件自动加载视觉验收、方案双审与模型分层红线。'
+      hint: '将此文件放入 .agents/rules/，与项目 AGENTS.md 配合使用。'
     },
     kimi: {
       path: '~/.kimi-code/config.toml',
       downloadName: 'config.toml',
-      hint: '配置 Kimi Code 默认模型（kimi-k3.1-pro）、权限模式以及 explore / plan / coder 子代理协作。'
+      hint: '合并到配置顶层，保留已登录的模型与服务设置。计划模式适用于新建交互会话。'
     }
   }
   return map[selectedAgent.value]
@@ -281,11 +279,20 @@ const companionFile = computed(() => {
 
 const primaryContent = computed(() => {
   const stack = stackConfigs[selectedStack.value]
-  const pName = projectName.value || 'my-project'
+  const pName = projectName.value.trim()
+  if (!pName) return ''
 
   let core = `## 项目指纹\n`
   core += `- **项目名称**：${pName}\n`
   core += `- **目标技术栈**：${stack.name}\n`
+  if (strict.value) {
+    core += `\n${sandboxText.strict}\n`
+    core += "只分析已有材料，列出问题、建议与未验证项。不得修改文件、调用命令或委派执行。\n"
+    if (rules.value.enforceValidation) {
+      core += `\n## 仅供人工执行的验收清单\n\n\`\`\`bash\n${stack.testCmd}\n${stack.buildCmd}\n\`\`\`\n`
+    }
+    return '# ' + primaryFile.value.path + '\n\n' + core
+  }
   core += `- **协作原则**：小改优于大改，先读清上下文再动代码，禁止编造未核实的配置或测试结果\n\n`
 
   core += `## 运行环境与权限边界\n`
@@ -321,71 +328,26 @@ const primaryContent = computed(() => {
 })
 
 const companionContent = computed(() => {
-  const isStrict = sandboxLevel.value === 'strict'
-  const isLocal = sandboxLevel.value === 'local'
-
-  if (selectedAgent.value === 'codex') {
-    const approval = isStrict ? 'untrusted' : 'on-request'
-    const sandbox = isStrict ? 'read-only' : isLocal ? 'danger-full-access' : 'workspace-write'
-    return `# ~/.codex/config.toml (OpenAI Codex CLI 推荐配置)\nmodel = "gpt-6.2-sol"\nmodel_reasoning_effort = "medium"\napproval_policy = "${approval}"\nsandbox_mode = "${sandbox}"\n\n[profiles.deep-debug]\nmodel = "gpt-6.2-astra"\nmodel_reasoning_effort = "high"\n`
-  }
-
-  if (selectedAgent.value === 'claude') {
-    const guardCmd = `node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8'));const cmd=(d.tool_input&&d.tool_input.command)||'';const blocked=[/rm\\s+-rf\\s+(\\/|~|\\.)/,/git\\s+push\\s+.*--force/,/\\.env\\b/];if(blocked.some(r=>r.test(cmd))){console.error('[Hook Blocked] Dangerous command rejected: '+cmd);process.exit(2);}"`
-    return JSON.stringify(
-      {
-        hooks: {
-          PreToolUse: [
-            {
-              matcher: 'Bash',
-              hooks: [
-                {
-                  type: 'command',
-                  command: guardCmd
-                }
-              ]
-            }
-          ]
-        }
-      },
-      null,
-      2
-    )
-  }
-
-  if (selectedAgent.value === 'gemini') {
-    return `---\ntrigger: always_on\ndescription: "${projectName.value || 'my-project'} 视觉验收与方案双审规则"\n---\n\n# Antigravity 项目专属规则\n\n## 视觉与多端验收\n- 前端改动完成后需核查 390px / 768px / 1440px 三个视口：正文可见字号 >= 12px，无横向溢出，无文字截断。\n- 涉及页面交互与表单流转时，使用浏览器真实复测，不以静态构建通过替代视觉验收。\n\n## 方案双审与模型分层\n- 重大架构选型或数据方案先由推理档模型（Gemini 4 Carbon / Argon）输出方案并做一轮反向挑刺（双审制），再交给执行模型批量落地。\n- 高频局部改动与测试验证交由 Orchestrator 自动分流至 Gemini 4 Hydrogen，控制配额与响应延迟。\n`
-  }
-
-  return `# ~/.kimi-code/config.toml (Kimi Code 推荐配置)\n[runtime]\nmodel = "kimi-k3.1-pro"\npermission_mode = "${isStrict ? 'always_ask' : 'auto'}"\nmax_context_tokens = 1000000\n\n[subagents]\nexplore = true\nplan = true\ncoder = true\n`
+  const name = projectName.value.trim()
+  return name ? toolConfig(selectedAgent.value, sandboxLevel.value, name, false) : ''
 })
 
-async function copyText(text: string, key: 'primary' | 'companion') {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedKey.value = key
-    setTimeout(() => {
-      if (copiedKey.value === key) copiedKey.value = ''
-    }, 2500)
-  } catch (err) {
-    alert('复制失败，请手动选中代码框内容复制。')
-  }
-}
-
-function downloadFile(filename: string, content: string) {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  URL.revokeObjectURL(url)
-}
+const { validName, copiedKey, copyText, downloadFile } = useRuleExport(
+  projectName, primaryContent, companionContent, false
+)
 </script>
 
 <style scoped>
+#project-error {
+  color: var(--vp-c-danger-1);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.output-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .generator-app {
   margin-top: 24px;
   max-width: 100%;

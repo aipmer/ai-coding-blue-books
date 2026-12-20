@@ -1,7 +1,7 @@
 ---
 title: "Ch.10 2026 前沿瞭望：四模型混合军团协同策略与官方情报追踪"
 description: "收官四本 AI 编程实战蓝皮书：给出 Codex、Claude Code、Gemini Antigravity 与 Kimi Code 混合协同作战矩阵，以及 @Kimi_Moonshot 与全系列一手情报核对清单。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Kimi 专页](/kimi/) | [上一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas)
@@ -26,10 +26,12 @@ lastUpdated: 2026-11-26
 
 | 研发 / 交付阶段 | 首选主力智能体 | 为什么这一步交给它最值 |
 | :--- | :--- | :--- |
-| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.2 + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
+| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.3 Astra + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
 | **高风险存量重构、CI 安全门禁与 `/design` 画板** | **Claude Code**（Claude 5.5 + Hooks + `/ship`） | 确定性 `PreToolUse` Hooks 零妥协挡危命，`/design` 到源码与 `/ship` 自动合并最稳 |
-| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab Colab 代理扩展 全家桶闭环 |
-| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 | ```mermaid
+| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab 代理扩展 全家桶闭环 |
+| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 |
+
+```mermaid
 flowchart LR
     Spec["共享根目录 AGENTS.md (唯一真相源)"]
     Spec --> S1["需求与多模态原型: Gemini AI Studio / Claude /design"]
@@ -46,7 +48,7 @@ flowchart LR
 
 1. **同一时间、同一目录只有一个写者**：无论是 Antigravity `/swarm`、Claude Subagents 还是 Kimi `coder`，并行开发必须用 Git Worktree 或互斥目录物理隔离，合入前统一跑仓库同一套构建与测试命令。
 2. **用统一脚本收口质量门禁**：不要依赖某一家厂商私有的检查口令；把单测、类型检查、死链扫描、三视口浏览器探针和引用校验全写成仓库内的 `npm run` / `python3` 脚本，四款工具全部运行同一套验收门禁。
-3. **每月做一次配额与定价复盘**：重点核对各家模型退役与调价节点（例如 2026-11-30 OpenAI `/v1/prompts` 与 Agent Builder 停用、2026-12-01 Gemini 4 Argon 恢复 \$4/\$20 标准价、2026-12-23 OpenAI GPT-5.6 Sol/Terra 从 Codex 退役），把固定研发订阅与生产按量 API 账单彻底分开核算。
+3. **核对迁移时间**。12 月 15 日起，旧项目的 [Argon 请求](https://ai.google.dev/gemini-api/docs/changelog)转到 Carbon。分别检查 [Kimi Code Plan](https://www.kimi.com/code/docs/) 的 K3 型号与 [Kimi API](https://platform.moonshot.ai/docs/pricing/chat) 的 K2 依赖，记录替代型号、回归样例和预算。
 
 ---
 
@@ -77,6 +79,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | 团队同时引入四款工具后，大家各写各的提示词导致代码风格撕裂 | 缺少共享仓库级 `AGENTS.md` 与统一 CI 格式化/Lint 门禁 | 立即收敛唯一 `AGENTS.md` 进 Git 主干，所有工具通过 `CLAUDE.md (@AGENTS.md)` 或原生读取共享规则，风格交给 Biome/ESLint/Prettier 强制执行 |
 | 盲目追求“全自动无人值守”导致线上误发布或误发客户消息 | 混淆了本地沙盒自动化与外部副作用操作（生产部署、推送、外发邮件、付款） | 在四款工具的规则中统一立下红线：任何提交推送、生产发布、外部发送与配置覆盖必须显式人工确认 |
-| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 | ---
+| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 |
+
+---
 
 [返回 Kimi 专页](/kimi/) | [上一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas) | [返回四书总门户](/)

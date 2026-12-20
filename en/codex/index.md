@@ -1,21 +1,23 @@
 ---
 title: "Codex Blue Book: OpenAI AI Coding Practical Guide"
-description: "Overview of OpenAI and Codex (CLI 0.172.0, ChatGPT Desktop Code Mode, GPT-6.2 / GPT-6.1 Terra), with all 13 bilingual chapters, PDF downloads, and companion repos."
-lastUpdated: 2026-11-26
+description: "Overview of OpenAI and Codex (CLI 0.179.0, ChatGPT Desktop Code Mode, GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra), with all 13 bilingual chapters, PDF downloads, and companion repos."
+lastUpdated: 2026-12-20
 ---
 
 # Codex Practical Blue Book: From Beginner to Architect
 
 ## About Codex & OpenAI
 
-**OpenAI**, founded in 2015 in San Francisco, builds ChatGPT and the GPT model family. **OpenAI Codex** is its autonomous software-engineering suite spanning **Codex CLI (`0.172.0`)**, **ChatGPT Desktop Code Mode**, and cloud task sandboxes—powered by **GPT-6.2 Astra / Sol** for reasoning and coding, **GPT-6.1 Terra** for desktop visual audits, and **GPT-6 Luna** for fast routing.
+**OpenAI**, founded in 2015 in San Francisco, builds ChatGPT and the GPT model family. **OpenAI Codex** is its autonomous software-engineering suite spanning **Codex CLI (`0.179.0`)**, **ChatGPT Desktop Code Mode**, and cloud task sandboxes—powered by **GPT-6.3 Astra / GPT-6.2 Sol** for reasoning and coding, **GPT-6.1 Terra** for desktop visual audits, and **GPT-6 Luna** for fast routing.
 
-> **Book Focus**: Help indie developers, technical PMs, and full-stack engineers ship production web and mobile software from scratch (verified **November 26, 2026**, edition `v1.5.0`).
+> **Book Focus**: Help indie developers, technical PMs, and full-stack engineers ship production web and mobile software from scratch (verified **December 20, 2026**, edition `v1.5.0`).
+
+[Codex CLI 0.179.0](https://learn.chatgpt.com/docs/changelog) lets you inspect individual commands in grouped output. Use `/model` to check access to [GPT-6.3 Astra](https://developers.openai.com/codex/models).
 
 - [Start Reading Ch.01](/en/ch01_mindset)
 - [Jump to 2026 Battle Map (Ch.13)](/en/ch13_2026_frontier)
 - [Download English PDF](/downloads/codex_blue_book_en.pdf) · [中文版 PDF](/downloads/codex_blue_book_zh.pdf)
-- [Generate AGENTS.md Rules](/en/generator) · [Tool Comparison](/en/compare)
+- [Generate AGENTS.md Rules](/en/generator?agent=codex) · [Tool Comparison](/en/compare) · [Recent updates](/en/updates#codex)
 
 ---
 
@@ -23,7 +25,7 @@ lastUpdated: 2026-11-26
 
 ### Part 1: Mindset & Infrastructure
 - [Ch.01 AI-Native Mindset: Treat AI as a Full-Stack Team](/en/ch01_mindset)
-- [Ch.02 Multi-Surface Setup: CLI 0.172, Desktop & Mobile](/en/ch02_setup)
+- [Ch.02 Multi-Surface Setup: CLI 0.179, Desktop & Mobile](/en/ch02_setup)
 - [Ch.03 Sandbox Debugging & Local Environment Tunneling](/en/ch03_sandbox)
 
 ### Part 2: Specifications & Cognitive Steering
@@ -42,7 +44,7 @@ lastUpdated: 2026-11-26
 
 ### Part 5: Growth Flywheel & 2026 Frontier
 - [Ch.12 One-Person SaaS Growth Flywheel: Automated SEO & Revenue Telemetry](/en/ch12_commercialization)
-- [Ch.13 2026 Codex Battle Map: GPT-6.2, Terra & CLI 0.172 Migration](/en/ch13_2026_frontier)
+- [Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179 Migration](/en/ch13_2026_frontier)
 
 ---
 

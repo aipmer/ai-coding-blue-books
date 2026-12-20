@@ -1,21 +1,23 @@
 ---
 title: "Gemini 实战蓝皮书：Google Antigravity 与 Gemini 4 多模态开发指南"
 description: "介绍 Google DeepMind 与 Antigravity 2.x、Gemini 4、AI Studio、Workspace MCP 与 Colab 云端联动，提供完整 10 章双语目录、PDF 下载与配额门禁套件。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 # 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》
 
 ## 关于 Gemini、Antigravity 与 Google
 
-**Google（及旗下 Google DeepMind）** 拥有覆盖云端算力、浏览器、移动系统与办公套件的完整软件生态。**Gemini 4（Carbon / Argon / Neon / Hydrogen）** 是 Google 新一代原生多模态大模型家族，全系支持 1M 上下文与图/音/视频直接理解；**Google Antigravity 2.x（含 `agy` 命令行工具）** 则是 Google 推出的智能体优先研发平台，原生支持多模型自动混排（Orchestrator）、多智能体并行协作、内置浏览器视觉巡检，并直接贯通 **AI Studio**、**Google Workspace（Docs / Sheets / Slides）** 与 **Google Colab 云端 Notebook**。
+**Google（及旗下 Google DeepMind）** 拥有覆盖云端算力、浏览器、移动系统与办公套件的完整软件生态。**Gemini 4（Carbon / Neon / Hydrogen）** 是 Google 新一代原生多模态大模型家族，全系支持 1M 上下文与图/音/视频直接理解；**Google Antigravity 2.x（含 `agy` 命令行工具）** 则是 Google 推出的智能体优先研发平台，原生支持多模型自动混排（Orchestrator）、多智能体并行协作、内置浏览器视觉巡检，并直接贯通 **AI Studio**、**Google Workspace（Docs / Sheets / Slides）** 与 **Google Colab 云端 Notebook**。
 
-> **本书定位**：围绕 Antigravity 与 Gemini 4，打通“AI Studio 快速出原型 → 多智能体并行开发与视觉巡检 → Workspace 与 Colab 全家桶联动”的多模态交付闭环（资料核对至 **2026 年 11 月 26 日**，当前版本 `v1.0.0`）。
+> **本书定位**：围绕 Antigravity 与 Gemini 4，打通“AI Studio 快速出原型 → 多智能体并行开发与视觉巡检 → Workspace 与 Colab 全家桶联动”的多模态交付闭环（资料核对至 **2026 年 12 月 20 日**，当前版本 `v1.0.0`）。
+
+[Antigravity App 2.42.0](https://antigravity.google/docs/changelog/) 新增浏览器选区加入对话。12 月 18 日起 Helium 可用于 Orchestrator 执行任务。[Gemini API](https://ai.google.dev/gemini-api/docs/changelog) 另有独立的模型名与计费规则。
 
 - [立即从第一章开始阅读](/gemini/ch01_antigravity_gemini4)
 - [下载中文版 PDF](/downloads/gemini_blue_book_zh.pdf) · [Download English PDF](/downloads/gemini_blue_book_en.pdf)
 - [配套 Antigravity 规则与配额门禁套件](https://github.com/aipmer/gemini-blue-book/tree/main/examples/gemini-antigravity-kit)
-- [生成 Antigravity `AGENTS.md` + `.agents/rules` 项目规则](/generator) · [工具对比](/compare)
+- [生成 Antigravity `AGENTS.md` + `.agents/rules` 项目规则](/generator?agent=gemini) · [工具对比](/compare) · [最近更新](/updates#gemini)
 
 ---
 

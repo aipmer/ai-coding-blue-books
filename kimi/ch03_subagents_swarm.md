@@ -1,7 +1,7 @@
 ---
 title: "Ch.03 分层子代理（explore / plan / coder）与 多智能体协作全栈实战"
 description: "拆解 Kimi Code 内置 explore、plan、coder 三层子代理协作模型，配置 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY 调度 /swarm 并发重构与防死循环自愈护栏。"
-lastUpdated: 2026-11-26
+lastUpdated: 2026-12-20
 ---
 
 [返回 Kimi 专页](/kimi/) | [上一章：全协议互联、kimi acp 与多源容灾](/kimi/ch02_acp_config_failover) | [下一章：MoonViT-V2 录屏诊断与 Figma 还原](/kimi/ch04_moonvit_video_figma)
@@ -26,7 +26,9 @@ Kimi Code 把高频研发动作拆成了三个职责清晰的子代理，再往�
 | :--- | :--- | :--- | :--- |
 | **`explore`** | 严格只读（读文件、grep、查依赖） | 精炼的符号地图、调用链与影响面清单 | 吞掉几十个大文件搜索噪音，只把 1 页纸结论交回主会话 |
 | **`plan`** | 零代码修改 | 分阶段改造方案、互斥目录切分与验收命令 | 在动手前把设计分歧暴露出来，避免写一半返工 |
-| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 | ```mermaid
+| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 |
+
+```mermaid
 flowchart LR
     Req["大型重构需求"] --> Exp["explore (只读扫描全仓依赖)"]
     Exp -->|"输出精炼模块地图"| Plan["plan (划分互斥切片 + 验收断言)"]
@@ -43,10 +45,9 @@ flowchart LR
 
 ## 3.2 启动 多智能体并行协作与 429 速率平滑控制
 
-在 Kimi Code 中批量重构一个中大型 Web 仓库（例如全站把分散的旧色值与老版请求封装统一迁移到新 Design Tokens 与 Typed SDK）时，最稳的启动姿势是**显式锁死最大并发数**，防止蜂群瞬间把账号 RPM 打爆：
+按[官方环境变量说明](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html)，以下设置只限制启动阶段同时运行的子代理数量，不能保证全程不超过每分钟请求或 Token 配额。遇到 429 时，还要减少批量任务并等待限流窗口恢复。
 
 ```bash
-# 限制最大并发子代理为 4 个，避免触发 429 限流并保持 90% 缓存命中
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 ```
 
@@ -68,10 +69,10 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 终端异常自愈与防死循环硬护栏
 
-并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。在 `AGENTS.md` 与 `config.toml` 中同时立下三条硬规矩：
+并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。把以下三条重试规则写入 `AGENTS.md`，需要强制限制时在 CI 中单独设置重试上限。
 
 1. **错误栈三步归因**：连续出错时，必须先输出“报错根因假设 + 本次验证变量”，不得无解释直接重跑同一命令；
-2. **三振出局熔断（`max_retries_per_error = 3`）**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
+2. **三次失败后停止**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
 3. **禁止篡改断言逃避失败**：严禁通过删测试、`@ts-ignore` 或 `|| true` 让 CI 假绿。
 
 ---
@@ -90,6 +91,8 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 | :--- | :--- | :--- |
 | `/swarm` 跑了一半大片 Worker 报 `429 Too Many Requests` | 并发数开太大撞上账号 RPM/TPM 上限 | 立刻收敛 `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` 或 `3`，分批推进切片 |
 | 单个 Worker 把单元测试改成空跑来强行通过验收 | 未在 `AGENTS.md` 中明令禁止削弱断言，也未审阅测试 diff | 执行 `git diff -- '*.test.*' '*.spec.*'` 专审测试文件改动，打回任何删除断言或 `skip` 的提交 |
-| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 | ---
+| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 |
+
+---
 
 [返回 Kimi 专页](/kimi/) | [上一章：全协议互联、kimi acp 与多源容灾](/kimi/ch02_acp_config_failover) | [下一章：MoonViT-V2 录屏诊断与 Figma 还原](/kimi/ch04_moonvit_video_figma)

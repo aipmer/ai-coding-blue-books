@@ -1,6 +1,6 @@
 # 《Kimi 实战蓝皮书：K3.1 全栈多智能体协作、垂直行业深水区与 PPT/3D 跃迁指南》
 
-**v1.0.0 · 资料核对至 2026 年 11 月 26 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
 
 ![Kimi 实战蓝皮书封面](./images/kimi_cover.jpg)
 
@@ -45,7 +45,7 @@
 
 > **本章解决的工程麻烦**：很多人把 Kimi 当成单纯的“网页长文档问答工具”，既没意识到 **Kimi K3.1 Pro** 已经开源权重且 API 成本只有同类旗舰的几分之一，也没用上 TypeScript 重写后的 **Kimi Code CLI** 与本地可视化会话台 `kimi web`。
 >
-> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 11 月 26 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
+> **实战落地收益**：读懂 K3.1 Pro（~2.8T MoE / 104B 激活 / 1M 上下文 / MoonViT-V2）的真实工程长板，掌握截至 2026 年 12 月 20 日的 API 成本账本（\$2 输入 / \$0.20 缓存 / \$10 输出），并 5 分钟跑通 `kimi` 终端与 `kimi web` 双形态。
 >
 > **一句话结论**：Kimi 最大的护城河在于把 2.8T 级开源权重、90% 缓存折扣的百万上下文、跨 IDE 协议（ACP）和原生 PPT/3D 交付压进了同一套低成本工程栈。
 
@@ -65,38 +65,27 @@
 
 ---
 
-## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-11-26 核对）
+## 1.2 代际与成本账本：K3.1 Pro vs K3 vs K2.5（2026-12-20 核对）
 
 | 模型 / 档位 | 架构与授权状态 | 标准输入（/1M） | 缓存读取（/1M） | 输出（/1M） | 最佳适用场景 |
 | :--- | :--- | ---: | ---: | ---: | :--- |
 | **`kimi-k3.1-pro`** | ~2.8T MoE（104B 激活），1M 窗口，**开源权重** | **\$2.00** | **\$0.20**（90% 折扣） | **\$10.00** | 全栈编码、多智能体协作、金融建模、3D 空间编码默认主力 |
-| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | ~\$4.00 | 缓存优惠 | ~\$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
+| `kimi-k3.1-pro-highspeed` | 低延迟加速档 | \$4.00 | \$0.20 | \$20.00 | 交互延迟极度敏感的实时开发与高并发演示 |
 | `kimi-k3`（前代基准） | 1M 窗口，开源权重 | \$3.00 | \$0.30 | \$15.00 | 特定法条精确召回与既有评测基线对照（注意 K3.1 Pro 反而更便宜且更强） |
-| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 | > **选型重点**：如果团队还在旧脚本里调用 `kimi-k3`（\$3/\$15），立即评估迁移至 **`kimi-k3.1-pro`（\$2/\$10，缓存读 \$0.20）**——单价直降三分之一，同时长上下文稀疏注意力和编码/3D 能力显著增强。并且 K3.1 Pro 已在 Hugging Face 公开开源权重（带商用分级署名条款），允许金融、律所和医院在离线内网自建集群。
+| `kimi-k2.5` | 轻量开源权重 | 更低自托管门槛 | 支持 | 私有部署 | 显存预算有限的中小团队内网离线推理与领域 LoRA 微调 |
 
 ---
 
-## 1.3 一键部署 Kimi Code CLI：`kimi` 终端与 `kimi web` 双形态
+## 1.3 Kimi Code CLI 的安装与模型选择
 
-2026 年的 **Kimi Code CLI** 已完成从早期 Python 版本到 **TypeScript 原生重构**，冷启动速度、流式渲染与子代理隔离能力全面升级，支持三种工作形态：
-- **`kimi`**：目录级终端交互 TUI，直接读写代码、执行 Shell、挂载 MCP 并调用内置子代理；
-- **`kimi web`**：在本地起一个轻量 Web 会话工作台，方便带代码高亮、Diff 审阅和历史会话筛选的可视化操作；
-- **`kimi acp`**：Agent Client Protocol 服务端模式，让 Zed、JetBrains 等外部编辑器直接把 Kimi 当成原生后端引擎（第 2 章详拆）。
+[Kimi Code Plan](https://www.kimi.com/code/docs/) 即将下线 `k3` 和 `k3-256k`。进入 `/model` 检查当前账号能否选择 `k3.1-pro`。该型号要求开启思考，最高 1M 上下文取决于套餐。连接[国际版 API](https://platform.kimi.ai/) 时模型 ID 为 `kimi-k3.1-pro`，价格按美元计。另请排查 [K2 系列 API 迁移](https://platform.moonshot.ai/docs/pricing/chat)，官方计划在 12 月底下线该系列。
+
+[Kimi Code CLI 2.10.1](https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html) 会自动应用新增或更新的 MCP 服务配置。长任务中输入 `/compact` 会在本轮结束后压缩上下文。首次运行按提示登录，从测试项目目录启动计划模式。
 
 ```bash
-# 1. 全局安装最新 TypeScript 版 Kimi Code CLI（Node.js >= 20）
-npm install -g @moonshot-ai/kimi-code
-
-# 2. 配置 API Key（写入本机受控环境，切勿提交到仓库）
-export MOONSHOT_API_KEY="sk-your-moonshot-key"
-
-# 3. 核验版本并进入当前项目根目录启动交互式指挥舱
+npm install -g @moonshot-ai/kimi-code@2.10.1
 kimi --version
-cd /path/to/your-repo
-kimi
-
-# 4. 或者启动本地浏览器可视化工作台（自动绑定本机回环地址）
-kimi web --port 4310
+kimi --plan
 ```
 
 ---
@@ -105,7 +94,7 @@ kimi web --port 4310
 
 1. **装好 CLI 并测通密钥**：运行 `kimi --version`，在任意测试仓库执行一次只读诊断，确认 API 响应与缓存命中正常。
 2. **体验 `kimi web` 可视化面板**：运行 `kimi web`，在浏览器中对比多个会话分支的 Diff 视图与工具调用轨迹，感受它与纯黑框终端的差异。
-3. **复制生产配置基线**：参考配套仓库 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml)，将默认模型锁在 `kimi-k3.1-pro` 并开启 `prompt_caching = true`。
+3. 参考[权限配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)，将所需字段合并到已有文件，保留登录信息与模型别名。
 
 ---
 
@@ -115,7 +104,9 @@ kimi web --port 4310
 | :--- | :--- | :--- |
 | 终端运行 `kimi` 报缺少 Python 依赖或版本过旧 | 机器上残留了早期 Python 版 `kimi-cli`，PATH 优先级盖过了新版 TypeScript CLI | 执行 `which -a kimi` 排查冲突路径，卸载旧 pip 包后保留新版 `npm` / 官方二进制安装路径 |
 | 多轮长仓库对话费用高于预期，没有享受到 \$0.20 缓存价 | 每次提问都在系统提示词开头插入了动态时间戳或随机 UUID，导致前缀缓存全部失效 | 保持 `AGENTS.md` 与静态参考文档位于提示词最前方且内容稳定，仅把变化问题放在末尾 |
-| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） | ---
+| `kimi web` 打开后提示跨域或拒绝外部访问 | 安全默认值仅监听 `127.0.0.1`，防止局域网裸奔 | 切勿直接绑定 `0.0.0.0` 暴露公网；如需远程访问，务必通过 SSH 端口转发（`ssh -L 4310:127.0.0.1:4310`） |
+
+---
 
 ---
 
@@ -135,44 +126,14 @@ Kimi Code 选择了一条更开放的协议路线：**`AGENTS.md` 承接项目�
 
 ## 2.1 零摩擦配置：`~/.kimi-code/config.toml` 与 `AGENTS.md` 继承
 
-Kimi Code 将运行时配置拆分为两个清爽文件：
-- `~/.kimi-code/config.toml`：模型、供应商端点、权限审批档位、多智能体并行上限与 MCP 配置；
-- `~/.kimi-code/tui.toml`：终端主题、快捷键与界面排版偏好。
-
-以下是配套套件 [examples/kimi-k3-kit/config.toml](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/config.toml) 的生产基线：
+根目录 `AGENTS.md` 写项目约定，`~/.kimi-code/config.toml` 管理运行设置。已登录的用户只需把以下字段合并到配置顶层，置于所有表头之前。保留原有供应商和模型别名，避免覆盖登录配置。
 
 ```toml
-default_model = "kimi-k3.1-pro"
-approval_mode = "always_ask"
-
-[providers.moonshot]
-base_url = "https://api.moonshot.ai/v1"
-api_key_env = "MOONSHOT_API_KEY"
-prompt_caching = true
-
-[swarm]
-max_concurrency = 4
-worktree_isolation = true
-
-[subagents.explore]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.plan]
-model = "kimi-k3.1-pro"
-read_only = true
-
-[subagents.coder]
-model = "kimi-k3.1-pro"
-max_retries_per_error = 3
-
-[mcp.figma]
-command = "npx"
-args = ["-y", "figma-developer-mcp"]
-env = ["FIGMA_API_KEY"]
+default_permission_mode = "manual"
+default_plan_mode = true
 ```
 
-权限档位建议遵守一条铁律：日常本地仓库保持 `always_ask`（高危写文件和 Shell 命令必须人工放行）；只有在隔离容器或独立 Git Worktree 跑自动化任务时，再按需传 `--auto`。至于项目规范，直接复用仓库根目录已有的 `AGENTS.md`——Codex、Antigravity 与 Kimi Code 全部原生读取，无需写三份重复文档。
+[配置参考](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html)中，`default_plan_mode` 控制新建交互会话。用 `kimi --plan` 可以临时进入计划模式。[非交互调用](https://www.kimi.com/code/docs/en/kimi-code-cli/reference/kimi-command.html) `kimi -p` 不应用该默认值。若评审不允许命令执行，再用 `[[permission.rules]]` 拒绝 Bash，并核对其他工具权限。
 
 ---
 
@@ -231,7 +192,9 @@ flowchart LR
 | :--- | :--- | :--- |
 | Zed / JetBrains 启动 `kimi acp` 立即断开报错 | GUI 编辑器未继承终端 `.zshrc` 的 `PATH` 或 `MOONSHOT_API_KEY` | 在编辑器 ACP 配置中填写 `kimi` 的绝对路径（`which kimi`），并显式声明密钥读取方式 |
 | 挂载 Figma MCP 后一直卡在初始化超时 | `FIGMA_API_KEY` 未导出或 `npx` 首次冷下载被网络代理阻塞 | 先在终端手动跑一次 `npx -y figma-developer-mcp --help` 预热缓存，再用 `/mcp-config` 复测连通性 |
-| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 | ---
+| 跨供应商切换后历史对话报参数不合法 | 不同厂商对 `reasoning_content` 或工具调用 ID 格式校验存在细微差异 | 使用 [Codex Switch](https://github.com/aipmer/codex-switch) 自动清洗字段差异，或用 `/compact` 压缩为纯文本交接摘要后切源 |
+
+---
 
 ---
 
@@ -255,7 +218,9 @@ Kimi Code 把高频研发动作拆成了三个职责清晰的子代理，再往�
 | :--- | :--- | :--- | :--- |
 | **`explore`** | 严格只读（读文件、grep、查依赖） | 精炼的符号地图、调用链与影响面清单 | 吞掉几十个大文件搜索噪音，只把 1 页纸结论交回主会话 |
 | **`plan`** | 零代码修改 | 分阶段改造方案、互斥目录切分与验收命令 | 在动手前把设计分歧暴露出来，避免写一半返工 |
-| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 | ```mermaid
+| **`coder`** | 受控读写 + Shell 自测 | 原子化代码提交、单元测试与通过日志 | 拿到干净方案后专心实现与跑测，不被无关历史记录带偏 |
+
+```mermaid
 flowchart LR
     Req["大型重构需求"] --> Exp["explore (只读扫描全仓依赖)"]
     Exp -->|"输出精炼模块地图"| Plan["plan (划分互斥切片 + 验收断言)"]
@@ -272,10 +237,9 @@ flowchart LR
 
 ## 3.2 启动 多智能体并行协作与 429 速率平滑控制
 
-在 Kimi Code 中批量重构一个中大型 Web 仓库（例如全站把分散的旧色值与老版请求封装统一迁移到新 Design Tokens 与 Typed SDK）时，最稳的启动姿势是**显式锁死最大并发数**，防止蜂群瞬间把账号 RPM 打爆：
+按[官方环境变量说明](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/env-vars.html)，以下设置只限制启动阶段同时运行的子代理数量，不能保证全程不超过每分钟请求或 Token 配额。遇到 429 时，还要减少批量任务并等待限流窗口恢复。
 
 ```bash
-# 限制最大并发子代理为 4 个，避免触发 429 限流并保持 90% 缓存命中
 KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 ```
 
@@ -297,10 +261,10 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 
 ## 3.3 终端异常自愈与防死循环硬护栏
 
-并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。在 `AGENTS.md` 与 `config.toml` 中同时立下三条硬规矩：
+并发开发最怕某个 `coder` 碰到棘手报错后陷入“改一行 → 报错 → 改回去 → 又报错”的死循环。把以下三条重试规则写入 `AGENTS.md`，需要强制限制时在 CI 中单独设置重试上限。
 
 1. **错误栈三步归因**：连续出错时，必须先输出“报错根因假设 + 本次验证变量”，不得无解释直接重跑同一命令；
-2. **三振出局熔断（`max_retries_per_error = 3`）**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
+2. **三次失败后停止**：同一个编译或单测错误修满 3 轮仍未消失，强制挂起向人工请求决策；
 3. **禁止篡改断言逃避失败**：严禁通过删测试、`@ts-ignore` 或 `|| true` 让 CI 假绿。
 
 ---
@@ -319,7 +283,9 @@ KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=4 kimi
 | :--- | :--- | :--- |
 | `/swarm` 跑了一半大片 Worker 报 `429 Too Many Requests` | 并发数开太大撞上账号 RPM/TPM 上限 | 立刻收敛 `KIMI_CODE_AGENT_SWARM_MAX_CONCURRENCY=2` 或 `3`，分批推进切片 |
 | 单个 Worker 把单元测试改成空跑来强行通过验收 | 未在 `AGENTS.md` 中明令禁止削弱断言，也未审阅测试 diff | 执行 `git diff -- '*.test.*' '*.spec.*'` 专审测试文件改动，打回任何删除断言或 `skip` 的提交 |
-| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 | ---
+| 多个切片分别单测通过，合在一起构建报错 | 切片间隐含共享状态未在 `plan` 阶段冻结 | 由主会话先固定公共类型与导出口，再统一执行全仓 `tsc --noEmit` 定位剩余接口不匹配 |
+
+---
 
 ---
 
@@ -879,7 +845,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
 | :--- | :--- | :--- | :--- |
 | **大型金融机构 / 央国企 / 云厂商专有区** | **Kimi K3.1 Pro**（~2.8T MoE / FP8 量化权重） | 多节点 H200 / B200 集群 + **vLLM / SGLang**（TP + EP 专家并行 + Prefix Caching） | 全行级投研审计、百万字合规与跨仓库内部编程中台 |
 | **中型律所 / 研发中心 / 区域医院** | **Kimi K2.5** 或领域微调版 | 单机 8×H100 / H20 + **SGLang / vLLM** | 部门级合同审查、病历结构化与内部知识库问答 |
-| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 | > **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
+| **无自建 GPU 但要求数据不入公网** | 专属 VPC 托管端点（云上隔离实例） | 客户云账号内按小时拉起专用推理实例 | 阶段性并购尽调项目、年度审计高峰期弹性扩容 |
+
+> **授权合规提醒**：上线商业产品前，务必核对 Hugging Face 上 `moonshotai/` 对应仓库当日的 **Open-Weights License 条款**（重点核查高营收/大月活场景的署名与商用边界），保留完整合规备案记录。
 
 以下是使用 **vLLM** 启动兼容 OpenAI `/v1/chat/completions` 接口、并开启前缀缓存与工具调用解析的标准内网启动模板（以实际拉取的本地权重路径与集群并行度为准）：
 
@@ -898,15 +866,20 @@ vllm serve /models/moonshotai/Kimi-K3.1-Pro \
   --api-key "${INTERNAL_VLLM_KEY}"
 ```
 
-一旦内网网关跑起来，你的业务代码和员工电脑上的 **Kimi Code CLI** 完全无需重写，只需把 `~/.kimi-code/config.toml` 的 `base_url` 指向内网网关地址：
+以下[供应商与模型配置](https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/providers.html)对应上面本机 8000 端口的服务。先检查模型名和服务端长度上限，内网部署时按实际地址调整。
 
 ```toml
-default_model = "kimi-k3.1-pro"
+default_model = "local-kimi"
 
-[providers.moonshot]
-base_url = "https://llm-gateway.corp.internal/v1"
+[providers.local]
+type = "openai"
+base_url = "http://127.0.0.1:8000/v1"
 api_key_env = "INTERNAL_VLLM_KEY"
-prompt_caching = true
+
+[models.local-kimi]
+provider = "local"
+model = "kimi-k3.1-pro"
+max_context_size = 262144
 ```
 
 ---
@@ -944,7 +917,9 @@ flowchart LR
 | :--- | :--- | :--- |
 | 私有化集群拉起 1M 上下文后显存瞬间 OOM 崩溃 | `--max-model-len` 直接拉满 1M 但 KV Cache 显存与并发槽位估算不足 | 先按实际业务分布设 `--max-model-len 262144` 并启用 FP8 KV Cache 与 `--gpu-memory-utilization 0.90`，再按实测并发逐步上调 |
 | 客户内网安全扫描报出出网外连告警 | 容器启动时试图从 Hugging Face Hub 在线下载 tokenizer 或依赖脚本 | 提前在内网制品库完整落盘模型权重、tokenizer 与离线容器镜像，运行时设置 `HF_HUB_OFFLINE=1` 彻底断网验证 |
-| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code | ---
+| 工具调用在私有化 vLLM 上返回纯文本而非 `tool_calls` | 启动参数漏加 `--enable-auto-tool-choice` 或 `--tool-call-parser` 与模型版本不匹配 | 核对所用 vLLM/SGLang 版本与 K3.1 Pro 官方模型卡推荐的 parser 名称，并用单条函数调用 curl 验收后再接入 Kimi Code |
+
+---
 
 ---
 
@@ -968,10 +943,12 @@ flowchart LR
 
 | 研发 / 交付阶段 | 首选主力智能体 | 为什么这一步交给它最值 |
 | :--- | :--- | :--- |
-| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.2 + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
+| **0→1 快速验证、全栈 SaaS 起盘与手机远程值班** | **OpenAI Codex**（GPT-6.3 Astra + 飞书助理） | 沙盒穿透丝滑，手机飞书随时审批、收日报，配合 Codex Switch 永不断粮 |
 | **高风险存量重构、CI 安全门禁与 `/design` 画板** | **Claude Code**（Claude 5.5 + Hooks + `/ship`） | 确定性 `PreToolUse` Hooks 零妥协挡危命，`/design` 到源码与 `/ship` 自动合并最稳 |
-| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab Colab 代理扩展 全家桶闭环 |
-| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 | ```mermaid
+| **多模态富交互、Workspace/Colab 联动与 3D 预览** | **Gemini Antigravity**（Gemini 4 + `/swarm`） | AI Studio 一键带上下文导出、Orchestrator 混排提速、Workspace MCP 与 Colab 代理扩展 全家桶闭环 |
+| **高性价比跨 IDE 并发、垂直长文档、PPT、3D CAD 与私有化** | **Kimi Code**（K3.1 Pro + `kimi acp` + 开源权重） | `\$2 / \$0.20 缓存 / \$10` 超高性价比、Zed/JetBrains 原生 ACP、金融法务医药 + Slides/FreeCAD 与内网离线部署 |
+
+```mermaid
 flowchart LR
     Spec["共享根目录 AGENTS.md (唯一真相源)"]
     Spec --> S1["需求与多模态原型: Gemini AI Studio / Claude /design"]
@@ -988,7 +965,7 @@ flowchart LR
 
 1. **同一时间、同一目录只有一个写者**：无论是 Antigravity `/swarm`、Claude Subagents 还是 Kimi `coder`，并行开发必须用 Git Worktree 或互斥目录物理隔离，合入前统一跑仓库同一套构建与测试命令。
 2. **用统一脚本收口质量门禁**：不要依赖某一家厂商私有的检查口令；把单测、类型检查、死链扫描、三视口浏览器探针和引用校验全写成仓库内的 `npm run` / `python3` 脚本，四款工具全部运行同一套验收门禁。
-3. **每月做一次配额与定价复盘**：重点核对各家模型退役与调价节点（例如 2026-11-30 OpenAI `/v1/prompts` 与 Agent Builder 停用、2026-12-01 Gemini 4 Argon 恢复 \$4/\$20 标准价、2026-12-23 OpenAI GPT-5.6 Sol/Terra 从 Codex 退役），把固定研发订阅与生产按量 API 账单彻底分开核算。
+3. **核对迁移时间**。12 月 15 日起，旧项目的 [Argon 请求](https://ai.google.dev/gemini-api/docs/changelog)转到 Carbon。分别检查 [Kimi Code Plan](https://www.kimi.com/code/docs/) 的 K3 型号与 [Kimi API](https://platform.moonshot.ai/docs/pricing/chat) 的 K2 依赖，记录替代型号、回归样例和预算。
 
 ---
 
@@ -1019,6 +996,8 @@ flowchart LR
 | :--- | :--- | :--- |
 | 团队同时引入四款工具后，大家各写各的提示词导致代码风格撕裂 | 缺少共享仓库级 `AGENTS.md` 与统一 CI 格式化/Lint 门禁 | 立即收敛唯一 `AGENTS.md` 进 Git 主干，所有工具通过 `CLAUDE.md (@AGENTS.md)` 或原生读取共享规则，风格交给 Biome/ESLint/Prettier 强制执行 |
 | 盲目追求“全自动无人值守”导致线上误发布或误发客户消息 | 混淆了本地沙盒自动化与外部副作用操作（生产部署、推送、外发邮件、付款） | 在四款工具的规则中统一立下红线：任何提交推送、生产发布、外部发送与配置覆盖必须显式人工确认 |
-| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 | ---
+| 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 |
+
+---
 
 ---
