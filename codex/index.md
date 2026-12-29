@@ -1,7 +1,7 @@
 ---
 title: "Codex 蓝皮书：OpenAI AI 编程全栈实战指南"
-description: "介绍 OpenAI 与 Codex（CLI 0.179.0、ChatGPT 桌面端代码模式与 GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra），提供 13 章双语实战目录、PDF 下载与配套开源工具。"
-lastUpdated: 2026-12-20
+description: "介绍 OpenAI 与 Codex（CLI 0.179.0、ChatGPT 桌面端代码模式与 GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra），提供 14 章双语实战目录、PDF 下载与配套开源工具。"
+lastUpdated: 2026-12-29
 ---
 
 # 《Codex 蓝皮书：从入门到架构大师》
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## 全书 13 章导航
+## 全书 14 章导航
 
 ### 第一部分：心智与基建（从打字员到指挥官）
 - [Ch.01 告别手写代码：Vibe Coding 时代的产品心智](/chapters/ch01_mindset)
@@ -45,6 +45,7 @@ lastUpdated: 2026-12-20
 ### 第五部分：商业化与 2026 前沿作战地图
 - [Ch.12 一人公司增长飞轮：自动化 SEO、日常运营与变现路径](/chapters/ch12_commercialization)
 - [Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移指南](/chapters/ch13_2026_frontier)
+- [Ch.14 OpenAI API 开放平台实战 · 把失败日志变成可核对的报告](/chapters/ch14_open_platform)
 
 ---
 

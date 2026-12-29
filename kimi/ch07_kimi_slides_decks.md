@@ -1,121 +1,114 @@
 ---
-title: "Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流"
-description: "用 Kimi Slides 将百万字财报、论文与 Excel 数据一键转化为 100% 原生可编辑 .pptx 演示文稿，结合架构图重建、局部对话精修与自动化汇报流水线。"
-lastUpdated: 2026-11-26
+title: "Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿"
+description: "用折叠台灯案例练习 Kimi Slides。从多选反馈核对人数，复用 PPTX 模板、生成大纲、局部改图，再用 PowerPoint 验证图表和版式。"
+lastUpdated: 2026-12-29
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：法律合规、生物医药与零幻觉引用校验](/kimi/ch06_legal_medical_citations) | [下一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad)
+[返回 Kimi 专页](/kimi/) | [上一章 · 原文引用核验](/kimi/ch06_legal_medical_citations) | [下一章 · 网页版 3D Make](/kimi/ch08_3d_make_blender_freecad)
 
-# Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流
+# Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿
 
-> **本章解决的工程麻烦**：前面花三天把财报数据、架构方案和实验指标全算出来了，最后一公里还要花一整晚手工调 PowerPoint 字体对齐、截死图贴表、反复改老板要的“10 页投委会路演版”；而市面上很多 AI PPT 工具导出的是整张压平的死图片，进到 PowerPoint 里连一个数字都改不了。
->
-> **实战落地收益**：把 **Kimi Slides** 纳入工程交付终点，从结构化 Markdown/JSON 与 Excel 数据直接生成**原生可编辑 `.pptx`（含原生图表元素）**，并用“先定叙事大纲 → 再渲染版式 → 局部对话精修”三步法替代通宵手搓幻灯片。
->
-> **一句话结论**：演示文稿不是美工画画，而是结构化数据的最终展示层；把数据、图表和文字元素原生落进 `.pptx`，才能同时拿到 AI 的生成速度与人工终稿的完全掌控权。
+团队只有一次打样机会。设计师想缩小台灯底座，工程师想调松转轴。十分钟评审结束时，大家要回答一个问题，**下一轮先验证哪个改动？**
 
-对咨询顾问、金融分析师、技术负责人和独立创业者来说，**最终让人拍板签字的交付物往往不是代码仓库，而是一份 12 页的演示文稿。**
+本章用一组模拟数据做一份四页 PPT。先看最容易出错的第 2 页，再写整份稿。第 3 页先留出样机位置，到[第 8 章](/kimi/ch08_3d_make_blender_freecad)补一张同视角对比图。
 
-**Kimi Slides** 解决的痛点非常精准：依托 Kimi K3.1 Pro 的长文档蒸馏能力，把多份密集的 PDF、Excel 和技术文档直接转成结构严密、配原生数据图表且导出后 **100% 原生可编辑的 `.pptx`** 文件。
+## 7.1 先核对第 2 页的数字
 
----
+每行代表一名试用者。后三列依次表示底座占地方、转轴偏紧、灯光刺眼。1 表示提到，0 表示未提到。可以多选，P12 三项都没选，也要计入样本。
 
-## 7.1 三步工程化出稿法：拒绝“一句话抽盲盒”
-
-直接丢一句“帮我做个 AI 行业报告 PPT”给任何工具，结果都是空洞废话。高质量交付必须把 Kimi Slides 当成**编译器的后端渲染器**，先喂干净的结构化前端输入：
-
-```mermaid
-flowchart LR
-    Raw["原始财报 / 论文 / 遥测 CSV"] --> Distill["步骤 1: K3.1 Pro 蒸馏为分镜大纲 JSON (含每页核心论点 + 数据数组)"]
-    Distill --> Slides["步骤 2: Kimi Slides 生成母版版式与原生图表"]
-    Slides --> Refine["步骤 3: 局部对话精修 (Talk to the Deck) + 导出可编辑 .pptx"]
+```csv
+id,base,hinge,glare
+P01,1,1,0
+P02,1,0,1
+P03,1,1,0
+P04,1,0,0
+P05,1,1,0
+P06,1,0,1
+P07,1,0,0
+P08,1,0,0
+P09,0,1,0
+P10,0,1,0
+P11,0,0,1
+P12,0,0,0
 ```
 
-1. **先冻结分镜大纲（Storyline First）**：规定总页数（如 10 页）、每页只承载 1 个核心结论（Action Title，不是“财务情况”，而是“FY25 毛利率承压 2.1pp，主因海外物流费率上行”），以及每页配什么图表类型（柱状、折线、对比表或架构流程）。
-2. **原图架构重建与原生图表**：遇到旧 PDF 里的模糊流程图或扫描数据表，让 Kimi 提取节点与数值后重建为清晰矢量元素与原生 PowerPoint 图表，彻底告别糊成马赛克的截图粘贴。
-3. **局部对话式精修**：只针对不满意的第 4 页、第 7 页下达精确修改指令（如“把右侧三列卡片收紧为 2×2 对比矩阵，底部补一行口径说明”），避免整套推翻重来。
+**12 人共勾选 16 次**。其中 8 人提到底座，5 人提到转轴，3 人提到眩光。横向条形图从 0 起，横轴表示人数。若按 8 ÷ 16 画饼图，读者很容易把「占全部勾选的一半」读成「一半的人嫌底座大」。
 
----
+试着去掉 P08 对底座的勾选。标题里的 8 应变成 7，总勾选数从 16 变成 15，样本仍是 12 人。练习后恢复原始数据。
 
-## 7.2 自动化周报 / 投委会材料的前置组装脚本
+[在书中练习并下载 CSV](https://book.pmer.cn/kimi/ch07_kimi_slides_decks#chart)
 
-如果你的团队每周都要从数据库、CI 报告或第 5 章的财务勾稽脚本出固定格式汇报，可以写一个轻量组装脚本，把实时指标编译成标准 **Slide Deck Brief Markdown**，一键投喂 Kimi Slides 或通过 `python-pptx` 在 CI 中实现完全离线批量出稿：
+<!--@include: @/.vitepress/labs/feedback.md-->
+
+## 7.2 从大纲到四页评审稿
+
+打开 [Kimi PPT](https://www.kimi.com/slides)，或在 Kimi 首页输入框下方选择「PPT」。把上面的 CSV 连同下方要求粘贴到输入框。已有团队模板时上传 PPTX，说明要沿用的母版和页脚。没有模板时，这份含图表的稿件可以先用「智能布局」。文字为主的周报可以试「经典模板」。
+
+```text
+给产品、设计和硬件负责人准备十分钟评审。只用随附的模拟数据。
+先返回四页大纲，逐页写一个结论式标题、证据和呈现方式，等我确认。
+每行一个人，base 指底座占地方，hinge 指转轴偏紧，glare 指灯光刺眼。
+先算唯一样本数和各列人数。每人可以多选，全零行也计入样本。
+第 1 页提出打样建议，第 2 页按人数画横向条形图。
+第 3 页比较缩小底座和调松转轴两条路线，留出样机图位置。
+第 4 页写明下一次评审要带回什么证据。成本、排期未知，写待估。
+```
+
+拿到大纲，先检查有没有把「提到次数最多」写成「一定最值得做」。这组数据没有严重程度、改造成本和安全测试结果。下面是一份可以拿来比对的参考稿。
+
+| 页 | 可以直接用的标题 | 画面与讲法 |
+| --- | --- | --- |
+| 1 | 建议先试小底座，今天只决定打样顺序 | 展示一个决策问题。若转轴已影响正常使用，优先级要重排。 |
+| 2 | 12 人中有 8 人嫌底座占地方 | 三条横条标 8、5、3。脚注写「模拟试用，多选，12 人」。 |
+| 3 | 缩底座要测稳定性，松转轴要测能否停住 | 左侧预留 A、B 底座俯视图，右侧列转轴调松后灯头下垂的风险。 |
+| 4 | 先做一组对照样机，再决定是否替换 | 设计提供尺寸图，工程记录稳定性测试，产品复测桌面占用感受。 |
+
+确认后发送「按这四页生成 16∶9 演示稿。沿用模板，每页保留一个标题。第 2 页用可编辑图表，第 3 页保留图位。所有未经验证的效果都写成待验证问题」。如果手头只有旧汇报截图，可以先让 Kimi 重建一页，试改标题和数据后再决定是否沿用。
+
+## 7.3 只改一页，再验收导出的 PPTX
+
+先保存初稿。选中第 2 页的文字或图表可直接编辑，涉及标题、图表、脚注多处联动时，在该页加批注或继续对话。下面模拟一次临时纠错。
+
+```text
+只改第 2 页。P08 的 base 从 1 纠正为 0，保留该试用者。
+标题改成「12 人中有 7 人嫌底座占地方」。条形图改为 7、5、3。
+横轴保持 0 到 12，标人数。脚注保留样本数和多选说明。
+列出修改项。第 1、3、4 页的文案、版式、页脚都不要动。
+```
+
+1. **查联动**。对照初稿看缩略图，检查其他三页是否被改。改动后的第一条应占横轴的 7/12。若导出的图与标题不一致，先检查图表数据表。
+2. **查可编辑性**。导出 PPTX，用 PowerPoint 打开副本。选中图表试用「编辑数据」，把 7 改回 8，观察横条是否跟着变长，再手动把标题改回 8。若只能选中一张图片，用原始计数重建条形图。标题能改，不能证明图表也能改。
+3. **查现场效果**。在会场电脑上放映，确认中文标题、脚注和图例没有挤出边界。用恢复到 8、5、3 的版本继续做第 8 章，留一份 PDF 供离线放映。
+
+## 7.4 每周复用同一套核对方法
+
+把原始数据保存为 `lamp.csv`，将下面的脚本保存为 `build_deck_brief.py`。在同一目录执行 `python3 build_deck_brief.py`。它会生成一份可粘贴到 Kimi 的 `deck_brief.md`。保留上周主题和版式，每周用新文件替换输入即可。
 
 ```python
-#!/usr/bin/env python3
-"""
-将结构化业务指标编译为 Kimi Slides 高质量分镜输入稿（零外部依赖）。
-"""
-import json
+import csv
 from pathlib import Path
 
-def build_deck_brief(metrics: dict, out_md: str) -> None:
-    lines = [f"# {metrics['title']}",
-        f"- 受众：{metrics['audience']}",
-        f"- 风格：深蓝商务极简，禁止空泛口号，每页保留 1 条带数据动作标题与数据来源脚注。",
-        "",]
-    for idx, slide in enumerate(metrics["slides"], start=1):
-        lines.append(f"## Slide {idx}: {slide['action_title']}")
-        lines.append(f"- 版式建议：{slide['layout']}")
-        for pt in slide["bullets"]:
-            lines.append(f"- 要点：{pt}")
-        if slide.get("table"):
-            headers = slide["table"]["headers"]
-            lines.append("")
-            lines.append("| " + " | ".join(headers) + " |")
-            lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
-            for row in slide["table"]["rows"]:
-                lines.append("| " + " | ".join(map(str, row)) + " |")
-        lines.append(f"- 数据出处：{slide['source']}")
-        lines.append("")
+def build_deck_brief(source, output):
+    labels = {"base": "底座占地方", "hinge": "转轴偏紧", "glare": "灯光刺眼"}
+    with Path(source).open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    ids = [(row.get("id") or "").strip() for row in rows]
+    if not ids or "" in ids or len(set(ids)) != len(ids):
+        raise ValueError("需要非空且唯一的试用者编号")
+    if any(r.get(k) not in ("0", "1") for r in rows for k in labels):
+        raise ValueError("三项反馈只能填 0 或 1")
+    counts = {k: sum(int(r[k]) for r in rows) for k in labels}
+    lines = [f"模拟试用 · {len(ids)} 人，多选，共 {sum(counts.values())} 次勾选",
+             f"横向条形图，人数轴固定为 0 到 {len(ids)}。"]
+    for key in sorted(counts, key=counts.get, reverse=True):
+        lines.append(f"- {labels[key]} · {counts[key]} 人")
+    Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    Path(out_md).write_text("\n".join(lines), encoding="utf-8")
-
-if __name__ == "__main__":
-    sample = {
-        "title": "Q4 研发效能与多模态成本复盘",
-        "audience": "管理层与技术委员会",
-        "slides": [{
-                "action_title": "接入 K3.1 Pro 缓存后，长文档审计单次成本下降 78%",
-                "layout": "左结论卡片 + 右对比柱状图",
-                "bullets": ["前缀缓存命中率稳定在 86%", "P95 审阅耗时从 42 分钟压降至 6 分钟"],
-                "table": {
-                    "headers": ["方案", "单次成本 (USD)", "人工复核耗时"],
-                    "rows": [["旧版 RAG", "1.45", "42 min"], ["K3.1 Pro + 缓存", "0.32", "6 min"]],
-                },
-                "source": "内部 Billing Telemetry (2026-11-26)",
-            }],
-    }
-    build_deck_brief(sample, "deck_brief.md")
-    print("Generated deck_brief.md")
+build_deck_brief("lamp.csv", "deck_brief.md")
 ```
 
----
+**再试一次**。把 P12 的编号改成 P11，脚本应拒绝重复编号。修复后将 P08 的 `base` 改为 0，重新运行，确认输出的三个数字与第 7.3 节的改稿要求一致。脚本只整理数据，不会上传文件。
 
-## 7.3 导出 `.pptx` 后的终稿 3 分钟质检清单
+进一步阅读 [Kimi PPT 用户指南](https://www.kimi.com/academy/slides-intro) · [创作模式选择](https://www.kimi.com/help/ppt/ppt-creation-mode) · [PMER 的 Kimi PPT 快速练习](https://pmer.cn/ai/tools/kimi/#ppt)
 
-不要把 AI 导出的 `.pptx` 原封不动直接发给投资人或客户，花 3 分钟过一遍这四项检查，质感立刻拉开两个档次：
-1. **数字核对**：把图表数值和源数据 JSON / Excel 逐项复核，确保零单位错位；
-2. **中英文字体回退**：确认在 Windows PowerPoint 和 macOS Keynote 打开后未因缺字库导致文本框自动换行撑出底边；
-3. **删除多余装饰词**：把标题里残留的“全面赋能”“深度重构”删掉，换成硬数字和结论；
-4. **导出归档双版本**：保留原生 `.pptx` 方便后续微调，外发阅读与邮件附件优先发导出核验过的 `.pdf`。
-
----
-
-## 新手极速上手 3 步走
-
-1. **先产出一份硬核分镜稿**：运行上面的 `build_deck_brief` 脚本（或直接喂入第 5 章的财报 JSON），生成结构清晰的 `deck_brief.md`。
-2. **用 Kimi Slides 渲染并局部精修**：上传 `deck_brief.md` 生成演示文稿，挑选最密的一页用自然语言指令要求“压缩字数 40% 并改为双栏对比”，再导出 `.pptx`。
-3. **跨平台打开验稿**：在 PowerPoint / Keynote / Google Slides 中打开 `.pptx`，双击修改一个图表数值确认其为真正原生可编辑对象。
-
----
-
-## 翻车自救与避坑速查表
-
-| 故障现象 | 致命根因 | 即刻自救方案 |
-| :--- | :--- | :--- |
-| 生成的幻灯片文字密密麻麻像 Word 文档 | 输入源直接扔了 3 万字原文，未先限定“每页 <= 60 字 / 3 个要点” | 先由 K3.1 Pro 压缩输出结构化分镜 JSON，严格限制每页要点字数再送入 Kimi Slides |
-| `.pptx` 在客户电脑打开后排版错乱、标题折成三行 | 使用了客户系统未安装的冷门字体，触发系统宽字体回退 | 在母版中统一替换为跨平台安全字体（英文 Inter / Arial，中文思源黑体 / 微软雅黑 / 苹方）或导出 PDF 演示 |
-| 图表里的数字和正文写的结论对不上 | 正文修改了口径但忘记同步更新图表数据表 | 所有数据由同一份 JSON 单源生成，发版前按 7.3 节 3 分钟清单逐页核对图表标签 | ---
-
-[返回 Kimi 专页](/kimi/) | [上一章：法律合规、生物医药与零幻觉引用校验](/kimi/ch06_legal_medical_citations) | [下一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad)
+[返回 Kimi 专页](/kimi/) | [上一章 · 原文引用核验](/kimi/ch06_legal_medical_citations) | [下一章 · 网页版 3D Make](/kimi/ch08_3d_make_blender_freecad)

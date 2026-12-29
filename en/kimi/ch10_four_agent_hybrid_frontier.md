@@ -4,7 +4,7 @@ description: "Close out the four-book AI Coding Blue Books series with a practic
 lastUpdated: 2026-12-20
 ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: vLLM Self-Hosting & Enterprise SaaS](/en/kimi/ch09_vllm_self_hosting_saas)
+[Back to Kimi Hub](/en/kimi/) | [Prev: vLLM Self-Hosting & Enterprise SaaS](/en/kimi/ch09_vllm_self_hosting_saas) | [Next (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy & Official Tracking
 

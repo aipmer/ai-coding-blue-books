@@ -1,7 +1,7 @@
 ---
 title: "Codex Blue Book: OpenAI AI Coding Practical Guide"
-description: "Overview of OpenAI and Codex (CLI 0.179.0, ChatGPT Desktop Code Mode, GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra), with all 13 bilingual chapters, PDF downloads, and companion repos."
-lastUpdated: 2026-12-20
+description: "Overview of OpenAI and Codex (CLI 0.179.0, ChatGPT Desktop Code Mode, GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra), with all 14 bilingual chapters, PDF downloads, and companion repos."
+lastUpdated: 2026-12-29
 ---
 
 # Codex Practical Blue Book: From Beginner to Architect
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## All 13 Chapters
+## All 14 Chapters
 
 ### Part 1: Mindset & Infrastructure
 - [Ch.01 AI-Native Mindset: Treat AI as a Full-Stack Team](/en/ch01_mindset)
@@ -45,6 +45,7 @@ lastUpdated: 2026-12-20
 ### Part 5: Growth Flywheel & 2026 Frontier
 - [Ch.12 One-Person SaaS Growth Flywheel: Automated SEO & Revenue Telemetry](/en/ch12_commercialization)
 - [Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179 Migration](/en/ch13_2026_frontier)
+- [Ch.14 OpenAI API in practice · Turn test failures into verifiable reports](/en/ch14_open_platform)
 
 ---
 

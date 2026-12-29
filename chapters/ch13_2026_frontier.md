@@ -4,7 +4,7 @@ description: "核对至 2026 年 12 月 20 日：详述 GPT-6.3 Astra / GPT-6.2 
 lastUpdated: 2026-12-20
 ---
 
-[主目录](/) | [上一章 (Ch.12)](./ch12_commercialization.md) | [English](../en/ch13_2026_frontier.md)
+[主目录](/) | [上一章 (Ch.12)](./ch12_commercialization.md) | [English](../en/ch13_2026_frontier.md) | [下一章 (Ch.14)](./ch14_open_platform.md)
 
 # Ch.13 前沿瞭望：2026 Codex 生态全景升级
 

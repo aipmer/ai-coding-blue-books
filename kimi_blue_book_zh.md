@@ -1,6 +1,6 @@
 # 《Kimi 实战蓝皮书：K3.1 全栈多智能体协作、垂直行业深水区与 PPT/3D 跃迁指南》
 
-**v1.0.0 · 资料更新于 2026 年 12 月 20 日**
+**v1.0.0 · 资料更新于 2026 年 12 月 29 日**
 
 ![Kimi 实战蓝皮书封面](./images/kimi_cover.jpg)
 
@@ -23,13 +23,14 @@
 - Ch.05 金融投研与量化工程实战：百万 Token 财报审计与自动建模
 - Ch.06 法律合规与生物医药实战：超长文献交叉推理与零幻觉引用校验
 
-### 第四部分：Kimi Slides 与 3D Make 空间编码跃迁
-- Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流
-- Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配
+### 第四部分 · Kimi PPT 与网页版 3D Make
+- [Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿](#ch07)
+- [Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯](#ch08)
 
 ### 第五部分：开源私有化与全球商业闭环
 - Ch.09 政企合规与商业化落地：vLLM / SGLang 私有化部署与垂直 Agent 产品化
 - Ch.10 2026 前沿瞭望：四模型混合军团协同策略与官方情报追踪
+- [Ch.11 Kimi API 开放平台实战 · 长文档里，哪一句才是验收标准？](#ch11-kimi-api-开放平台实战-·-长文档里，哪一句才是验收标准？)
 
 ---
 
@@ -596,151 +597,197 @@ python3 examples/kimi-k3-kit/scripts/verify_citations.py \
 
 ---
 
-# Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流
+# Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿
 
-> **本章解决的工程麻烦**：前面花三天把财报数据、架构方案和实验指标全算出来了，最后一公里还要花一整晚手工调 PowerPoint 字体对齐、截死图贴表、反复改老板要的“10 页投委会路演版”；而市面上很多 AI PPT 工具导出的是整张压平的死图片，进到 PowerPoint 里连一个数字都改不了。
->
-> **实战落地收益**：把 **Kimi Slides** 纳入工程交付终点，从结构化 Markdown/JSON 与 Excel 数据直接生成**原生可编辑 `.pptx`（含原生图表元素）**，并用“先定叙事大纲 → 再渲染版式 → 局部对话精修”三步法替代通宵手搓幻灯片。
->
-> **一句话结论**：演示文稿不是美工画画，而是结构化数据的最终展示层；把数据、图表和文字元素原生落进 `.pptx`，才能同时拿到 AI 的生成速度与人工终稿的完全掌控权。
+团队只有一次打样机会。设计师想缩小台灯底座，工程师想调松转轴。十分钟评审结束时，大家要回答一个问题，**下一轮先验证哪个改动？**
 
-对咨询顾问、金融分析师、技术负责人和独立创业者来说，**最终让人拍板签字的交付物往往不是代码仓库，而是一份 12 页的演示文稿。**
+本章用一组模拟数据做一份四页 PPT。先看最容易出错的第 2 页，再写整份稿。第 3 页先留出样机位置，到[第 8 章](/kimi/ch08_3d_make_blender_freecad)补一张同视角对比图。
 
-**Kimi Slides** 解决的痛点非常精准：依托 Kimi K3.1 Pro 的长文档蒸馏能力，把多份密集的 PDF、Excel 和技术文档直接转成结构严密、配原生数据图表且导出后 **100% 原生可编辑的 `.pptx`** 文件。
+## 7.1 先核对第 2 页的数字
 
----
+每行代表一名试用者。后三列依次表示底座占地方、转轴偏紧、灯光刺眼。1 表示提到，0 表示未提到。可以多选，P12 三项都没选，也要计入样本。
 
-## 7.1 三步工程化出稿法：拒绝“一句话抽盲盒”
-
-直接丢一句“帮我做个 AI 行业报告 PPT”给任何工具，结果都是空洞废话。高质量交付必须把 Kimi Slides 当成**编译器的后端渲染器**，先喂干净的结构化前端输入：
-
-```mermaid
-flowchart LR
-    Raw["原始财报 / 论文 / 遥测 CSV"] --> Distill["步骤 1: K3.1 Pro 蒸馏为分镜大纲 JSON (含每页核心论点 + 数据数组)"]
-    Distill --> Slides["步骤 2: Kimi Slides 生成母版版式与原生图表"]
-    Slides --> Refine["步骤 3: 局部对话精修 (Talk to the Deck) + 导出可编辑 .pptx"]
+```csv
+id,base,hinge,glare
+P01,1,1,0
+P02,1,0,1
+P03,1,1,0
+P04,1,0,0
+P05,1,1,0
+P06,1,0,1
+P07,1,0,0
+P08,1,0,0
+P09,0,1,0
+P10,0,1,0
+P11,0,0,1
+P12,0,0,0
 ```
 
-1. **先冻结分镜大纲（Storyline First）**：规定总页数（如 10 页）、每页只承载 1 个核心结论（Action Title，不是“财务情况”，而是“FY25 毛利率承压 2.1pp，主因海外物流费率上行”），以及每页配什么图表类型（柱状、折线、对比表或架构流程）。
-2. **原图架构重建与原生图表**：遇到旧 PDF 里的模糊流程图或扫描数据表，让 Kimi 提取节点与数值后重建为清晰矢量元素与原生 PowerPoint 图表，彻底告别糊成马赛克的截图粘贴。
-3. **局部对话式精修**：只针对不满意的第 4 页、第 7 页下达精确修改指令（如“把右侧三列卡片收紧为 2×2 对比矩阵，底部补一行口径说明”），避免整套推翻重来。
+**12 人共勾选 16 次**。其中 8 人提到底座，5 人提到转轴，3 人提到眩光。横向条形图从 0 起，横轴表示人数。若按 8 ÷ 16 画饼图，读者很容易把「占全部勾选的一半」读成「一半的人嫌底座大」。
 
----
+试着去掉 P08 对底座的勾选。标题里的 8 应变成 7，总勾选数从 16 变成 15，样本仍是 12 人。练习后恢复原始数据。
 
-## 7.2 自动化周报 / 投委会材料的前置组装脚本
+[在书中练习并下载 CSV](https://book.pmer.cn/kimi/ch07_kimi_slides_decks#chart)
 
-如果你的团队每周都要从数据库、CI 报告或第 5 章的财务勾稽脚本出固定格式汇报，可以写一个轻量组装脚本，把实时指标编译成标准 **Slide Deck Brief Markdown**，一键投喂 Kimi Slides 或通过 `python-pptx` 在 CI 中实现完全离线批量出稿：
+
+## 7.2 从大纲到四页评审稿
+
+打开 [Kimi PPT](https://www.kimi.com/slides)，或在 Kimi 首页输入框下方选择「PPT」。把上面的 CSV 连同下方要求粘贴到输入框。已有团队模板时上传 PPTX，说明要沿用的母版和页脚。没有模板时，这份含图表的稿件可以先用「智能布局」。文字为主的周报可以试「经典模板」。
+
+```text
+给产品、设计和硬件负责人准备十分钟评审。只用随附的模拟数据。
+先返回四页大纲，逐页写一个结论式标题、证据和呈现方式，等我确认。
+每行一个人，base 指底座占地方，hinge 指转轴偏紧，glare 指灯光刺眼。
+先算唯一样本数和各列人数。每人可以多选，全零行也计入样本。
+第 1 页提出打样建议，第 2 页按人数画横向条形图。
+第 3 页比较缩小底座和调松转轴两条路线，留出样机图位置。
+第 4 页写明下一次评审要带回什么证据。成本、排期未知，写待估。
+```
+
+拿到大纲，先检查有没有把「提到次数最多」写成「一定最值得做」。这组数据没有严重程度、改造成本和安全测试结果。下面是一份可以拿来比对的参考稿。
+
+| 页 | 可以直接用的标题 | 画面与讲法 |
+| --- | --- | --- |
+| 1 | 建议先试小底座，今天只决定打样顺序 | 展示一个决策问题。若转轴已影响正常使用，优先级要重排。 |
+| 2 | 12 人中有 8 人嫌底座占地方 | 三条横条标 8、5、3。脚注写「模拟试用，多选，12 人」。 |
+| 3 | 缩底座要测稳定性，松转轴要测能否停住 | 左侧预留 A、B 底座俯视图，右侧列转轴调松后灯头下垂的风险。 |
+| 4 | 先做一组对照样机，再决定是否替换 | 设计提供尺寸图，工程记录稳定性测试，产品复测桌面占用感受。 |
+
+确认后发送「按这四页生成 16∶9 演示稿。沿用模板，每页保留一个标题。第 2 页用可编辑图表，第 3 页保留图位。所有未经验证的效果都写成待验证问题」。如果手头只有旧汇报截图，可以先让 Kimi 重建一页，试改标题和数据后再决定是否沿用。
+
+## 7.3 只改一页，再验收导出的 PPTX
+
+先保存初稿。选中第 2 页的文字或图表可直接编辑，涉及标题、图表、脚注多处联动时，在该页加批注或继续对话。下面模拟一次临时纠错。
+
+```text
+只改第 2 页。P08 的 base 从 1 纠正为 0，保留该试用者。
+标题改成「12 人中有 7 人嫌底座占地方」。条形图改为 7、5、3。
+横轴保持 0 到 12，标人数。脚注保留样本数和多选说明。
+列出修改项。第 1、3、4 页的文案、版式、页脚都不要动。
+```
+
+1. **查联动**。对照初稿看缩略图，检查其他三页是否被改。改动后的第一条应占横轴的 7/12。若导出的图与标题不一致，先检查图表数据表。
+2. **查可编辑性**。导出 PPTX，用 PowerPoint 打开副本。选中图表试用「编辑数据」，把 7 改回 8，观察横条是否跟着变长，再手动把标题改回 8。若只能选中一张图片，用原始计数重建条形图。标题能改，不能证明图表也能改。
+3. **查现场效果**。在会场电脑上放映，确认中文标题、脚注和图例没有挤出边界。用恢复到 8、5、3 的版本继续做第 8 章，留一份 PDF 供离线放映。
+
+## 7.4 每周复用同一套核对方法
+
+把原始数据保存为 `lamp.csv`，将下面的脚本保存为 `build_deck_brief.py`。在同一目录执行 `python3 build_deck_brief.py`。它会生成一份可粘贴到 Kimi 的 `deck_brief.md`。保留上周主题和版式，每周用新文件替换输入即可。
 
 ```python
-#!/usr/bin/env python3
-"""
-将结构化业务指标编译为 Kimi Slides 高质量分镜输入稿（零外部依赖）。
-"""
-import json
+import csv
 from pathlib import Path
 
-def build_deck_brief(metrics: dict, out_md: str) -> None:
-    lines = [f"# {metrics['title']}",
-        f"- 受众：{metrics['audience']}",
-        f"- 风格：深蓝商务极简，禁止空泛口号，每页保留 1 条带数据动作标题与数据来源脚注。",
-        "",]
-    for idx, slide in enumerate(metrics["slides"], start=1):
-        lines.append(f"## Slide {idx}: {slide['action_title']}")
-        lines.append(f"- 版式建议：{slide['layout']}")
-        for pt in slide["bullets"]:
-            lines.append(f"- 要点：{pt}")
-        if slide.get("table"):
-            headers = slide["table"]["headers"]
-            lines.append("")
-            lines.append("| " + " | ".join(headers) + " |")
-            lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
-            for row in slide["table"]["rows"]:
-                lines.append("| " + " | ".join(map(str, row)) + " |")
-        lines.append(f"- 数据出处：{slide['source']}")
-        lines.append("")
+def build_deck_brief(source, output):
+    labels = {"base": "底座占地方", "hinge": "转轴偏紧", "glare": "灯光刺眼"}
+    with Path(source).open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    ids = [(row.get("id") or "").strip() for row in rows]
+    if not ids or "" in ids or len(set(ids)) != len(ids):
+        raise ValueError("需要非空且唯一的试用者编号")
+    if any(r.get(k) not in ("0", "1") for r in rows for k in labels):
+        raise ValueError("三项反馈只能填 0 或 1")
+    counts = {k: sum(int(r[k]) for r in rows) for k in labels}
+    lines = [f"模拟试用 · {len(ids)} 人，多选，共 {sum(counts.values())} 次勾选",
+             f"横向条形图，人数轴固定为 0 到 {len(ids)}。"]
+    for key in sorted(counts, key=counts.get, reverse=True):
+        lines.append(f"- {labels[key]} · {counts[key]} 人")
+    Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    Path(out_md).write_text("\n".join(lines), encoding="utf-8")
-
-if __name__ == "__main__":
-    sample = {
-        "title": "Q4 研发效能与多模态成本复盘",
-        "audience": "管理层与技术委员会",
-        "slides": [{
-                "action_title": "接入 K3.1 Pro 缓存后，长文档审计单次成本下降 78%",
-                "layout": "左结论卡片 + 右对比柱状图",
-                "bullets": ["前缀缓存命中率稳定在 86%", "P95 审阅耗时从 42 分钟压降至 6 分钟"],
-                "table": {
-                    "headers": ["方案", "单次成本 (USD)", "人工复核耗时"],
-                    "rows": [["旧版 RAG", "1.45", "42 min"], ["K3.1 Pro + 缓存", "0.32", "6 min"]],
-                },
-                "source": "内部 Billing Telemetry (2026-11-26)",
-            }],
-    }
-    build_deck_brief(sample, "deck_brief.md")
-    print("Generated deck_brief.md")
+build_deck_brief("lamp.csv", "deck_brief.md")
 ```
 
----
+**再试一次**。把 P12 的编号改成 P11，脚本应拒绝重复编号。修复后将 P08 的 `base` 改为 0，重新运行，确认输出的三个数字与第 7.3 节的改稿要求一致。脚本只整理数据，不会上传文件。
 
-## 7.3 导出 `.pptx` 后的终稿 3 分钟质检清单
-
-不要把 AI 导出的 `.pptx` 原封不动直接发给投资人或客户，花 3 分钟过一遍这四项检查，质感立刻拉开两个档次：
-1. **数字核对**：把图表数值和源数据 JSON / Excel 逐项复核，确保零单位错位；
-2. **中英文字体回退**：确认在 Windows PowerPoint 和 macOS Keynote 打开后未因缺字库导致文本框自动换行撑出底边；
-3. **删除多余装饰词**：把标题里残留的“全面赋能”“深度重构”删掉，换成硬数字和结论；
-4. **导出归档双版本**：保留原生 `.pptx` 方便后续微调，外发阅读与邮件附件优先发导出核验过的 `.pdf`。
+进一步阅读 [Kimi PPT 用户指南](https://www.kimi.com/academy/slides-intro) · [创作模式选择](https://www.kimi.com/help/ppt/ppt-creation-mode) · [PMER 的 Kimi PPT 快速练习](https://pmer.cn/ai/tools/kimi/#ppt)
 
 ---
 
-## 新手极速上手 3 步走
+# Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯
 
-1. **先产出一份硬核分镜稿**：运行上面的 `build_deck_brief` 脚本（或直接喂入第 5 章的财报 JSON），生成结构清晰的 `deck_brief.md`。
-2. **用 Kimi Slides 渲染并局部精修**：上传 `deck_brief.md` 生成演示文稿，挑选最密的一页用自然语言指令要求“压缩字数 40% 并改为双栏对比”，再导出 `.pptx`。
-3. **跨平台打开验稿**：在 PowerPoint / Keynote / Google Slides 中打开 `.pptx`，双击修改一个图表数值确认其为真正原生可编辑对象。
+[第 7 章](/kimi/ch07_kimi_slides_decks)的评审稿里，12 人中有 8 人嫌底座占地方。会上有人问「直径从 18 厘米缩到 14 厘米，桌上到底能空出多少地方？」这次做一个**能切换方案的网页**。先用俯视图比较占地，再转到侧面检查折叠动作。
 
----
+## 8.1 先选「3D 网页」，再描述动作
 
-## 翻车自救与避坑速查表
+打开 [Kimi 网页版 3D Make](https://www.kimi.com/make3d)，也可以从首页侧栏或输入框下方进入。点「选择类型」，按用途决定交付形式。
 
-| 故障现象 | 致命根因 | 即刻自救方案 |
-| :--- | :--- | :--- |
-| 生成的幻灯片文字密密麻麻像 Word 文档 | 输入源直接扔了 3 万字原文，未先限定“每页 <= 60 字 / 3 个要点” | 先由 K3.1 Pro 压缩输出结构化分镜 JSON，严格限制每页要点字数再送入 Kimi Slides |
-| `.pptx` 在客户电脑打开后排版错乱、标题折成三行 | 使用了客户系统未安装的冷门字体，触发系统宽字体回退 | 在母版中统一替换为跨平台安全字体（英文 Inter / Arial，中文思源黑体 / 微软雅黑 / 苹方）或导出 PDF 演示 |
-| 图表里的数字和正文写的结论对不上 | 正文修改了口径但忘记同步更新图表数据表 | 所有数据由同一份 JSON 单源生成，发版前按 7.3 节 3 分钟清单逐页核对图表标签 | ---
+| 选择 | 适合用来做什么 | 先检查什么 |
+| --- | --- | --- |
+| 3D 网页 | 给评审人切换底座、旋转视角、拖动灯臂 | 交互是否有效，手机上能否操作 |
+| 3D 建模 | 继续修改灯罩比例或转轴结构 | 说明需要的格式，在目标软件里试开并核对尺寸 |
+| 3D 打印 | 准备样件文件 | 在切片软件检查单位、壁厚、连接与设备兼容性 |
 
----
+本例选「3D 网页」。若有草图，点「+」上传，把底座圆心、转轴和灯头标出来。没有草图可直接粘贴以下要求。生成和修改会消耗额度，先做能比较的简模，再决定是否细化材质。
 
-# Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配
+```text
+为硬件评审做一个折叠台灯交互网页。用浅灰桌面，每格 2 厘米。
+深蓝支柱，橙色转轴离桌面 15 厘米。灯臂长 14 厘米，末端为暖白灯罩。
+圆形底座 A 直径 18 厘米，B 直径 14 厘米。默认 A，灯臂相对竖直方向为 45°。
+切换 A/B 只改底座直径和面积读数。保持圆心、标尺、相机和灯臂角度。
+拖动旋转视角，滚轮或双指缩放。滑块从 15° 到 105°，灯臂绕转轴转动。
+提供正交俯视和复位。复位恢复 A、45° 和初始视角。手机控件放在画面下方。
+```
 
-> **本章解决的工程麻烦**：传统文生 3D 模型生成的是“表面一团烂网格、尺寸全靠猜、完全没法改参数”的不可编辑文件——既没法放进机械 CAD 做精确装配，也没法控制 Web 3D 场景的面数和材质逻辑；而纯手工写 Three.js、Blender `bpy` 或 FreeCAD Python 脚本门槛又太高。
->
-> **实战落地收益**：吃透 **Kimi K3.1 Pro 空间编码（Spatial Coding）+ 3D Make** 工作流，落地三条可参数化复现的 3D 工程管线：**Web 3D（Three.js）**、**无头 Blender 场景脚本（`bpy`）** 与 **FreeCAD 参数化机械装配体（`.step` / `.stl`）**。
->
-> **一句话结论**：程序化代码生成的 3D 资产天然带精确毫米尺寸、版本控制与一键改参能力——这是 K3.1 Pro 区别于普通图片/网格生成器的真正硬实力。
+## 8.2 先在书里试一遍
 
-2026 年底 `@Kimi_Moonshot` 社区里传阅度最高的一组实战演示，既不是写贪吃蛇，也不是画海报，而是两类硬核空间工程作品：一类是 **Blender 程序化室内热带雨林峡谷**（精准控制地形、植被分布、体积光与水体反射），另一类是 **Python + FreeCAD 精密涡扇发动机参数化建模与爆炸视图**。
+下面是蓝皮书自制的交互参照，方便对照 Kimi 的生成结果。先点「俯视」，切换 A、B，再点「复位」并拖动滑块。**保存 PNG** 可以把当前视角带回评审稿。
 
-它们背后的共同密码叫 **Spatial Coding（空间编码）**——不是直接“画”出一坨像素或三角面，而是让具备强几何推理能力的 K3.1 Pro 直接输出可执行的三维建模代码。
 
----
+如果在读 PDF，可以打开[在线样机](https://book.pmer.cn/kimi/ch08_3d_make_blender_freecad#lamp)，也可以在方格纸上画两个同心圆。每格代表 2 厘米，A 的直径跨 9 格，B 跨 7 格。两侧各收进 1 格。
 
-## 8.1 选对 3D 交付管线：Web 3D vs Blender vs FreeCAD
+| 操作 | 通过条件 | 出错时先查 |
+| --- | --- | --- |
+| 切俯视，A 换成 B | 直径从 9 格变成 7 格，格子本身一样大 | 相机是否自动缩放，半径是否误用了直径 |
+| 先拖到 75° 再切换底座 | 仍显示 75°，灯臂和转轴都留在原位 | 切换时是否重建了整个场景 |
+| 侧面拖到 15° 和 105° | 转轴固定，灯头沿圆弧移动 | 旋转中心是否放在灯臂中点 |
+| 手机缩放、拖滑块再复位 | 操作滑块时相机不动，复位恢复 A 和 45° | 触摸事件是否同时交给画布和滑块 |
 
-动手前先按交付终点选管线，别拿错工具：
+## 8.3 修好一次错误，把图放回 PPT
 
-| 目标场景 | 首选引擎与输出格式 | Kimi K3.1 Pro / 3D Make 的核心优势 |
-| :--- | :--- | :--- |
-| **浏览器交互展厅 / 产品 3D 配置器** | **Three.js / React Three Fiber**（WebGL / GLB） | 一键生成带轨道控制、阴影预算与状态切换的响应式组件 |
-| **影视级渲染 / 建筑与环境艺术场景** | **Blender 无头 `bpy` 脚本**（`.blend` / `.glb` / Cycles 渲染图） | 精确控制程序化节点材质、灯光角度、摄影机运镜与多角度批量渲染 |
-| **工业设计 / 机械装配 / 3D 打印零件** | **Python + FreeCAD**（`.step` / `.stl` / `.3mf`） | 严格毫米级公差、布尔运算无破面、改一个半径参数全装配自动联动更新 | ---
+假设两张截图里的底座看起来一样大，先数格子。如果都占 9 格，查尺寸参数。如果分别是 9 格和 7 格，但截图中两个圆几乎一样大，检查相机和截图裁剪。给 Kimi 的下一条要求可以写得很具体。
 
-## 8.2 管线一：无头 Blender（`bpy`）程序化环境构建与自动审图
+```text
+只修复切换底座时画面跳动的问题。保留灯臂角度、颜色和所有控件。
+使用同一台正交相机、固定的视口和网格。只更新底座，不要重新居中或自动适配。
+俯视时 A 应跨 9 格、B 跨 7 格。切换前后中心点和每格的像素宽度都应相同。
+```
 
-受官方“室内热带雨林峡谷”程序化建模启发，最稳的 Blender AI 工作流不是盲目生成上千行脚本一次跑完，而是采用 **“代码生成场景 → 无头渲染三视角预览图 → 喂回 MoonViT-V2 检查穿模与光影 → 自动迭代修复”** 的视觉闭环：
+只比较圆形底座的投影。A 的半径是 9 厘米，B 是 7 厘米。可以用 Python 独立核算页面上的数字。
+
+```python
+from math import pi
+a, b = (pi * (d / 2) ** 2 for d in (18, 14))
+print(f"A {a:.1f} cm² | B {b:.1f} cm²")
+print(f"{a-b:.1f} cm² | {(1-b/a):.1%}")
+```
+
+输出应为 254.5 和 153.9 平方厘米，相差约 100.5 平方厘米，减少约 **39.5%**。用未四舍五入的面积相减。若先把两项保留一位小数再相减，得到的会是 100.6。
+
+1. 复位后点「俯视」，分别保存 A 和 B。两张图保持等宽，别单独裁去留白。
+2. 回到第 7 章的第 3 页，上传两图，要求「仅替换左侧图位。标明 A 直径 18 厘米、B 直径 14 厘米。保留右侧转轴风险和其他页面」。
+3. 推荐图注为「B 的圆形底座占地约少 39.5%，抗倾倒表现待实测」。这个比例不代表整张桌面节省了 39.5%，也不能推出灯具稳定性。现场网页打不开时，仍可用这两张图完成讲解。
+
+## 8.4 进阶练习 · 检查转轴与离线模型
+
+如果拿到了 Three.js 源码，先找转轴节点。只让灯臂和灯头跟随转轴旋转。以 Y 轴向上、灯臂初始竖直为例，转轴在 (0, 15, 0)，灯头相对转轴的局部坐标是 (0, 14, 0)。绕 Z 轴转动时，灯头到转轴的距离应恒为 14。下面的代码可以独立用 Node.js 运行，核对关键帧坐标。
+
+```js
+for (const degrees of [15, 45, 75, 105]) {
+  const theta = degrees * Math.PI / 180
+  const x = 14 * Math.sin(theta)
+  const y = 15 + 14 * Math.cos(theta)
+  console.log(degrees, x.toFixed(2), y.toFixed(2), Math.hypot(x, y - 15).toFixed(2))
+}
+```
+
+### 用 Blender 批量出预览图
+
+要在同一相机下渲染静态图，可以先用下面的独立地形示例验证本机渲染环境。保存为 `blender_scene_check.py`，在空目录执行 `blender --background --python blender_scene_check.py`。确认生成 `preview_render.png` 后，再用自己的场景替换地形。比较不同版本时保留同一机位和分辨率。
 
 ```python
 # blender_scene_check.py — 无头构建基础地形+水体+太阳光并输出渲染预览
 # 运行命令: blender --background --python blender_scene_check.py
+from pathlib import Path
 import bpy
 import math
 
@@ -776,26 +823,19 @@ scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
 scene.render.resolution_x = 960
 scene.render.resolution_y = 540
-scene.render.filepath = "//preview_render.png"
+scene.render.filepath = str(Path.cwd() / "preview_render.png")
 bpy.ops.render.render(write_still=True)
 ```
 
-每跑完一轮 `blender --background --python ...`，直接把生成的 `preview_render.png` 丢回 Kimi Code，让 MoonViT-V2 核对物体是否悬空、穿模、曝光过曝，两三轮即可收敛到稳定成片。
+### 用 FreeCAD 预检参数
 
----
-
-## 8.3 管线二：Python + FreeCAD 参数化涡扇叶轮生成与可打印导出
-
-做工业零件或 3D 打印模型，最致命的错误是网格非流形（Non-Manifold）或壁厚太薄打印就裂。用 **FreeCAD B-Rep 实体建模** 从源头消灭破面问题。
-
-配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
+另一个练习来自[配套叶轮脚本](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py)。进入示例仓库根目录，使用普通 Python 先检查参数。12 片叶片的角度间隔应为 30°，改成 16 片后应为 22.5°。
 
 ```bash
-# 1. 纯 Python 预检几何约束（确保壁厚 >= 1.6mm 且叶片分布无干涉）
 python3 examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --dry-run --blades 12 --hub-radius 28 --outer-radius 85 --pitch-deg 28
 
-# 2. 在安装了 FreeCAD 的机器上无头导出精密 STEP 实体与可打印 STL 网格
+# 以下两项需要 FreeCAD 环境
 freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.step
 
@@ -803,23 +843,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.stl
 ```
 
----
+`--dry-run` 只计算参数。需要实体文件时再在支持 FreeCAD Python 模块的环境中导出 STEP 或 STL。切片前另查实体闭合、厚度和装配间隙。
 
-## 新手极速上手 3 步走
-
-1. **先跑参数校验**：运行上面的 `freecad_turbine_blade.py --dry-run`，尝试把 `--blades` 改成 `16` 或把 `--outer-radius` 改成 `100`，观察输出 JSON 中弦长、壁厚和均分角度的自动重算。
-2. **用 3D Make 快速验证概念**：在 Kimi 3D Make 里用一句话或手绘草图生成目标物体初版，确认整体比例后再导出参数化脚本进本地仓库精修。
-3. **打通视觉自检闭环**：用无头 Blender 渲染一张正面+45度等距视角预览图，喂给 Kimi Code 核对几何穿插、法线朝向与底面贴平度。
-
----
-
-## 翻车自救与避坑速查表
-
-| 故障现象 | 致命根因 | 即刻自救方案 |
-| :--- | :--- | :--- |
-| 生成的 `.stl` 导入切片软件报“非流形边 / 破洞无法切片” | 多个组件仅仅紧挨着放一起而未做实体布尔融合（`fuse`），或壁厚小于 1mm | 机械件用 FreeCAD 显式 `rotor.fuse(blade)` 融合成单一闭合实体（确保 `blade` 插入轮毂重叠 `1–2mm`），导出后检查流形闭合 |
-| Blender `bpy` 脚本在新版 Blender 4.x 报属性不存在 | 模型按 Blender 3.x 旧 API 生成了已移除的 Principled BSDF 输入名 | 在提示词顶部显式指定本机 `blender --version` 主版本号，并先跑 `--background` 快速捕获 AttributeError |
-| 网页 Three.js 场景在手机浏览器直接白屏或发热卡顿 | 导出模型高达 50 万面且未压缩纹理，也没有按路由懒加载 | 用 `gltf-transform` 压缩至 `< 50K` 三角面 + Draco/KTX2 压缩，Three.js 严格走动态 `import()` | ---
+进一步阅读 [3D Make 官方教程](https://www.kimi.com/academy/3d-tutorial-no-cta) · [PMER 的网页样机练习](https://pmer.cn/ai/tools/kimi/#make3d)
 
 ---
 
@@ -999,5 +1025,90 @@ flowchart LR
 | 半年后脚本突然报错模型 ID 不存在或价格飙升 | 业务代码硬编码了旧模型 ID，从未追踪官方退役与调价公告 | 所有项目运行时模型 ID 统一收口到配置层/环境变量，每月按 10.3 节一手清单核对一次模型生命周期 |
 
 ---
+
+---
+
+# Ch.11 Kimi API 开放平台实战 · 长文档里，哪一句才是验收标准？
+
+> **工程麻烦**　一份需求说明先写“导出当天完成”，附录又写“10 分钟内完成”。如果摘要只保留一个数字，工程师怎么知道改哪一项？
+> **实战产出**　从带行号的规格书提取所有导出时限，逐字核对来源。
+> **运行方式**　默认离线，只用 Python 标准库。真实请求另行开启，会消耗 API 额度。
+
+## 11.1 什么时候需要开放平台
+
+Kimi Code CLI 适合在仓库里交互查看文件。后台批处理多份规格书时，改用 Kimi API 的 Chat Completions。下面使用中国站密钥和 `api.moonshot.cn`，同一服务的会员权益、CLI 配额与 API 账单要分开看。
+
+## 11.2 用一组样本选模型
+
+先用 K3.2 Flash 找候选段落。若要跨章节解释优先级，可用 K3.1 Pro 在同一组带标注的冲突上复核，比较漏掉的时限数量。长窗口能容纳材料，无法证明答案引用正确。
+
+## 11.3 准备独立的项目凭据
+
+离线练习跳过这一步。需要联调时，按[官方接入文档](https://platform.kimi.com/docs/get-api-key)为测试项目创建密钥并查看可用模型。在本地终端执行以下命令，密钥只进入当前会话。不要把密钥放进网页、截图或代码库。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade openai
+export MOONSHOT_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("API key: "))')"
+```
+
+## 11.4 首次请求先限定范围
+
+先保存第 7 节的脚本为 `kimi_check.py`。运行 `python3 kimi_check.py` 检查固定回答，再决定是否运行 `python3 kimi_check.py --live`。联调使用 `kimi-k3.2-flash`。认证失败时核对密钥和项目权限，模型不可用时核对账号开放范围，遇到 429 先检查速率与余额。
+
+## 11.5 给原文加行号
+
+第一步保留版本和行号，第二步要求模型只返回行号与原句。实战脚本默认生成 1,002 行文本，故意把两条要求分开放。`reasoning_effort="low"` 适合先做一次提取试验。
+
+## 11.6 按实际用量估算成本
+
+按 2026-12-29 核对的[标准价格](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart)，每百万输入 / 输出 token 分别为 CNY 2 / 8。假设整个任务共用 10,000 输入和 1,000 输出，费用约为 **CNY 0.028**。计算式为输入单价 × 0.01 + 输出单价 × 0.001。这是算例，未计缓存、额外工具或分层差价。联调时把每次返回的用量相加，对照账单。
+
+## 11.7 长文档里，哪一句才是验收标准？
+
+```python
+import json
+import os
+import sys
+
+live = sys.argv[1:] == ["--live"]
+if live:
+    key = os.environ["MOONSHOT_API_KEY"]
+model = "kimi-k3.2-flash"
+lines = ["Export deadline: same day."] + ["Layout unchanged."] * 1000
+lines.append("Export deadline: 10 minutes.")
+doc = "\n".join(f"{n}: {s}" for n, s in enumerate(lines, 1))
+prompt = ("Find all export deadlines. Output only JSON mapping "
+          "line numbers as strings to exact text without the number.\n" + doc)
+fake = '{"1":"Export deadline: same day.","1002":"Export deadline: 10 minutes."}'
+if live:
+    from openai import OpenAI
+    client = OpenAI(api_key=key, base_url="https://api.moonshot.cn/v1",
+                    timeout=120, max_retries=0)
+    reply = client.chat.completions.create(
+        model=model, reasoning_effort="low",
+        messages=[{"role": "user", "content": prompt}])
+    print(reply.usage)
+    raw = reply.choices[0].message.content
+else:
+    raw = fake
+quotes = json.loads(raw)
+expected = {str(i): s for i, s in enumerate(lines, 1)
+            if s.startswith("Export deadline:")}
+if quotes != expected:
+    raise ValueError("Missing or altered citation")
+print(quotes)
+```
+
+固定样本应命中第 1 和 1002 行。把模拟答案的 10 改为 15，脚本应拒绝。若漏掉任一行，按章节分批提取后用原始行号去重，再把冲突交给需求负责人。
+
+联调结束执行 `unset MOONSHOT_API_KEY`，退出虚拟环境用 `deactivate`。
+
+## 11.8 更新与迁移检查
+
+2026 年 12 月新增 K3.2 Flash。旧 K2 项目先查[退役提示](https://platform.kimi.com/docs/pricing/chat)，用同一文档并排比较引用准确率与输入用量。长文档重复查询时检查缓存写入和命中费用。
+
+[官方更新记录](https://platform.kimi.com/docs/changelog) · [PMER Kimi 开放平台动态](https://pmer.cn/ai/tools/kimi/#platform)
 
 ---

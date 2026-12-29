@@ -4,7 +4,7 @@ description: "拆解 Google AI Pro/Ultra 订阅配额与 Gemini API 按量计费
 lastUpdated: 2026-12-20
 ---
 
-[返回 Gemini 专页](/gemini/) | [上一章：多模态商业化闭环实战](/gemini/ch09_multimodal_commercial_saas)
+[返回 Gemini 专页](/gemini/) | [上一章：多模态商业化闭环实战](/gemini/ch09_multimodal_commercial_saas) | [下一章 (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 前沿瞭望：Gemini 4 演进路线、配额精算与跨界空间智能
 

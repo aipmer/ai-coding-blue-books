@@ -8,7 +8,7 @@
  * 3. Terminology cleanliness (zero deprecated terms in dist HTML/JS and markdown sources).
  * 4. Internal link resolution and anchor (hash) verification across all compiled HTML files.
  * 5. Markdown source link integrity, relative paths, and anchor targets.
- * 6. Sequential chapter navigation continuity (Ch.01 - Ch.13 in ZH and EN).
+ * 6. Sequential chapter navigation continuity (Ch.01 - Ch.14 in ZH and EN).
  * 7. Asset references (images, PDF downloads) existence and non-zero byte size.
  */
 
@@ -32,7 +32,7 @@ const CHAPTERS_ZH = [
   'ch10_saas_mvp.md',
   'ch11_expo_mobile.md',
   'ch12_commercialization.md',
-  'ch13_2026_frontier.md',
+  'ch13_2026_frontier.md', 'ch14_open_platform.md',
 ];
 
 const CHAPTERS_EN = CHAPTERS_ZH; // same filenames under en/
@@ -332,7 +332,7 @@ function checkCompiledHtmlLinks(htmlFiles) {
 function checkChapterNavigationContinuity() {
   console.log('\n--- 4. Checking Sequential Chapter Navigation Continuity ---');
 
-  // Verify ZH chapters (ch01 to ch13)
+  // Verify ZH chapters (ch01 to ch14)
   for (let i = 0; i < CHAPTERS_ZH.length; i++) {
     const current = CHAPTERS_ZH[i];
     const prev = i > 0 ? CHAPTERS_ZH[i - 1] : null;
@@ -359,7 +359,7 @@ function checkChapterNavigationContinuity() {
     record(enLinkRegex.test(content), `ZH ${current} links to English counterpart /en/${enStem}`);
   }
 
-  // Verify EN chapters (ch01 to ch13)
+  // Verify EN chapters (ch01 to ch14)
   for (let i = 0; i < CHAPTERS_EN.length; i++) {
     const current = CHAPTERS_EN[i];
     const prev = i > 0 ? CHAPTERS_EN[i - 1] : null;

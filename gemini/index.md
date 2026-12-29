@@ -1,7 +1,7 @@
 ---
 title: "Gemini 实战蓝皮书：Google Antigravity 与 Gemini 4 多模态开发指南"
-description: "介绍 Google DeepMind 与 Antigravity 2.x、Gemini 4、AI Studio、Workspace MCP 与 Colab 云端联动，提供完整 10 章双语目录、PDF 下载与配额门禁套件。"
-lastUpdated: 2026-12-20
+description: "介绍 Google DeepMind 与 Antigravity 2.x、Gemini 4、AI Studio、Workspace MCP 与 Colab 云端联动，提供完整 11 章双语目录、PDF 下载与配额门禁套件。"
+lastUpdated: 2026-12-29
 ---
 
 # 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## 全书 10 章导航
+## 全书 11 章导航
 
 ### 第一部分：Antigravity 指挥舱与 Gemini 4 选型
 - [Ch.01 告别单线程 CLI：Google Antigravity 架构与 Gemini 4 模型矩阵](/gemini/ch01_antigravity_gemini4)
@@ -42,3 +42,4 @@ lastUpdated: 2026-12-20
 ### 第五部分：多模态商业闭环与生态瞭望
 - [Ch.09 商业化实战：打造基于 Google 生态的多模态出海生产力工具](/gemini/ch09_multimodal_commercial_saas)
 - [Ch.10 2026 前沿瞭望：Gemini 4 演进路线、配额精算与跨界空间智能](/gemini/ch10_frontier_quota_spatial)
+- [Ch.11 Gemini API 开放平台实战 · 把 AI Studio 的截图检查接入回归流程](/gemini/ch11_open_platform)

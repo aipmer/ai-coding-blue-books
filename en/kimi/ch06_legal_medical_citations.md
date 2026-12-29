@@ -4,7 +4,7 @@ description: "Run cross-contract M&A clause conflict audits and clinical literat
 lastUpdated: 2026-11-26
 ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: Financial Research & Modeling](/en/kimi/ch05_finance_audit_modeling) | [Next: Kimi Slides Executive Decks](/en/kimi/ch07_kimi_slides_decks)
+[Back to Kimi Hub](/en/kimi/) | [Prev: Financial Research & Modeling](/en/kimi/ch05_finance_audit_modeling) | [Next · Kimi Slides review deck](/en/kimi/ch07_kimi_slides_decks)
 
 # Ch.06 Legal Compliance & Biomedical Evidence: Zero-Hallucination Citation Gates
 
@@ -67,4 +67,4 @@ When exit code `2` triggers, feed only the failed items back to the cached K3.1 
 | Scanned contract PDFs produce garbled clauses | Low-grade OCR dropped columns or stamped regions | Re-run with layout-aware OCR or verify signature/table pages visually via MoonViT-V2 |
 | Law firm or hospital forbids public cloud APIs | Strict NDA, data residency, or HIPAA rules | Deploy K3.1 Pro / K2.5 open weights on-prem inside the client's air-gapped VPC (Ch.09) | ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: Financial Research & Modeling](/en/kimi/ch05_finance_audit_modeling) | [Next: Kimi Slides Executive Decks](/en/kimi/ch07_kimi_slides_decks)
+[Back to Kimi Hub](/en/kimi/) | [Prev: Financial Research & Modeling](/en/kimi/ch05_finance_audit_modeling) | [Next · Kimi Slides review deck](/en/kimi/ch07_kimi_slides_decks)

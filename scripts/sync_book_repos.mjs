@@ -110,6 +110,11 @@ function seriesMatrixEn(currentKey) {
 }
 
 function buildBookReadme(spec) {
+  const index = fs.readFileSync(path.join(ROOT, spec.key, 'index.md'), 'utf8')
+  const date = index.match(/^lastUpdated: (\d{4}-\d{2}-\d{2})$/m)?.[1]
+  if (!date) throw new Error('Missing update date for ' + spec.key)
+  const updated = new Date(date + 'T00:00:00Z')
+  const format = locale => updated.toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })
   const zhChapters = listChapterLinks(spec.zhChapterDir)
   const enChapters = listChapterLinks(spec.enChapterDir)
   const zhToc = zhChapters.map((c) => `- [${c.title}](./${c.rel})`).join('\n')
@@ -121,7 +126,7 @@ function buildBookReadme(spec) {
 
 [在线沉浸阅读 (${SITE_ORIGIN.replace('https://', '')}/${spec.key}/)](${SITE_ORIGIN}/${spec.key}/) | [下载中文版 PDF](./${spec.zhPdf}) | [Download English PDF](./${spec.enPdf}) | [AI 协作规则生成器](${SITE_ORIGIN}/generator) | [English Version](#english-version)
 
-> **版本 ${spec.version} · 资料核对至 2026 年 11 月 26 日**  
+> **版本 ${spec.version} · 更新于 ${format('zh-CN')}**
 > ${spec.zhSummary}
 >
 > 本指南为 [pmer.cn](https://pmer.cn) 主理人 Hunk Wu（[@ai_pmer](https://x.com/ai_pmer)）独立编写的开源工程实战手册，非官方出版物。
@@ -150,7 +155,7 @@ ${seriesMatrixZh(spec.key)}
 
 [Read Online (${SITE_ORIGIN.replace('https://', '')}/en/${spec.key}/)](${SITE_ORIGIN}/en/${spec.key}/) | [Download English PDF](./${spec.enPdf}) | [Download Chinese PDF](./${spec.zhPdf}) | [Rules Generator](${SITE_ORIGIN}/en/generator)
 
-> **Version ${spec.version} · Verified November 26, 2026**  
+> **Version ${spec.version} · Updated ${format('en-US')}**
 > ${spec.enSummary}
 >
 > Independently authored by Hunk Wu ([pmer.cn](https://pmer.cn) / [@ai_pmer](https://x.com/ai_pmer)). Not affiliated with or endorsed by the model vendor.
@@ -294,8 +299,8 @@ const BOOK_SPECS = {
     enName: 'Kimi Blue Book',
     zhTitle: '《Kimi 实战蓝皮书：K3.1 多智能体协作、垂直行业与 PPT/3D 指南》',
     enTitle: 'Kimi Practical Blue Book: K3.1 Multi-Agent Collaboration, Regulated Verticals & Slides/3D',
-    zhSummary: '聚焦百万字中文与专业文档深读、高性价比开源私有化部署，涵盖 Kimi K3.1 Pro、Kimi Code（CLI/Web/ACP 跨 IDE）、金融/法律/医药零幻觉审计、Kimi Slides 与 3D Make。',
-    enSummary: 'Focuses on 1M-token deep document analysis, cost-effective open-weight self-hosting, Kimi Code CLI/Web/ACP IDE integration, finance/legal/medical citation gates, Slides, and 3D Make.',
+    zhSummary: '聚焦百万字中文与专业文档深读、高性价比开源私有化部署，涵盖 Kimi K3.1 Pro、Kimi Code（CLI/Web/ACP 跨 IDE）、金融/法律/医药零幻觉审计、Kimi PPT、网页版 3D Make 折叠台灯实战与开放平台 API。',
+    enSummary: 'Focuses on 1M-token deep document analysis, cost-effective open-weight self-hosting, Kimi Code CLI/Web/ACP IDE integration, finance/legal/medical citation checks, a folding lamp review in Kimi Slides and 3D Make, and the Kimi API.',
     coverPath: 'images/kimi_cover.jpg',
     zhChapterDir: 'kimi',
     enChapterDir: 'en/kimi',

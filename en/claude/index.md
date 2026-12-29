@@ -1,7 +1,7 @@
 ---
 title: "Claude Practical Blue Book: Anthropic Claude Code Engineering Guide"
-description: "Overview of Anthropic and Claude Code (Claude 5.5 / Fable 5.2, Hooks, /design canvases, /ship), with all 10 bilingual chapters, PDF downloads, and runnable Hooks kit."
-lastUpdated: 2026-12-20
+description: "Overview of Anthropic and Claude Code (Claude 5.5 / Fable 5.2, Hooks, /design canvases, /ship), with all 11 bilingual chapters, PDF downloads, and runnable Hooks kit."
+lastUpdated: 2026-12-29
 ---
 
 # Claude Practical Blue Book: Programmable Primitives, Canvases & Legacy Governance
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## All 10 Chapters
+## All 11 Chapters
 
 ### Part 1: Programmable Engineering Primitives
 - [Ch.01 From Chat Coding to Programmable Engineering: Claude 5.5](/en/claude/ch01_programmable_platform)
@@ -42,3 +42,4 @@ lastUpdated: 2026-12-20
 
 ### Part 5: Critical Product Review & Frontier Watch
 - [Ch.10 2026 Frontier & Honest Critique: Claude Cowork & Async Memory](/en/claude/ch10_frontier_cowork_critique)
+- [Ch.11 Claude API in practice · Let Claude query a local test result](/en/claude/ch11_open_platform)

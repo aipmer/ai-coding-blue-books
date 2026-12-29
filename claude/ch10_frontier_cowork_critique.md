@@ -4,7 +4,7 @@ description: "站在实战产品经理视角客观评析 Claude Cowork 云虚拟
 lastUpdated: 2026-11-26
 ---
 
-[首页](/) | [上一章 (Ch.09)](./ch09_enterprise_saas.md) | [返回 Claude 目录](/claude/) | [English](/en/claude/ch10_frontier_cowork_critique)
+[首页](/) | [上一章 (Ch.09)](./ch09_enterprise_saas.md) | [返回 Claude 目录](/claude/) | [English](/en/claude/ch10_frontier_cowork_critique) | [下一章 (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 前沿瞭望与产品冷思考：从 Claude Cowork 锐评到异步记忆演进
 

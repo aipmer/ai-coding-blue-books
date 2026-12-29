@@ -4,7 +4,7 @@ description: "释放 Kimi K3.1 Pro 与 K2.5 开源权重红利，基于 vLLM / S
 lastUpdated: 2026-12-20
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)
+[返回 Kimi 专页](/kimi/) | [上一章 · 网页版 3D Make 实战](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)
 
 # Ch.09 政企合规与商业化落地：vLLM / SGLang 私有化部署与垂直 Agent 产品化
 
@@ -104,4 +104,4 @@ flowchart LR
 
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：空间智能与 3D Make（Three.js / Blender / FreeCAD）](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)
+[返回 Kimi 专页](/kimi/) | [上一章 · 网页版 3D Make 实战](/kimi/ch08_3d_make_blender_freecad) | [下一章：2026 前沿瞭望与四模型混合军团](/kimi/ch10_four_agent_hybrid_frontier)

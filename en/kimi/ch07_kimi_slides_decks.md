@@ -1,108 +1,116 @@
 ---
-title: "Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable .pptx"
-description: "Compile multi-filing reports and telemetry CSVs into clean executive storyboards, render native editable .pptx decks with Kimi Slides, and run a 3-minute pre-send QA pass."
-lastUpdated: 2026-11-26
+title: "Ch.07 Kimi Slides · Turn 12 responses into a four-slide review"
+description: "Build a product review deck in Kimi PPT from a multiple-response survey. Reuse a template, revise one chart and check the exported PPTX in PowerPoint."
+lastUpdated: 2026-12-29
 ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: Legal & Biomedical Citations](/en/kimi/ch06_legal_medical_citations) | [Next: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad)
+[Back to Kimi Hub](/en/kimi/) | [Prev · Citation checks](/en/kimi/ch06_legal_medical_citations) | [Next · 3D Make on the web](/en/kimi/ch08_3d_make_blender_freecad)
 
-# Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable `.pptx`
+# Ch.07 Kimi Slides · Turn 12 responses into a four-slide review
 
-> **Engineering pain solved**: Teams spend days producing rigorous financial or engineering analysis, then lose an entire evening formatting slides—or get burned by AI deck tools that export flattened uneditable images.
->
-> **What you ship**: A repeatable **Storyline Brief → Kimi Slides Native `.pptx` → Targeted Refinement** workflow plus a zero-dependency Python brief compiler that turns live metrics into board-ready slide specs.
->
-> **Bottom line**: Treat slide decks as a presentation layer compiled from verified JSON—exporting native editable `.pptx` charts and text gives you AI speed without sacrificing final human control.
+Your team can afford one prototype. Design wants a smaller desk lamp base. Engineering wants a looser hinge. At the end of a ten-minute review, the team needs to decide **which change to test first**.
 
----
+Use the fictional survey below to make four slides. Start with slide 2, where a small counting error can change the story. Leave room on slide 3 for the comparison you will make in [Chapter 8](/en/kimi/ch08_3d_make_blender_freecad).
 
-## 7.1 Three-Step Engineered Deck Pipeline
+## 7.1 Check the numbers on slide 2
 
-```mermaid
-flowchart LR
-    Raw["Filings / Papers / Telemetry CSV"] --> Distill["Step 1: Distill structured storyboard (1 action title + data per slide)"]
-    Distill --> Slides["Step 2: Render branded layout & native charts in Kimi Slides"]
-    Slides --> Refine["Step 3: Targeted slide-level edits + export editable .pptx"]
+Each row represents one tester. A 1 records a complaint about the bulky base, stiff hinge or glare. A 0 means the tester did not mention it. Multiple selections were allowed. P12 selected none and still counts toward the sample.
+
+```csv
+id,base,hinge,glare
+P01,1,1,0
+P02,1,0,1
+P03,1,1,0
+P04,1,0,0
+P05,1,1,0
+P06,1,0,1
+P07,1,0,0
+P08,1,0,0
+P09,0,1,0
+P10,0,1,0
+P11,0,0,1
+P12,0,0,0
 ```
 
-1. **Freeze the storyline first**: Enforce one data-backed Action Title per slide (e.g., *"K3.1 Pro prefix caching cut audit cost 78%"* instead of *"Cost Overview"*).
-2. **Rebuild diagrams & charts natively**: Replace blurry PDF screenshots with native PowerPoint charts and clean vector boxes.
-3. **Iterate per slide**: Refine individual dense slides via targeted instructions rather than regenerating the entire deck.
+**Twelve people made 16 selections.** Eight flagged the base, five the hinge and three glare. Use a horizontal bar chart with a count axis starting at zero. A pie chart showing 8 of 16 selections could easily be misread as half the people.
 
----
+Clear P08’s base response. The headline should change from 8 to 7, total selections from 16 to 15, and the sample should stay at 12. Restore the original data before proceeding.
 
-## 7.2 Automated Deck Brief Compiler (`build_deck_brief.py`)
+[Try the chart and download the CSV](https://book.pmer.cn/en/kimi/ch07_kimi_slides_decks#chart)
+
+<!--@include: @/.vitepress/labs/feedback.md-->
+
+## 7.2 Build a four-slide review from an outline
+
+Open [Kimi Slides](https://www.kimi.com/slides) or select PPT below the prompt box on the homepage. Paste the CSV with the prompt below. If you have a company PPTX, upload it and specify which master and footer to reuse. Otherwise try a flexible layout for this chart-heavy review or a classic template for a text-heavy weekly report.
+
+```text
+Prepare a ten-minute review for product, design and hardware leads.
+Use only the supplied fictional survey. Return a four-slide outline first.
+Give one headline, evidence and a visual per slide. Wait for approval.
+Each row is one tester. The fields mean bulky base, stiff hinge and glare.
+Count unique testers and sum each flag. Include rows with no selections.
+Slide 1 recommends a test. Slide 2 charts counts as horizontal bars.
+Slide 3 compares a smaller base with a looser hinge. Leave space for a prototype.
+Slide 4 lists evidence needed at the next review. Costs and dates are unknown.
+```
+
+Check whether the outline treats frequency alone as proof of priority. The survey does not measure severity, cost or safety. Compare the draft to these suggested slides.
+
+| Slide | Suggested headline | Visual or speaker cue |
+| --- | --- | --- |
+| 1 | Test a smaller base first | Ask for a decision on test order. Reconsider if the stiff hinge prevents normal use. |
+| 2 | 8 of 12 testers found the base bulky | Label the bars 8, 5 and 3. Note that 12 fictional testers could select multiple items. |
+| 3 | Test stability for the base and drift for the hinge | Leave space for two top views on the left. On the right, flag the risk of the lamp head drooping. |
+| 4 | Compare two prototypes before switching | Design supplies dimensions, engineering checks stability, and product asks testers about desk space. |
+
+Once satisfied, ask “Create four 16:9 slides using the template. Keep one headline per slide, make the bar chart editable and leave the image space on slide 3. Present untested benefits as questions.” If the only template is a screenshot, try reconstructing one slide and editing its title and data first.
+
+## 7.3 Revise one slide and check the exported PPTX
+
+Save a first draft. Edit individual elements directly in the online editor. For coordinated changes to a title, chart and footnote, annotate the slide or continue the chat. Try this correction.
+
+```text
+Revise only slide 2. Change P08's base flag from 1 to 0. Keep the tester.
+Use the headline “7 of 12 testers found the base bulky”.
+Update the bars to 7, 5 and 3. Keep the axis at 0–12 and label counts.
+Preserve the sample size and multiple-response note. List the changes.
+Keep wording, layout and footers on slides 1, 3 and 4 unchanged.
+```
+
+1. **Check consistency.** Compare thumbnails with the original. The first bar should span 7/12 of the axis. If the headline and bar disagree, inspect the chart data.
+2. **Test editability.** Open a copy of the exported PPTX in PowerPoint. Select the chart, try Edit Data and change 7 back to 8. The bar should grow. Restore the title separately. If only a picture is selectable, rebuild the chart from the counts. Editable titles alone tell you little about chart data.
+3. **Rehearse on the target machine.** Check line breaks, notes and legends in slideshow mode. Continue with the original 8, 5 and 3 in Chapter 8. Keep a PDF for offline viewing.
+
+## 7.4 Reuse the check for weekly reports
+
+Save the CSV as `lamp.csv` and the script as `build_deck_brief.py`. Run `python3 build_deck_brief.py` in their directory. Paste the resulting `deck_brief.md` into Kimi. Keep the template and replace the data each week.
 
 ```python
-#!/usr/bin/env python3
-import json
+import csv
 from pathlib import Path
 
-def build_deck_brief(metrics: dict, out_md: str) -> None:
-    lines = [f"# {metrics['title']}",
-        f"- Audience: {metrics['audience']}",
-        "- Style: Clean navy executive layout. One data-backed action title and source footnote per slide.",
-        "",]
-    for idx, slide in enumerate(metrics["slides"], start=1):
-        lines.append(f"## Slide {idx}: {slide['action_title']}")
-        lines.append(f"- Layout: {slide['layout']}")
-        for pt in slide["bullets"]:
-            lines.append(f"- Bullet: {pt}")
-        if slide.get("table"):
-            headers = slide["table"]["headers"]
-            lines.append("")
-            lines.append("| " + " | ".join(headers) + " |")
-            lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
-            for row in slide["table"]["rows"]:
-                lines.append("| " + " | ".join(map(str, row)) + " |")
-        lines.append(f"- Source: {slide['source']}")
-        lines.append("")
-    Path(out_md).write_text("\n".join(lines), encoding="utf-8")
+def build_deck_brief(source, output):
+    labels = {"base": "Bulky base", "hinge": "Stiff hinge", "glare": "Glare"}
+    with Path(source).open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    ids = [(row.get("id") or "").strip() for row in rows]
+    if not ids or "" in ids or len(set(ids)) != len(ids):
+        raise ValueError("Each tester needs a unique, nonempty ID")
+    if any(r.get(k) not in ("0", "1") for r in rows for k in labels):
+        raise ValueError("All three flags must be 0 or 1")
+    counts = {k: sum(int(r[k]) for r in rows) for k in labels}
+    lines = [f"Practice survey · {len(ids)} testers, {sum(counts.values())} selections",
+             f"Horizontal bars, count axis from 0 to {len(ids)}."]
+    for key in sorted(counts, key=counts.get, reverse=True):
+        lines.append(f"- {labels[key]} · {counts[key]} testers")
+    Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-if __name__ == "__main__":
-    sample = {
-        "title": "Q4 Engineering Velocity & Multimodal Cost Review",
-        "audience": "Executive & Architecture Committee",
-        "slides": [{
-                "action_title": "K3.1 Pro prefix caching cut long-document audit cost by 78%",
-                "layout": "Left summary card + right comparison bar chart",
-                "bullets": ["86% steady-state prefix cache hit rate", "P95 review time reduced from 42m to 6m"],
-                "table": {
-                    "headers": ["Approach", "Cost / Audit (USD)", "Human Review"],
-                    "rows": [["Legacy RAG", "1.45", "42 min"], ["K3.1 Pro + Cache", "0.32", "6 min"]],
-                },
-                "source": "Internal Billing Telemetry (2026-11-26)",
-            }],
-    }
-    build_deck_brief(sample, "deck_brief.md")
-    print("Generated deck_brief.md")
+build_deck_brief("lamp.csv", "deck_brief.md")
 ```
 
----
+**Try a failure case.** Rename P12 to P11. The script should reject the duplicate. Restore P12, set P08's `base` to 0 and rerun. Compare the counts to the revision in section 7.3. The script processes the file locally.
 
-## 7.3 3-Minute Pre-Send `.pptx` QA Checklist
+Further reading · [Kimi Slides guide](https://www.kimi.com/en/help/ppt/ppt-overview) · [PMER practice exercise](https://pmer.cn/en/ai/tools/kimi/#ppt)
 
-1. Cross-check every chart figure against source JSON/Excel;
-2. Verify cross-OS font fallback (Windows PowerPoint & macOS Keynote) causes zero text-box overflow;
-3. Strip generic buzzwords and leave concrete numbers;
-4. Keep `.pptx` for internal editing and send verified `.pdf` for external distribution.
-
----
-
-## 3-Step Quickstart
-
-1. **Compile a real brief**: Run `build_deck_brief.py` (or pipe Ch.05 audit JSON) to produce `deck_brief.md`.
-2. **Generate & refine in Kimi Slides**: Upload `deck_brief.md`, tighten the densest slide by 40%, and export `.pptx`.
-3. **Confirm native editability**: Open in PowerPoint/Keynote/Google Slides and edit one chart data cell directly.
-
----
-
-## Pitfall Recovery Table
-
-| Failure Mode | Root Cause | Immediate Fix |
-| :--- | :--- | :--- |
-| Slides look like dense walls of text | Raw 30K-word doc fed directly without per-slide word budgets | Distill into a structured storyboard (`<= 60 words / 3 bullets` per slide) before rendering |
-| Titles wrap awkwardly on a client's Windows laptop | Non-standard font triggered wide fallback metrics | Lock master fonts to cross-platform families (Inter / Arial / Noto Sans) or send PDF |
-| Chart numbers disagree with headline text | Headline edited without updating underlying chart table | Generate both headline and chart arrays from one canonical JSON file | ---
-
-[Back to Kimi Hub](/en/kimi/) | [Prev: Legal & Biomedical Citations](/en/kimi/ch06_legal_medical_citations) | [Next: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad)
+[Back to Kimi Hub](/en/kimi/) | [Prev · Citation checks](/en/kimi/ch06_legal_medical_citations) | [Next · 3D Make on the web](/en/kimi/ch08_3d_make_blender_freecad)

@@ -1,7 +1,7 @@
 ---
 title: "Claude 实战蓝皮书：Anthropic Claude Code 工程原语与重构指南"
-description: "介绍 Anthropic 与 Claude Code（Claude 5.5 / Fable 5.2、Hooks、/design 画板、/ship 自动合并），提供完整 10 章双语目录、PDF 下载与配套 Hooks 套件。"
-lastUpdated: 2026-12-20
+description: "介绍 Anthropic 与 Claude Code（Claude 5.5 / Fable 5.2、Hooks、/design 画板、/ship 自动合并），提供完整 11 章双语目录、PDF 下载与配套 Hooks 套件。"
+lastUpdated: 2026-12-29
 ---
 
 # 《Claude 实战蓝皮书：可编程工程原语、画布协同与复杂系统重构指南》
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## 全书 10 章导航
+## 全书 11 章导航
 
 ### 第一部分：心智跃迁与五大工程原语
 - [Ch.01 从对话编程到可编程工程平台：Claude 5.5 体系与全景心智](/claude/ch01_programmable_platform)
@@ -42,3 +42,4 @@ lastUpdated: 2026-12-20
 
 ### 第五部分：产品审视与前沿路线图
 - [Ch.10 2026 前沿瞭望与产品冷思考：Claude Cowork 锐评与异步记忆演进](/claude/ch10_frontier_cowork_critique)
+- [Ch.11 Claude API 开放平台实战 · 让模型读取本地测试结果](/claude/ch11_open_platform)

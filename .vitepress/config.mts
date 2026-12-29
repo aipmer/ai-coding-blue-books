@@ -319,7 +319,8 @@ const codexSidebarZh = [
     collapsed: false,
     items: [
       { text: 'Ch.12 一人公司增长飞轮：自动化 SEO、日常运营与变现路径', link: '/chapters/ch12_commercialization' },
-      { text: 'Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移', link: '/chapters/ch13_2026_frontier' }
+      { text: 'Ch.13 2026 前沿作战地图：GPT-6.3 Astra、Terra 与 CLI 0.179 迁移', link: '/chapters/ch13_2026_frontier' },
+      { text: 'Ch.14 OpenAI API 开放平台实战', link: '/chapters/ch14_open_platform' }
     ]
   },
   {
@@ -377,7 +378,8 @@ const codexSidebarEn = [
     collapsed: false,
     items: [
       { text: 'Ch.12 One-Person SaaS Growth Flywheel: Automated SEO & Ops', link: '/en/ch12_commercialization' },
-      { text: 'Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179', link: '/en/ch13_2026_frontier' }
+      { text: 'Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179', link: '/en/ch13_2026_frontier' },
+      { text: 'Ch.14 OpenAI API in practice', link: '/en/ch14_open_platform' }
     ]
   },
   {
@@ -432,7 +434,8 @@ const claudeSidebarZh = [
     text: '第五部分：产品审视与前沿路线图',
     collapsed: false,
     items: [
-      { text: 'Ch.10 2026 前沿与产品冷思考：Claude Cowork 锐评', link: '/claude/ch10_frontier_cowork_critique' }
+      { text: 'Ch.10 2026 前沿与产品冷思考：Claude Cowork 锐评', link: '/claude/ch10_frontier_cowork_critique' },
+      { text: 'Ch.11 Claude API 开放平台实战', link: '/claude/ch11_open_platform' }
     ]
   },
   {
@@ -485,7 +488,8 @@ const claudeSidebarEn = [
     text: 'Part 5: Critical Product Review & Frontier Watch',
     collapsed: false,
     items: [
-      { text: 'Ch.10 2026 Frontier & Honest Critique: Claude Cowork', link: '/en/claude/ch10_frontier_cowork_critique' }
+      { text: 'Ch.10 2026 Frontier & Honest Critique: Claude Cowork', link: '/en/claude/ch10_frontier_cowork_critique' },
+      { text: 'Ch.11 Claude API in practice', link: '/en/claude/ch11_open_platform' }
     ]
   },
   {
@@ -538,7 +542,8 @@ const geminiSidebarZh = [
     collapsed: false,
     items: [
       { text: 'Ch.09 商业化实战：多模态出海工具与配额计费风控', link: '/gemini/ch09_multimodal_commercial_saas' },
-      { text: 'Ch.10 2026 前沿瞭望：配额精算、Web 3D 与升级追踪', link: '/gemini/ch10_frontier_quota_spatial' }
+      { text: 'Ch.10 2026 前沿瞭望：配额精算、Web 3D 与升级追踪', link: '/gemini/ch10_frontier_quota_spatial' },
+      { text: 'Ch.11 Gemini API 开放平台实战', link: '/gemini/ch11_open_platform' }
     ]
   },
   {
@@ -591,7 +596,8 @@ const geminiSidebarEn = [
     collapsed: false,
     items: [
       { text: 'Ch.09 Commercial Multimodal SaaS & Credit Metering', link: '/en/gemini/ch09_multimodal_commercial_saas' },
-      { text: 'Ch.10 2026 Frontier: Quota Economics & Web 3D', link: '/en/gemini/ch10_frontier_quota_spatial' }
+      { text: 'Ch.10 2026 Frontier: Quota Economics & Web 3D', link: '/en/gemini/ch10_frontier_quota_spatial' },
+      { text: 'Ch.11 Gemini API in practice', link: '/en/gemini/ch11_open_platform' }
     ]
   },
   {
@@ -632,11 +638,11 @@ const kimiSidebarZh = [
     ]
   },
   {
-    text: '第四部分：Kimi Slides 与 3D Make 空间编码跃迁',
+    text: '第四部分 · Kimi PPT 与网页版 3D Make',
     collapsed: false,
     items: [
-      { text: 'Ch.07 Kimi Slides 智能演示与原生 .pptx 交付', link: '/kimi/ch07_kimi_slides_decks' },
-      { text: 'Ch.08 空间智能与 3D Make：Blender 与 FreeCAD', link: '/kimi/ch08_3d_make_blender_freecad' }
+      { text: 'Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿', link: '/kimi/ch07_kimi_slides_decks' },
+      { text: 'Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯', link: '/kimi/ch08_3d_make_blender_freecad' }
     ]
   },
   {
@@ -644,7 +650,8 @@ const kimiSidebarZh = [
     collapsed: false,
     items: [
       { text: 'Ch.09 vLLM / SGLang 私有化部署与垂直产品化', link: '/kimi/ch09_vllm_self_hosting_saas' },
-      { text: 'Ch.10 2026 前沿瞭望：四模型混合军团收官策略', link: '/kimi/ch10_four_agent_hybrid_frontier' }
+      { text: 'Ch.10 2026 前沿瞭望：四模型混合军团收官策略', link: '/kimi/ch10_four_agent_hybrid_frontier' },
+      { text: 'Ch.11 Kimi API 开放平台实战', link: '/kimi/ch11_open_platform' }
     ]
   },
   {
@@ -685,11 +692,11 @@ const kimiSidebarEn = [
     ]
   },
   {
-    text: 'Part 4: Kimi Slides & 3D Make Spatial Coding',
+    text: 'Part 4 · Kimi Slides and 3D Make on the web',
     collapsed: false,
     items: [
-      { text: 'Ch.07 Executive Decks with Kimi Slides (.pptx)', link: '/en/kimi/ch07_kimi_slides_decks' },
-      { text: 'Ch.08 Spatial Coding: Three.js, Blender & FreeCAD', link: '/en/kimi/ch08_3d_make_blender_freecad' }
+      { text: 'Ch.07 Kimi Slides · Turn 12 responses into a four-slide review', link: '/en/kimi/ch07_kimi_slides_decks' },
+      { text: 'Ch.08 3D Make on the web · Build a folding desk lamp', link: '/en/kimi/ch08_3d_make_blender_freecad' }
     ]
   },
   {
@@ -697,7 +704,8 @@ const kimiSidebarEn = [
     collapsed: false,
     items: [
       { text: 'Ch.09 vLLM / SGLang Self-Hosting & Vertical SaaS', link: '/en/kimi/ch09_vllm_self_hosting_saas' },
-      { text: 'Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy', link: '/en/kimi/ch10_four_agent_hybrid_frontier' }
+      { text: 'Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy', link: '/en/kimi/ch10_four_agent_hybrid_frontier' },
+      { text: 'Ch.11 Kimi API in practice', link: '/en/kimi/ch11_open_platform' }
     ]
   },
   {

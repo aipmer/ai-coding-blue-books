@@ -1,42 +1,97 @@
 ---
-title: "Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配"
-description: "解析 Kimi K3.1 Pro 空间编码能力与 3D Make 工作流，实战 Three.js 3D 网页、无头 Blender bpy 环境程序化建模，以及 FreeCAD 参数化涡扇叶轮 CAD 生成与可打印导出。"
-lastUpdated: 2026-11-26
+title: "Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯"
+description: "从 Kimi 网页版 3D Make 生成可交互的台灯样机，锁定视角比较底座占地、检查转轴和手机操作，把对照图放回 PPT，并练习 Blender 与 FreeCAD。"
+lastUpdated: 2026-12-29
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：Kimi Slides 智能演示工程流](/kimi/ch07_kimi_slides_decks) | [下一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas)
+[返回 Kimi 专页](/kimi/) | [上一章 · Kimi PPT](/kimi/ch07_kimi_slides_decks) | [下一章 · 私有化部署](/kimi/ch09_vllm_self_hosting_saas)
 
-# Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配
+# Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯
 
-> **本章解决的工程麻烦**：传统文生 3D 模型生成的是“表面一团烂网格、尺寸全靠猜、完全没法改参数”的不可编辑文件——既没法放进机械 CAD 做精确装配，也没法控制 Web 3D 场景的面数和材质逻辑；而纯手工写 Three.js、Blender `bpy` 或 FreeCAD Python 脚本门槛又太高。
->
-> **实战落地收益**：吃透 **Kimi K3.1 Pro 空间编码（Spatial Coding）+ 3D Make** 工作流，落地三条可参数化复现的 3D 工程管线：**Web 3D（Three.js）**、**无头 Blender 场景脚本（`bpy`）** 与 **FreeCAD 参数化机械装配体（`.step` / `.stl`）**。
->
-> **一句话结论**：程序化代码生成的 3D 资产天然带精确毫米尺寸、版本控制与一键改参能力——这是 K3.1 Pro 区别于普通图片/网格生成器的真正硬实力。
+[第 7 章](/kimi/ch07_kimi_slides_decks)的评审稿里，12 人中有 8 人嫌底座占地方。会上有人问「直径从 18 厘米缩到 14 厘米，桌上到底能空出多少地方？」这次做一个**能切换方案的网页**。先用俯视图比较占地，再转到侧面检查折叠动作。
 
-2026 年底 `@Kimi_Moonshot` 社区里传阅度最高的一组实战演示，既不是写贪吃蛇，也不是画海报，而是两类硬核空间工程作品：一类是 **Blender 程序化室内热带雨林峡谷**（精准控制地形、植被分布、体积光与水体反射），另一类是 **Python + FreeCAD 精密涡扇发动机参数化建模与爆炸视图**。
+## 8.1 先选「3D 网页」，再描述动作
 
-它们背后的共同密码叫 **Spatial Coding（空间编码）**——不是直接“画”出一坨像素或三角面，而是让具备强几何推理能力的 K3.1 Pro 直接输出可执行的三维建模代码。
+打开 [Kimi 网页版 3D Make](https://www.kimi.com/make3d)，也可以从首页侧栏或输入框下方进入。点「选择类型」，按用途决定交付形式。
 
----
+| 选择 | 适合用来做什么 | 先检查什么 |
+| --- | --- | --- |
+| 3D 网页 | 给评审人切换底座、旋转视角、拖动灯臂 | 交互是否有效，手机上能否操作 |
+| 3D 建模 | 继续修改灯罩比例或转轴结构 | 说明需要的格式，在目标软件里试开并核对尺寸 |
+| 3D 打印 | 准备样件文件 | 在切片软件检查单位、壁厚、连接与设备兼容性 |
 
-## 8.1 选对 3D 交付管线：Web 3D vs Blender vs FreeCAD
+本例选「3D 网页」。若有草图，点「+」上传，把底座圆心、转轴和灯头标出来。没有草图可直接粘贴以下要求。生成和修改会消耗额度，先做能比较的简模，再决定是否细化材质。
 
-动手前先按交付终点选管线，别拿错工具：
+```text
+为硬件评审做一个折叠台灯交互网页。用浅灰桌面，每格 2 厘米。
+深蓝支柱，橙色转轴离桌面 15 厘米。灯臂长 14 厘米，末端为暖白灯罩。
+圆形底座 A 直径 18 厘米，B 直径 14 厘米。默认 A，灯臂相对竖直方向为 45°。
+切换 A/B 只改底座直径和面积读数。保持圆心、标尺、相机和灯臂角度。
+拖动旋转视角，滚轮或双指缩放。滑块从 15° 到 105°，灯臂绕转轴转动。
+提供正交俯视和复位。复位恢复 A、45° 和初始视角。手机控件放在画面下方。
+```
 
-| 目标场景 | 首选引擎与输出格式 | Kimi K3.1 Pro / 3D Make 的核心优势 |
-| :--- | :--- | :--- |
-| **浏览器交互展厅 / 产品 3D 配置器** | **Three.js / React Three Fiber**（WebGL / GLB） | 一键生成带轨道控制、阴影预算与状态切换的响应式组件 |
-| **影视级渲染 / 建筑与环境艺术场景** | **Blender 无头 `bpy` 脚本**（`.blend` / `.glb` / Cycles 渲染图） | 精确控制程序化节点材质、灯光角度、摄影机运镜与多角度批量渲染 |
-| **工业设计 / 机械装配 / 3D 打印零件** | **Python + FreeCAD**（`.step` / `.stl` / `.3mf`） | 严格毫米级公差、布尔运算无破面、改一个半径参数全装配自动联动更新 | ---
+## 8.2 先在书里试一遍
 
-## 8.2 管线一：无头 Blender（`bpy`）程序化环境构建与自动审图
+下面是蓝皮书自制的交互参照，方便对照 Kimi 的生成结果。先点「俯视」，切换 A、B，再点「复位」并拖动滑块。**保存 PNG** 可以把当前视角带回评审稿。
 
-受官方“室内热带雨林峡谷”程序化建模启发，最稳的 Blender AI 工作流不是盲目生成上千行脚本一次跑完，而是采用 **“代码生成场景 → 无头渲染三视角预览图 → 喂回 MoonViT-V2 检查穿模与光影 → 自动迭代修复”** 的视觉闭环：
+<!--@include: @/.vitepress/labs/lamp.md-->
+
+如果在读 PDF，可以打开[在线样机](https://book.pmer.cn/kimi/ch08_3d_make_blender_freecad#lamp)，也可以在方格纸上画两个同心圆。每格代表 2 厘米，A 的直径跨 9 格，B 跨 7 格。两侧各收进 1 格。
+
+| 操作 | 通过条件 | 出错时先查 |
+| --- | --- | --- |
+| 切俯视，A 换成 B | 直径从 9 格变成 7 格，格子本身一样大 | 相机是否自动缩放，半径是否误用了直径 |
+| 先拖到 75° 再切换底座 | 仍显示 75°，灯臂和转轴都留在原位 | 切换时是否重建了整个场景 |
+| 侧面拖到 15° 和 105° | 转轴固定，灯头沿圆弧移动 | 旋转中心是否放在灯臂中点 |
+| 手机缩放、拖滑块再复位 | 操作滑块时相机不动，复位恢复 A 和 45° | 触摸事件是否同时交给画布和滑块 |
+
+## 8.3 修好一次错误，把图放回 PPT
+
+假设两张截图里的底座看起来一样大，先数格子。如果都占 9 格，查尺寸参数。如果分别是 9 格和 7 格，但截图中两个圆几乎一样大，检查相机和截图裁剪。给 Kimi 的下一条要求可以写得很具体。
+
+```text
+只修复切换底座时画面跳动的问题。保留灯臂角度、颜色和所有控件。
+使用同一台正交相机、固定的视口和网格。只更新底座，不要重新居中或自动适配。
+俯视时 A 应跨 9 格、B 跨 7 格。切换前后中心点和每格的像素宽度都应相同。
+```
+
+只比较圆形底座的投影。A 的半径是 9 厘米，B 是 7 厘米。可以用 Python 独立核算页面上的数字。
+
+```python
+from math import pi
+a, b = (pi * (d / 2) ** 2 for d in (18, 14))
+print(f"A {a:.1f} cm² | B {b:.1f} cm²")
+print(f"{a-b:.1f} cm² | {(1-b/a):.1%}")
+```
+
+输出应为 254.5 和 153.9 平方厘米，相差约 100.5 平方厘米，减少约 **39.5%**。用未四舍五入的面积相减。若先把两项保留一位小数再相减，得到的会是 100.6。
+
+1. 复位后点「俯视」，分别保存 A 和 B。两张图保持等宽，别单独裁去留白。
+2. 回到第 7 章的第 3 页，上传两图，要求「仅替换左侧图位。标明 A 直径 18 厘米、B 直径 14 厘米。保留右侧转轴风险和其他页面」。
+3. 推荐图注为「B 的圆形底座占地约少 39.5%，抗倾倒表现待实测」。这个比例不代表整张桌面节省了 39.5%，也不能推出灯具稳定性。现场网页打不开时，仍可用这两张图完成讲解。
+
+## 8.4 进阶练习 · 检查转轴与离线模型
+
+如果拿到了 Three.js 源码，先找转轴节点。只让灯臂和灯头跟随转轴旋转。以 Y 轴向上、灯臂初始竖直为例，转轴在 (0, 15, 0)，灯头相对转轴的局部坐标是 (0, 14, 0)。绕 Z 轴转动时，灯头到转轴的距离应恒为 14。下面的代码可以独立用 Node.js 运行，核对关键帧坐标。
+
+```js
+for (const degrees of [15, 45, 75, 105]) {
+  const theta = degrees * Math.PI / 180
+  const x = 14 * Math.sin(theta)
+  const y = 15 + 14 * Math.cos(theta)
+  console.log(degrees, x.toFixed(2), y.toFixed(2), Math.hypot(x, y - 15).toFixed(2))
+}
+```
+
+### 用 Blender 批量出预览图
+
+要在同一相机下渲染静态图，可以先用下面的独立地形示例验证本机渲染环境。保存为 `blender_scene_check.py`，在空目录执行 `blender --background --python blender_scene_check.py`。确认生成 `preview_render.png` 后，再用自己的场景替换地形。比较不同版本时保留同一机位和分辨率。
 
 ```python
 # blender_scene_check.py — 无头构建基础地形+水体+太阳光并输出渲染预览
 # 运行命令: blender --background --python blender_scene_check.py
+from pathlib import Path
 import bpy
 import math
 
@@ -72,26 +127,19 @@ scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
 scene.render.resolution_x = 960
 scene.render.resolution_y = 540
-scene.render.filepath = "//preview_render.png"
+scene.render.filepath = str(Path.cwd() / "preview_render.png")
 bpy.ops.render.render(write_still=True)
 ```
 
-每跑完一轮 `blender --background --python ...`，直接把生成的 `preview_render.png` 丢回 Kimi Code，让 MoonViT-V2 核对物体是否悬空、穿模、曝光过曝，两三轮即可收敛到稳定成片。
+### 用 FreeCAD 预检参数
 
----
-
-## 8.3 管线二：Python + FreeCAD 参数化涡扇叶轮生成与可打印导出
-
-做工业零件或 3D 打印模型，最致命的错误是网格非流形（Non-Manifold）或壁厚太薄打印就裂。用 **FreeCAD B-Rep 实体建模** 从源头消灭破面问题。
-
-配套套件 [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) 演示了一个完整可运行的参数化叶轮转子生成器——支持在没有装 FreeCAD 的普通 Python 环境下先用 `--dry-run` 校验叶片弦长、最小壁厚（`>= 1.6mm`）和角度均分，再用 `freecadcmd` 直接导出精密 `.step`（供 SolidWorks / Fusion 360 二次加工）或 `.stl`（直接进切片软件 3D 打印）：
+另一个练习来自[配套叶轮脚本](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py)。进入示例仓库根目录，使用普通 Python 先检查参数。12 片叶片的角度间隔应为 30°，改成 16 片后应为 22.5°。
 
 ```bash
-# 1. 纯 Python 预检几何约束（确保壁厚 >= 1.6mm 且叶片分布无干涉）
 python3 examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --dry-run --blades 12 --hub-radius 28 --outer-radius 85 --pitch-deg 28
 
-# 2. 在安装了 FreeCAD 的机器上无头导出精密 STEP 实体与可打印 STL 网格
+# 以下两项需要 FreeCAD 环境
 freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.step
 
@@ -99,22 +147,8 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.stl
 ```
 
----
+`--dry-run` 只计算参数。需要实体文件时再在支持 FreeCAD Python 模块的环境中导出 STEP 或 STL。切片前另查实体闭合、厚度和装配间隙。
 
-## 新手极速上手 3 步走
+进一步阅读 [3D Make 官方教程](https://www.kimi.com/academy/3d-tutorial-no-cta) · [PMER 的网页样机练习](https://pmer.cn/ai/tools/kimi/#make3d)
 
-1. **先跑参数校验**：运行上面的 `freecad_turbine_blade.py --dry-run`，尝试把 `--blades` 改成 `16` 或把 `--outer-radius` 改成 `100`，观察输出 JSON 中弦长、壁厚和均分角度的自动重算。
-2. **用 3D Make 快速验证概念**：在 Kimi 3D Make 里用一句话或手绘草图生成目标物体初版，确认整体比例后再导出参数化脚本进本地仓库精修。
-3. **打通视觉自检闭环**：用无头 Blender 渲染一张正面+45度等距视角预览图，喂给 Kimi Code 核对几何穿插、法线朝向与底面贴平度。
-
----
-
-## 翻车自救与避坑速查表
-
-| 故障现象 | 致命根因 | 即刻自救方案 |
-| :--- | :--- | :--- |
-| 生成的 `.stl` 导入切片软件报“非流形边 / 破洞无法切片” | 多个组件仅仅紧挨着放一起而未做实体布尔融合（`fuse`），或壁厚小于 1mm | 机械件用 FreeCAD 显式 `rotor.fuse(blade)` 融合成单一闭合实体（确保 `blade` 插入轮毂重叠 `1–2mm`），导出后检查流形闭合 |
-| Blender `bpy` 脚本在新版 Blender 4.x 报属性不存在 | 模型按 Blender 3.x 旧 API 生成了已移除的 Principled BSDF 输入名 | 在提示词顶部显式指定本机 `blender --version` 主版本号，并先跑 `--background` 快速捕获 AttributeError |
-| 网页 Three.js 场景在手机浏览器直接白屏或发热卡顿 | 导出模型高达 50 万面且未压缩纹理，也没有按路由懒加载 | 用 `gltf-transform` 压缩至 `< 50K` 三角面 + Draco/KTX2 压缩，Three.js 严格走动态 `import()` | ---
-
-[返回 Kimi 专页](/kimi/) | [上一章：Kimi Slides 智能演示工程流](/kimi/ch07_kimi_slides_decks) | [下一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas)
+[返回 Kimi 专页](/kimi/) | [上一章 · Kimi PPT](/kimi/ch07_kimi_slides_decks) | [下一章 · 私有化部署](/kimi/ch09_vllm_self_hosting_saas)

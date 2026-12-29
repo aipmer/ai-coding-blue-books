@@ -152,7 +152,7 @@ describe('Tier 1 - Feature Coverage', () => {
       'ch01_mindset.md', 'ch02_setup.md', 'ch03_sandbox.md', 'ch04_goal_driven.md',
       'ch05_agents_protocol.md', 'ch06_reasoning_steer.md', 'ch07_desktop_computer_use.md',
       'ch08_mobile_workflow.md', 'ch09_legacy_code.md', 'ch10_saas_mvp.md',
-      'ch11_expo_mobile.md', 'ch12_commercialization.md', 'ch13_2026_frontier.md',
+      'ch11_expo_mobile.md', 'ch12_commercialization.md', 'ch13_2026_frontier.md', 'ch14_open_platform.md',
     ];
     for (const name of chapterNames) {
       expect(fileExists(`chapters/${name}`)).toBe(true);
@@ -160,8 +160,8 @@ describe('Tier 1 - Feature Coverage', () => {
     }
   });
 
-  test('F4-T1-02', 'all 13 Chinese chapters contain standardized reading guide callouts', { tier: 1, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+  test('F4-T1-02', 'all 14 Chinese chapters contain standardized reading guide callouts', { tier: 1, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const files = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter((f) => f.startsWith(`ch${pad}`));
       expect(files.length).toBe(1);
@@ -172,8 +172,8 @@ describe('Tier 1 - Feature Coverage', () => {
     }
   });
 
-  test('F4-T1-03', 'all 13 English chapters contain standardized reading guide callouts', { tier: 1, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+  test('F4-T1-03', 'all 14 English chapters contain standardized reading guide callouts', { tier: 1, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const files = fs.readdirSync(path.resolve(__dirname, '../../en')).filter((f) => f.startsWith(`ch${pad}`));
       expect(files.length).toBe(1);
@@ -355,8 +355,8 @@ describe('Tier 1 - Feature Coverage', () => {
     const zhMatches = [...zhTocBlock.matchAll(/- \[([^\]]+)\]\(#([^\)]+)\)/g)];
     const enMatches = [...enTocBlock.matchAll(/- \[([^\]]+)\]\(#([^\)]+)\)/g)];
 
-    expect(zhMatches.length).toBe(13);
-    expect(enMatches.length).toBe(13);
+    expect(zhMatches.length).toBe(14);
+    expect(enMatches.length).toBe(14);
 
     for (const m of zhMatches) {
       const anchor = m[2];

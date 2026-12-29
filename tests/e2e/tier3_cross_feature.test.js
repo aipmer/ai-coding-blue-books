@@ -45,8 +45,8 @@ describe('Tier 3 - Cross-Feature Interactions', () => {
 
   test('T3-04', '[F4 + F8] Chapter H1 titles synchronize with compile_collection.py TOC anchors', { tier: 3, feature: 'F4,F8', milestone: 'M2,M4' }, ({ readFile }) => {
     const script = readFile('scripts/compile_collection.py');
-    // For each chapter 1 to 13, ensure H1 title matches toc anchor
-    for (let i = 1; i <= 13; i++) {
+    // For each chapter 1 to 14, ensure H1 title matches toc anchor
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       expect(zhFiles.length).toBe(1);
@@ -77,8 +77,8 @@ describe('Tier 3 - Cross-Feature Interactions', () => {
     expect(fileExists('en/index.md')).toBe(true);
     expect(fileExists('generator.md')).toBe(true);
     expect(fileExists('en/generator.md')).toBe(true);
-    // 13 chapters in each
-    for (let i = 1; i <= 13; i++) {
+    // 14 chapters in each
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const enFiles = fs.readdirSync(path.resolve(__dirname, '../../en')).filter(f => f.startsWith(`ch${pad}`));

@@ -1,7 +1,7 @@
 ---
 title: "Kimi Practical Blue Book: Moonshot AI K3.1 Pro & Kimi Code Guide"
-description: "Overview of Moonshot AI, Kimi K3.1 Pro open weights, Kimi Code CLI/Web/ACP, finance/legal/medical pipelines, Kimi Slides, and 3D Make, with all 10 chapters and PDFs."
-lastUpdated: 2026-12-20
+description: "Overview of Moonshot AI, Kimi K3.1 Pro open weights, Kimi Code CLI/Web/ACP, finance/legal/medical pipelines, Kimi Slides, and 3D Make, with all 11 chapters and PDFs."
+lastUpdated: 2026-12-29
 ---
 
 # Kimi Practical Blue Book: K3.1 Multi-Agent Workflows, Verticals & Slides/3D
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## All 10 Chapters
+## All 11 Chapters
 
 ### Part 1: K3.1 Foundation & Multi-Mode Cockpit
 - [Ch.01 The 2.8T Open-Weight Generation: Kimi K3.1 Pro & Kimi Code CLI](/en/kimi/ch01_k31_architecture_cli)
@@ -35,10 +35,11 @@ lastUpdated: 2026-12-20
 - [Ch.05 Financial Research & Modeling: 1M-Context Audits & Formula Spreadsheets](/en/kimi/ch05_finance_audit_modeling)
 - [Ch.06 Legal Compliance & Biomedical Evidence: Zero-Hallucination Citation Gates](/en/kimi/ch06_legal_medical_citations)
 
-### Part 4: Kimi Slides & 3D Make Spatial Coding
-- [Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable `.pptx`](/en/kimi/ch07_kimi_slides_decks)
-- [Ch.08 Spatial Coding & 3D Make: Three.js, Headless Blender & Parametric FreeCAD](/en/kimi/ch08_3d_make_blender_freecad)
+### Part 4 · Kimi Slides and 3D Make on the web
+- [Ch.07 Kimi Slides · Turn 12 responses into a four-slide review](/en/kimi/ch07_kimi_slides_decks)
+- [Ch.08 3D Make on the web · Build a folding desk lamp](/en/kimi/ch08_3d_make_blender_freecad)
 
 ### Part 5: Open-Weight Self-Hosting & Hybrid Series Finale
 - [Ch.09 Enterprise Self-Hosting with vLLM / SGLang & Vertical Agent SaaS](/en/kimi/ch09_vllm_self_hosting_saas)
 - [Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy & Official Tracking](/en/kimi/ch10_four_agent_hybrid_frontier)
+- [Ch.11 Kimi API in practice · Which line in a long brief defines acceptance?](/en/kimi/ch11_open_platform)

@@ -20,7 +20,7 @@ const CHAPTER_FILES = [
   'ch10_saas_mvp.md',
   'ch11_expo_mobile.md',
   'ch12_commercialization.md',
-  'ch13_2026_frontier.md',
+  'ch13_2026_frontier.md', 'ch14_open_platform.md',
 ];
 
 function stripCodeBlocks(content) {

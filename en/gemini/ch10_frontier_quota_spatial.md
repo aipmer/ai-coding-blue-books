@@ -4,7 +4,7 @@ description: "Optimize Google AI Pro/Ultra subscription quotas vs. Gemini API bi
 lastUpdated: 2026-12-20
 ---
 
-[Back to Gemini Hub](/en/gemini/) | [Prev: Commercial Multimodal SaaS](/en/gemini/ch09_multimodal_commercial_saas)
+[Back to Gemini Hub](/en/gemini/) | [Prev: Commercial Multimodal SaaS](/en/gemini/ch09_multimodal_commercial_saas) | [Next (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 Frontier Watch: Quota Economics, Web 3D & Official Release Tracking
 

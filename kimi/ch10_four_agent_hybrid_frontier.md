@@ -4,7 +4,7 @@ description: "收官四本 AI 编程实战蓝皮书：给出 Codex、Claude Code
 lastUpdated: 2026-12-20
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas)
+[返回 Kimi 专页](/kimi/) | [上一章：vLLM / SGLang 开源私有化与商业化落地](/kimi/ch09_vllm_self_hosting_saas) | [下一章 (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 前沿瞭望：四模型混合军团协同策略与官方情报追踪
 

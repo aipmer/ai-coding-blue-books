@@ -1,7 +1,7 @@
 ---
 title: "Gemini Practical Blue Book: Google Antigravity & Gemini 4 Guide"
-description: "Overview of Google DeepMind, Antigravity 2.x, Gemini 4, AI Studio, Workspace MCP, and Google Colab integration, with all 10 bilingual chapters and PDF downloads."
-lastUpdated: 2026-12-20
+description: "Overview of Google DeepMind, Antigravity 2.x, Gemini 4, AI Studio, Workspace MCP, and Google Colab integration, with all 11 bilingual chapters and PDF downloads."
+lastUpdated: 2026-12-29
 ---
 
 # Gemini Practical Blue Book: Multimodal Orchestration Across the Google Stack
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## All 10 Chapters
+## All 11 Chapters
 
 ### Part 1: Antigravity Cockpit & Gemini 4 Routing
 - [Ch.01 Beyond Single-Loop CLIs: Google Antigravity & Gemini 4 Model Matrix](/en/gemini/ch01_antigravity_gemini4)
@@ -42,3 +42,4 @@ lastUpdated: 2026-12-20
 ### Part 5: Monetization & Frontier Watch
 - [Ch.09 Commercial Multimodal SaaS: Credit Metering, Guardrails & Distribution](/en/gemini/ch09_multimodal_commercial_saas)
 - [Ch.10 2026 Frontier Watch: Quota Economics, Web 3D & Official Release Tracking](/en/gemini/ch10_frontier_quota_spatial)
+- [Ch.11 Gemini API in practice · Move a screenshot check from AI Studio into a test](/en/gemini/ch11_open_platform)

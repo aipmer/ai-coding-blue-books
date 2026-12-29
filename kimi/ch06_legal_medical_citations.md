@@ -4,7 +4,7 @@ description: "落地百万字并购尽调合同冲突扫描与生物医药临床
 lastUpdated: 2026-11-26
 ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：金融投研与百万 Token 财报建模](/kimi/ch05_finance_audit_modeling) | [下一章：Kimi Slides 智能演示工程流](/kimi/ch07_kimi_slides_decks)
+[返回 Kimi 专页](/kimi/) | [上一章：金融投研与百万 Token 财报建模](/kimi/ch05_finance_audit_modeling) | [下一章 · Kimi PPT 实战](/kimi/ch07_kimi_slides_decks)
 
 # Ch.06 法律合规与生物医药实战：超长文献交叉推理与零幻觉引用校验
 
@@ -77,4 +77,4 @@ python3 examples/kimi-k3-kit/scripts/verify_citations.py \
 | 扫描 PDF 合同里的数字和条款大面积乱码 | 扫描件未经高质量 OCR，直接抽文本丢失了印章盖住或分栏文字 | 先经高精度表格/文档 OCR 管线转结构化 Markdown，或把关键签署页直接用 MoonViT-V2 视觉核验 |
 | 律所或医院法务拒绝把真实合同上传至公有云 API | 客户受数据出境、保密协议或 HIPAA/等保约束 | 直接切至第 9 章的 **K3.1 Pro / K2.5 开源权重内网离线部署方案**，数据全程不出客户机房 | ---
 
-[返回 Kimi 专页](/kimi/) | [上一章：金融投研与百万 Token 财报建模](/kimi/ch05_finance_audit_modeling) | [下一章：Kimi Slides 智能演示工程流](/kimi/ch07_kimi_slides_decks)
+[返回 Kimi 专页](/kimi/) | [上一章：金融投研与百万 Token 财报建模](/kimi/ch05_finance_audit_modeling) | [下一章 · Kimi PPT 实战](/kimi/ch07_kimi_slides_decks)

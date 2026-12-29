@@ -1,6 +1,6 @@
 # Kimi Practical Blue Book: K3.1 Swarms, Regulated Verticals & Slides/3D Workflows
 
-**v1.0.0 · Updated December 20, 2026**
+**v1.0.0 · Updated December 29, 2026**
 
 ![Kimi Practical Blue Book Cover](./images/kimi_cover.jpg)
 
@@ -23,13 +23,14 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 - Ch.05 Financial Research & Modeling: 1M-Context Audits & Formula Spreadsheets
 - Ch.06 Legal Compliance & Biomedical Evidence: Zero-Hallucination Citation Gates
 
-### Part 4: Kimi Slides & 3D Make Spatial Coding
-- Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable `.pptx`
-- Ch.08 Spatial Coding & 3D Make: Three.js, Headless Blender & Parametric FreeCAD
+### Part 4 · Kimi Slides and 3D Make on the web
+- [Ch.07 Kimi Slides · Turn 12 responses into a four-slide review](#ch07)
+- [Ch.08 3D Make on the web · Build a folding desk lamp](#ch08)
 
 ### Part 5: Open-Weight Self-Hosting & Hybrid Series Finale
 - Ch.09 Enterprise Self-Hosting with vLLM / SGLang & Vertical Agent SaaS
 - Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy & Official Tracking
+- [Ch.11 Kimi API in practice · Which line in a long brief defines acceptance?](#ch11-kimi-api-in-practice-·-which-line-in-a-long-brief-defines-acceptance)
 
 ---
 
@@ -536,131 +537,203 @@ When exit code `2` triggers, feed only the failed items back to the cached K3.1 
 
 ---
 
-# Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable `.pptx`
+# Ch.07 Kimi Slides · Turn 12 responses into a four-slide review
 
-> **Engineering pain solved**: Teams spend days producing rigorous financial or engineering analysis, then lose an entire evening formatting slides—or get burned by AI deck tools that export flattened uneditable images.
->
-> **What you ship**: A repeatable **Storyline Brief → Kimi Slides Native `.pptx` → Targeted Refinement** workflow plus a zero-dependency Python brief compiler that turns live metrics into board-ready slide specs.
->
-> **Bottom line**: Treat slide decks as a presentation layer compiled from verified JSON—exporting native editable `.pptx` charts and text gives you AI speed without sacrificing final human control.
+Your team can afford one prototype. Design wants a smaller desk lamp base. Engineering wants a looser hinge. At the end of a ten-minute review, the team needs to decide **which change to test first**.
 
----
+Use the fictional survey below to make four slides. Start with slide 2, where a small counting error can change the story. Leave room on slide 3 for the comparison you will make in [Chapter 8](/en/kimi/ch08_3d_make_blender_freecad).
 
-## 7.1 Three-Step Engineered Deck Pipeline
+## 7.1 Check the numbers on slide 2
 
-```mermaid
-flowchart LR
-    Raw["Filings / Papers / Telemetry CSV"] --> Distill["Step 1: Distill structured storyboard (1 action title + data per slide)"]
-    Distill --> Slides["Step 2: Render branded layout & native charts in Kimi Slides"]
-    Slides --> Refine["Step 3: Targeted slide-level edits + export editable .pptx"]
+Each row represents one tester. A 1 records a complaint about the bulky base, stiff hinge or glare. A 0 means the tester did not mention it. Multiple selections were allowed. P12 selected none and still counts toward the sample.
+
+```csv
+id,base,hinge,glare
+P01,1,1,0
+P02,1,0,1
+P03,1,1,0
+P04,1,0,0
+P05,1,1,0
+P06,1,0,1
+P07,1,0,0
+P08,1,0,0
+P09,0,1,0
+P10,0,1,0
+P11,0,0,1
+P12,0,0,0
 ```
 
-1. **Freeze the storyline first**: Enforce one data-backed Action Title per slide (e.g., *"K3.1 Pro prefix caching cut audit cost 78%"* instead of *"Cost Overview"*).
-2. **Rebuild diagrams & charts natively**: Replace blurry PDF screenshots with native PowerPoint charts and clean vector boxes.
-3. **Iterate per slide**: Refine individual dense slides via targeted instructions rather than regenerating the entire deck.
+**Twelve people made 16 selections.** Eight flagged the base, five the hinge and three glare. Use a horizontal bar chart with a count axis starting at zero. A pie chart showing 8 of 16 selections could easily be misread as half the people.
 
----
+Clear P08’s base response. The headline should change from 8 to 7, total selections from 16 to 15, and the sample should stay at 12. Restore the original data before proceeding.
 
-## 7.2 Automated Deck Brief Compiler (`build_deck_brief.py`)
+[Try the chart and download the CSV](https://book.pmer.cn/en/kimi/ch07_kimi_slides_decks#chart)
+
+
+## 7.2 Build a four-slide review from an outline
+
+Open [Kimi Slides](https://www.kimi.com/slides) or select PPT below the prompt box on the homepage. Paste the CSV with the prompt below. If you have a company PPTX, upload it and specify which master and footer to reuse. Otherwise try a flexible layout for this chart-heavy review or a classic template for a text-heavy weekly report.
+
+```text
+Prepare a ten-minute review for product, design and hardware leads.
+Use only the supplied fictional survey. Return a four-slide outline first.
+Give one headline, evidence and a visual per slide. Wait for approval.
+Each row is one tester. The fields mean bulky base, stiff hinge and glare.
+Count unique testers and sum each flag. Include rows with no selections.
+Slide 1 recommends a test. Slide 2 charts counts as horizontal bars.
+Slide 3 compares a smaller base with a looser hinge. Leave space for a prototype.
+Slide 4 lists evidence needed at the next review. Costs and dates are unknown.
+```
+
+Check whether the outline treats frequency alone as proof of priority. The survey does not measure severity, cost or safety. Compare the draft to these suggested slides.
+
+| Slide | Suggested headline | Visual or speaker cue |
+| --- | --- | --- |
+| 1 | Test a smaller base first | Ask for a decision on test order. Reconsider if the stiff hinge prevents normal use. |
+| 2 | 8 of 12 testers found the base bulky | Label the bars 8, 5 and 3. Note that 12 fictional testers could select multiple items. |
+| 3 | Test stability for the base and drift for the hinge | Leave space for two top views on the left. On the right, flag the risk of the lamp head drooping. |
+| 4 | Compare two prototypes before switching | Design supplies dimensions, engineering checks stability, and product asks testers about desk space. |
+
+Once satisfied, ask “Create four 16:9 slides using the template. Keep one headline per slide, make the bar chart editable and leave the image space on slide 3. Present untested benefits as questions.” If the only template is a screenshot, try reconstructing one slide and editing its title and data first.
+
+## 7.3 Revise one slide and check the exported PPTX
+
+Save a first draft. Edit individual elements directly in the online editor. For coordinated changes to a title, chart and footnote, annotate the slide or continue the chat. Try this correction.
+
+```text
+Revise only slide 2. Change P08's base flag from 1 to 0. Keep the tester.
+Use the headline “7 of 12 testers found the base bulky”.
+Update the bars to 7, 5 and 3. Keep the axis at 0–12 and label counts.
+Preserve the sample size and multiple-response note. List the changes.
+Keep wording, layout and footers on slides 1, 3 and 4 unchanged.
+```
+
+1. **Check consistency.** Compare thumbnails with the original. The first bar should span 7/12 of the axis. If the headline and bar disagree, inspect the chart data.
+2. **Test editability.** Open a copy of the exported PPTX in PowerPoint. Select the chart, try Edit Data and change 7 back to 8. The bar should grow. Restore the title separately. If only a picture is selectable, rebuild the chart from the counts. Editable titles alone tell you little about chart data.
+3. **Rehearse on the target machine.** Check line breaks, notes and legends in slideshow mode. Continue with the original 8, 5 and 3 in Chapter 8. Keep a PDF for offline viewing.
+
+## 7.4 Reuse the check for weekly reports
+
+Save the CSV as `lamp.csv` and the script as `build_deck_brief.py`. Run `python3 build_deck_brief.py` in their directory. Paste the resulting `deck_brief.md` into Kimi. Keep the template and replace the data each week.
 
 ```python
-#!/usr/bin/env python3
-import json
+import csv
 from pathlib import Path
 
-def build_deck_brief(metrics: dict, out_md: str) -> None:
-    lines = [f"# {metrics['title']}",
-        f"- Audience: {metrics['audience']}",
-        "- Style: Clean navy executive layout. One data-backed action title and source footnote per slide.",
-        "",]
-    for idx, slide in enumerate(metrics["slides"], start=1):
-        lines.append(f"## Slide {idx}: {slide['action_title']}")
-        lines.append(f"- Layout: {slide['layout']}")
-        for pt in slide["bullets"]:
-            lines.append(f"- Bullet: {pt}")
-        if slide.get("table"):
-            headers = slide["table"]["headers"]
-            lines.append("")
-            lines.append("| " + " | ".join(headers) + " |")
-            lines.append("| " + " | ".join(["---"] * len(headers)) + " |")
-            for row in slide["table"]["rows"]:
-                lines.append("| " + " | ".join(map(str, row)) + " |")
-        lines.append(f"- Source: {slide['source']}")
-        lines.append("")
-    Path(out_md).write_text("\n".join(lines), encoding="utf-8")
+def build_deck_brief(source, output):
+    labels = {"base": "Bulky base", "hinge": "Stiff hinge", "glare": "Glare"}
+    with Path(source).open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    ids = [(row.get("id") or "").strip() for row in rows]
+    if not ids or "" in ids or len(set(ids)) != len(ids):
+        raise ValueError("Each tester needs a unique, nonempty ID")
+    if any(r.get(k) not in ("0", "1") for r in rows for k in labels):
+        raise ValueError("All three flags must be 0 or 1")
+    counts = {k: sum(int(r[k]) for r in rows) for k in labels}
+    lines = [f"Practice survey · {len(ids)} testers, {sum(counts.values())} selections",
+             f"Horizontal bars, count axis from 0 to {len(ids)}."]
+    for key in sorted(counts, key=counts.get, reverse=True):
+        lines.append(f"- {labels[key]} · {counts[key]} testers")
+    Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-if __name__ == "__main__":
-    sample = {
-        "title": "Q4 Engineering Velocity & Multimodal Cost Review",
-        "audience": "Executive & Architecture Committee",
-        "slides": [{
-                "action_title": "K3.1 Pro prefix caching cut long-document audit cost by 78%",
-                "layout": "Left summary card + right comparison bar chart",
-                "bullets": ["86% steady-state prefix cache hit rate", "P95 review time reduced from 42m to 6m"],
-                "table": {
-                    "headers": ["Approach", "Cost / Audit (USD)", "Human Review"],
-                    "rows": [["Legacy RAG", "1.45", "42 min"], ["K3.1 Pro + Cache", "0.32", "6 min"]],
-                },
-                "source": "Internal Billing Telemetry (2026-11-26)",
-            }],
-    }
-    build_deck_brief(sample, "deck_brief.md")
-    print("Generated deck_brief.md")
+build_deck_brief("lamp.csv", "deck_brief.md")
 ```
 
----
+**Try a failure case.** Rename P12 to P11. The script should reject the duplicate. Restore P12, set P08's `base` to 0 and rerun. Compare the counts to the revision in section 7.3. The script processes the file locally.
 
-## 7.3 3-Minute Pre-Send `.pptx` QA Checklist
-
-1. Cross-check every chart figure against source JSON/Excel;
-2. Verify cross-OS font fallback (Windows PowerPoint & macOS Keynote) causes zero text-box overflow;
-3. Strip generic buzzwords and leave concrete numbers;
-4. Keep `.pptx` for internal editing and send verified `.pdf` for external distribution.
+Further reading · [Kimi Slides guide](https://www.kimi.com/en/help/ppt/ppt-overview) · [PMER practice exercise](https://pmer.cn/en/ai/tools/kimi/#ppt)
 
 ---
 
-## 3-Step Quickstart
+# Ch.08 3D Make on the web · Build a folding desk lamp
 
-1. **Compile a real brief**: Run `build_deck_brief.py` (or pipe Ch.05 audit JSON) to produce `deck_brief.md`.
-2. **Generate & refine in Kimi Slides**: Upload `deck_brief.md`, tighten the densest slide by 40%, and export `.pptx`.
-3. **Confirm native editability**: Open in PowerPoint/Keynote/Google Slides and edit one chart data cell directly.
+In [Chapter 7](/en/kimi/ch07_kimi_slides_decks), 8 of 12 testers found the base bulky. A reviewer asks how much desk space a 14 cm base would save over an 18 cm one. Build **one web scene with two options**. Compare footprints from above, then rotate the view to inspect the folding motion.
 
----
+## 8.1 Choose the web option and describe the motion
 
-## Pitfall Recovery Table
+Open [Kimi 3D Make](https://www.kimi.com/make3d) directly or from the sidebar or prompt area on the Kimi website. Pick a creation type based on the next step.
 
-| Failure Mode | Root Cause | Immediate Fix |
-| :--- | :--- | :--- |
-| Slides look like dense walls of text | Raw 30K-word doc fed directly without per-slide word budgets | Distill into a structured storyboard (`<= 60 words / 3 bullets` per slide) before rendering |
-| Titles wrap awkwardly on a client's Windows laptop | Non-standard font triggered wide fallback metrics | Lock master fonts to cross-platform families (Inter / Arial / Noto Sans) or send PDF |
-| Chart numbers disagree with headline text | Headline edited without updating underlying chart table | Generate both headline and chart arrays from one canonical JSON file | ---
+| Option | Use it for | What to check |
+| --- | --- | --- |
+| 3D web | Switching bases, rotating the view and folding the arm | Controls work on desktop and mobile |
+| 3D modeling | Refining the shade or hinge | Specify a format and check dimensions in the target software |
+| 3D printing | Preparing a prototype file | Check units, wall thickness, connections and device compatibility in a slicer |
 
----
+Choose 3D web. If you have a sketch, mark the base center, hinge and lamp head, then attach it with the plus button. Otherwise start with the prompt below. Creation and revisions consume credits. Get the comparison working before refining materials.
 
-# Ch.08 Spatial Coding & 3D Make: Three.js, Headless Blender & Parametric FreeCAD
+```text
+Build an interactive folding lamp for a hardware review. Use a light gray desk
+with a 2 cm grid. Add a navy support, an orange hinge 15 cm above the desk,
+a 14 cm arm and a warm white shade. Use circular bases A (18 cm diameter)
+and B (14 cm). Start with A and an arm angle of 45 degrees from vertical.
+Switching changes only the diameter and area readout. Keep the base centered.
+Preserve the grid, camera and arm angle. Drag to orbit, scroll or pinch to zoom.
+Add a 15–105 degree slider rotating the arm about the hinge, an orthographic
+top view and a reset to A, 45 degrees and the initial view. Put controls below
+the scene on phones.
+```
 
-> **Engineering pain solved**: Text-to-mesh generators output messy, uneditable triangle soups with arbitrary dimensions—useless for precision CAD assemblies or budgeted WebGL scenes—while hand-writing `bpy` or FreeCAD Python scripts takes specialized geometry skills.
->
-> **What you ship**: Three reproducible spatial-coding pipelines powered by **Kimi K3.1 Pro + 3D Make**: WebGL **Three.js**, headless **Blender (`bpy`)** with MoonViT-V2 visual self-review, and a runnable **FreeCAD** parametric turbine rotor generator (`.step` / `.stl`).
->
-> **Bottom line**: Code-generated 3D assets give you exact millimeter tolerances, Git version control, and instant parameter sweeps—turning 3D into an engineering pipeline instead of lottery meshes.
+## 8.2 Try the reference model
 
----
+The Blue Book team built this example so you can check your own Kimi result. Select Top view and switch between A and B. Reset and drag the slider. **Save PNG** captures the current view for the deck.
 
-## 8.1 Choosing the Right 3D Pipeline
 
-| Deliverable | Target Engine & Format | Why Kimi K3.1 Pro / 3D Make Excels |
-| :--- | :--- | :--- |
-| **Interactive web configurator / showcase** | **Three.js / React Three Fiber** (WebGL / GLB) | Generates camera rigs, lighting budgets, and responsive state bindings |
-| **Architectural / environment rendering** | **Headless Blender (`bpy`)** (`.blend` / `.glb` / Cycles PNG) | Procedural terrain, shaders, lighting, and automated multi-angle preview renders |
-| **Mechanical CAD / 3D-printable parts** | **Python + FreeCAD** (`.step` / `.stl` / `.3mf`) | Exact B-Rep solids, watertight boolean unions, and parametric dimension updates | ---
+Reading the PDF? Open the [interactive model](https://book.pmer.cn/en/kimi/ch08_3d_make_blender_freecad#lamp) or draw two concentric circles on graph paper. Each square represents 2 cm. A spans nine squares and B spans seven. Each edge moves inward by one square.
 
-## 8.2 Headless Blender (`bpy`) + MoonViT-V2 Visual Loop
+| Action | Expected result | If it fails |
+| --- | --- | --- |
+| Switch A to B from above | Diameter drops from nine squares to seven. Grid spacing stays fixed. | Check auto-fit and radius versus diameter. |
+| Set 75° and switch bases | The slider stays at 75° and the hinge stays put. | Check whether switching rebuilds the entire scene. |
+| Sweep from 15° to 105° in side view | The head traces an arc around the fixed hinge. | Check for a pivot at the arm midpoint. |
+| Zoom on a phone, move the slider and reset | Moving the slider leaves the camera still. Reset restores A at 45°. | Check for shared touch handlers on the canvas and slider. |
 
-Inspired by official K3.1 Pro procedural environment showcases, generate a headless `bpy` script, render a fast Cycles preview (`blender --background --python ...`), and feed `preview_render.png` back into Kimi Code so MoonViT-V2 flags floating meshes, clipping, or blown highlights:
+## 8.3 Fix one fault and return to the deck
+
+If the bases look identical in the screenshots, count the grid squares. If both span nine squares, inspect the size parameter. If they span nine and seven but look equally wide, check the camera and image cropping. Ask for a targeted correction.
+
+```text
+Fix only the jump when switching bases. Keep the arm angle, palette and controls.
+Use a single orthographic camera, a fixed viewport and a fixed grid.
+Update the base without recentering or fitting the view to the model.
+From above, A must span nine squares and B seven. Keep the same center
+and pixel width per square in both states.
+```
+
+Measure only the circular footprint. The radii are 9 cm and 7 cm. Check the displayed values independently in Python.
+
+```python
+from math import pi
+a, b = (pi * (d / 2) ** 2 for d in (18, 14))
+print(f"A {a:.1f} cm² | B {b:.1f} cm²")
+print(f"{a-b:.1f} cm² | {(1-b/a):.1%}")
+```
+
+Expect 254.5 and 153.9 cm². The difference is about 100.5 cm², a **39.5% reduction**. Compute the difference before rounding. Subtracting the displayed values gives 100.6 instead.
+
+1. Reset and select Top view. Save A and B at equal widths. Keep the same margins around the images.
+2. Attach both images to the Chapter 7 deck. Ask “Replace only the left image area on slide 3. Label A as 18 cm in diameter and B as 14 cm. Keep the hinge risk on the right and leave all other slides intact.”
+3. Caption the pair “Base B occupies about 39.5% less area. Stability still needs a physical test.” The percentage refers to the base alone. It says nothing about the fraction of the whole desk saved or how easily the lamp tips. Keep the images for an offline demo.
+
+## 8.4 Check the pivot and offline models
+
+If you have Three.js source code, locate the hinge node. Only the arm and head should rotate with it. With Y up and an initially vertical arm, the pivot sits at (0, 15, 0) and the head starts at (0, 14, 0) relative to it. Rotation about Z must keep the head 14 cm from the hinge. Run this check independently in Node.js.
+
+```js
+for (const degrees of [15, 45, 75, 105]) {
+  const theta = degrees * Math.PI / 180
+  const x = 14 * Math.sin(theta)
+  const y = 15 + 14 * Math.cos(theta)
+  console.log(degrees, x.toFixed(2), y.toFixed(2), Math.hypot(x, y - 15).toFixed(2))
+}
+```
+
+### Render previews in Blender
+
+This separate terrain exercise checks your local rendering setup. Save it as `blender_scene_check.py` and run `blender --background --python blender_scene_check.py` in an empty directory. Once you have `preview_render.png`, substitute your own scene. Keep camera and resolution fixed across variants.
 
 ```python
 # Run: blender --background --python blender_scene_check.py
+from pathlib import Path
 import bpy
 import math
 
@@ -689,22 +762,19 @@ scene.render.engine = "CYCLES"
 scene.cycles.samples = 24
 scene.render.resolution_x = 960
 scene.render.resolution_y = 540
-scene.render.filepath = "//preview_render.png"
+scene.render.filepath = str(Path.cwd() / "preview_render.png")
 bpy.ops.render.render(write_still=True)
 ```
 
----
+### Check parameters in FreeCAD
 
-## 8.3 Parametric FreeCAD Turbine Rotor (`freecad_turbine_blade.py`)
-
-For 3D-printable and CNC-ready parts, B-Rep solids eliminate non-manifold mesh holes. The companion script [examples/kimi-k3-kit/scripts/freecad_turbine_blade.py](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) validates blade chord and minimum wall thickness (`>= 1.6mm`) in plain Python before exporting watertight `.step` or `.stl` via `freecadcmd`:
+For a second exercise, use the [companion rotor script](https://github.com/aipmer/kimi-blue-book/blob/main/examples/kimi-k3-kit/scripts/freecad_turbine_blade.py) from the root of the example repository. Run the parameter check with standard Python. Twelve blades should be 30° apart. Changing the count to 16 should give 22.5°.
 
 ```bash
-# 1. Pure-Python parametric geometry pre-check
 python3 examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --dry-run --blades 12 --hub-radius 28 --outer-radius 85 --pitch-deg 28
 
-# 2. Headless FreeCAD STEP & 3D-printable STL export
+# Both exports require FreeCAD
 freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.step
 
@@ -712,23 +782,9 @@ freecadcmd examples/kimi-k3-kit/scripts/freecad_turbine_blade.py \
   --blades 12 --hub-radius 28 --outer-radius 85 --out turbine_rotor.stl
 ```
 
----
+The `--dry-run` option only computes parameters. Export STEP or STL in an environment with the FreeCAD Python modules. Check solid closure, thickness and assembly clearance separately before slicing.
 
-## 3-Step Quickstart
-
-1. **Validate parametric math**: Run `freecad_turbine_blade.py --dry-run` with `--blades 16 --outer-radius 100` to verify automatic chord/spacing recalculation.
-2. **Prototype visually in 3D Make**: Block out proportions from a sketch or prompt in Kimi 3D Make, then port into versioned scripts.
-3. **Close the render-audit loop**: Render front and isometric views headlessly and have MoonViT-V2 inspect intersections and base-plane contact.
-
----
-
-## Pitfall Recovery Table
-
-| Failure Mode | Root Cause | Immediate Fix |
-| :--- | :--- | :--- |
-| Slicer rejects `.stl` with non-manifold edges | Parts touch face-to-face without solid boolean union | Overlap blades into hub by `1–2mm` and call `rotor.fuse(blade)` before exporting |
-| `bpy` script fails with `AttributeError` in Blender 4.x | Deprecated Blender 3.x Principled BSDF socket names | Pin your exact `blender --version` in prompts and test via `--background` immediately |
-| Mobile browser freezes on Three.js product page | Uncompressed 500K-triangle mesh loaded in root bundle | Decimate/compress with `gltf-transform` (`< 50K` tris, Draco/KTX2) and lazy-load via dynamic `import()` | ---
+Further reading · [Official 3D Make guide](https://www.kimi.com/en/help/3d-make/3d-make-overview) · [PMER web prototype exercise](https://pmer.cn/en/ai/tools/kimi/#make3d)
 
 ---
 
@@ -888,5 +944,90 @@ flowchart LR
 | Production breaks months later from retired model IDs | Model slugs hardcoded across application files | Centralize model routing in config/env variables and audit vendor deprecation schedules monthly |
 
 ---
+
+---
+
+# Ch.11 Kimi API in practice · Which line in a long brief defines acceptance?
+
+> **Problem**　A brief promises a same-day export. Its appendix says ten minutes. Which line should an engineer turn into a test?
+> **Output**　Extract every export deadline and verify each quotation against its source.
+> **Run mode**　Offline by default with the Python standard library. Live calls consume API credits.
+
+## 11.1 When to use the API
+
+Use Kimi Code CLI to inspect a repository interactively. For a pipeline that reviews many specifications, use Chat Completions. This example pairs a China-region key with `api.moonshot.cn`. Track membership, CLI allowances and API charges separately.
+
+## 11.2 Choose a model with a test set
+
+Start with K3.2 Flash for candidate passages. Evaluate K3.1 Pro on the same labeled conflicts if the task requires reasoning across sections. Measure missed deadlines. A large context window alone cannot guarantee accurate citations.
+
+## 11.3 Set up project credentials
+
+Skip this step offline. Use the [official guide](https://platform.kimi.com/docs/get-api-key) to provision a test project key and check model access. Run this in a local terminal. Keep the key out of web pages, screenshots and source control.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade openai
+export MOONSHOT_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("API key: "))')"
+```
+
+## 11.4 Bound the first request
+
+Save the script in section 7 as `kimi_check.py`. Run `python3 kimi_check.py` with the fixture first. Use `python3 kimi_check.py --live` only when ready to call `kimi-k3.2-flash`. Check project credentials on auth errors, model access on availability errors, and rate limits and balance on HTTP 429.
+
+## 11.5 Number the original lines
+
+Keep revision IDs and line numbers, then ask for only the line numbers and exact quotes. The script builds 1,002 lines with the requirements far apart. Start this extraction trial with `reasoning_effort="low"`.
+
+## 11.6 Estimate cost from usage
+
+Using [standard rates](https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart) checked on 2026-12-29, input / output per million tokens cost CNY 2 / 8. For 10,000 input and 1,000 output tokens across the task, budget **CNY 0.028**. Multiply the input rate by 0.01 and the output rate by 0.001, then add them. This illustration excludes cache effects, extra tools and tier adjustments. Sum usage across all calls and reconcile with billing.
+
+## 11.7 Which line in a long brief defines acceptance?
+
+```python
+import json
+import os
+import sys
+
+live = sys.argv[1:] == ["--live"]
+if live:
+    key = os.environ["MOONSHOT_API_KEY"]
+model = "kimi-k3.2-flash"
+lines = ["Export deadline: same day."] + ["Layout unchanged."] * 1000
+lines.append("Export deadline: 10 minutes.")
+doc = "\n".join(f"{n}: {s}" for n, s in enumerate(lines, 1))
+prompt = ("Find all export deadlines. Output only JSON mapping "
+          "line numbers as strings to exact text without the number.\n" + doc)
+fake = '{"1":"Export deadline: same day.","1002":"Export deadline: 10 minutes."}'
+if live:
+    from openai import OpenAI
+    client = OpenAI(api_key=key, base_url="https://api.moonshot.cn/v1",
+                    timeout=120, max_retries=0)
+    reply = client.chat.completions.create(
+        model=model, reasoning_effort="low",
+        messages=[{"role": "user", "content": prompt}])
+    print(reply.usage)
+    raw = reply.choices[0].message.content
+else:
+    raw = fake
+quotes = json.loads(raw)
+expected = {str(i): s for i, s in enumerate(lines, 1)
+            if s.startswith("Export deadline:")}
+if quotes != expected:
+    raise ValueError("Missing or altered citation")
+print(quotes)
+```
+
+Expect lines 1 and 1002. Change 10 to 15 in the simulated answer to see it fail. If a passage is missing, process sections separately and deduplicate by original line number. Ask the owner which requirement prevails.
+
+After testing, run `unset MOONSHOT_API_KEY` and `deactivate`.
+
+## 11.8 Updates and migration
+
+K3.2 Flash arrived in December 2026. For K2 workloads check the [retirement notice](https://platform.kimi.com/docs/pricing/chat), then compare exact citations and input usage on the same document. Check cache writes and hits for repeated queries.
+
+[Official release notes](https://platform.kimi.com/docs/changelog) · [PMER Kimi API updates](https://pmer.cn/en/ai/tools/kimi/#platform)
 
 ---

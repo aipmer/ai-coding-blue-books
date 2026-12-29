@@ -1,6 +1,6 @@
 # AI Coding Blue Books Series (book.pmer.cn)
 
-> Independent bilingual (Chinese & English) engineering handbooks for AI coding agents by Hunk Wu (aipmer / pmer.cn). Updated December 20, 2026. All 4 books live: OpenAI Codex (v1.5.0), Claude Code (v1.0.0), Google Antigravity / Gemini 4 (v1.0.0), and Kimi Code / K3.1 Pro (v1.0.0).
+> Independent bilingual (Chinese & English) engineering handbooks for AI coding agents by Hunk Wu (aipmer / pmer.cn). Updated December 29, 2026. All 4 books live: OpenAI Codex (v1.5.0), Claude Code (v1.0.0), Google Antigravity / Gemini 4 (v1.0.0), and Kimi Code / K3.1 Pro (v1.0.0).
 
 ## Core Hubs & Tools
 
@@ -13,7 +13,7 @@
 - [Multi-Agent Rules Generator (中文)](https://book.pmer.cn/generator): Interactive generator exporting AGENTS.md (Codex), CLAUDE.md + Hooks (Claude Code), .agents/rules (Gemini Antigravity), and config.toml (Kimi Code).
 - [Multi-Agent Rules Generator (English)](https://book.pmer.cn/en/generator): English interactive multi-agent rules generator.
 
-## Codex Blue Book (v1.5.0 · Updated 2026-12-20)
+## Codex Blue Book (v1.5.0 · Updated 2026-12-29)
 
 - [Codex Book Hub (中文)](https://book.pmer.cn/codex/) | [English](https://book.pmer.cn/en/codex/)
 - [Ch.01 AI-Native Mindset (中文)](https://book.pmer.cn/chapters/ch01_mindset) | [English](https://book.pmer.cn/en/ch01_mindset)
@@ -29,8 +29,9 @@
 - [Ch.11 Expo SDK 57 Cross-Platform App (中文)](https://book.pmer.cn/chapters/ch11_expo_mobile) | [English](https://book.pmer.cn/en/ch11_expo_mobile)
 - [Ch.12 One-Person SaaS Growth Flywheel (中文)](https://book.pmer.cn/chapters/ch12_commercialization) | [English](https://book.pmer.cn/en/ch12_commercialization)
 - [Ch.13 2026 Codex Battle Map: GPT-6.3 Astra, Terra & CLI 0.179 (中文)](https://book.pmer.cn/chapters/ch13_2026_frontier) | [English](https://book.pmer.cn/en/ch13_2026_frontier)
+- [Ch.14 OpenAI API in practice (中文)](https://book.pmer.cn/chapters/ch14_open_platform) | [English](https://book.pmer.cn/en/ch14_open_platform)
 
-## Claude Practical Blue Book (v1.0.0 · Updated 2026-12-20)
+## Claude Practical Blue Book (v1.0.0 · Updated 2026-12-29)
 
 - [Claude Book Hub (中文)](https://book.pmer.cn/claude/) | [English](https://book.pmer.cn/en/claude/)
 - [Ch.01 Programmable Engineering & Claude 5.5 (中文)](https://book.pmer.cn/claude/ch01_programmable_platform) | [English](https://book.pmer.cn/en/claude/ch01_programmable_platform)
@@ -43,8 +44,9 @@
 - [Ch.08 /ship, PR Steward & Team Governance (中文)](https://book.pmer.cn/claude/ch08_ship_pr_steward) | [English](https://book.pmer.cn/en/claude/ch08_ship_pr_steward)
 - [Ch.09 Commercial ToB SaaS: Prompt-Cached Auditing & Agent SDK (中文)](https://book.pmer.cn/claude/ch09_enterprise_saas) | [English](https://book.pmer.cn/en/claude/ch09_enterprise_saas)
 - [Ch.10 2026 Frontier & Honest Critique: Claude Cowork & Async Memory (中文)](https://book.pmer.cn/claude/ch10_frontier_cowork_critique) | [English](https://book.pmer.cn/en/claude/ch10_frontier_cowork_critique)
+- [Ch.11 Claude API in practice (中文)](https://book.pmer.cn/claude/ch11_open_platform) | [English](https://book.pmer.cn/en/claude/ch11_open_platform)
 
-## Gemini Practical Blue Book (v1.0.0 · Updated 2026-12-20)
+## Gemini Practical Blue Book (v1.0.0 · Updated 2026-12-29)
 
 - [Gemini Book Hub (中文)](https://book.pmer.cn/gemini/) | [English](https://book.pmer.cn/en/gemini/)
 - [Ch.01 Google Antigravity & Gemini 4 Model Matrix (中文)](https://book.pmer.cn/gemini/ch01_antigravity_gemini4) | [English](https://book.pmer.cn/en/gemini/ch01_antigravity_gemini4)
@@ -57,8 +59,9 @@
 - [Ch.08 Browser Visual QA, Chrome MV3 & Firebase / Cloud Run (中文)](https://book.pmer.cn/gemini/ch08_browser_qa_cross_platform) | [English](https://book.pmer.cn/en/gemini/ch08_browser_qa_cross_platform)
 - [Ch.09 Commercial Multimodal SaaS & Credit Metering (中文)](https://book.pmer.cn/gemini/ch09_multimodal_commercial_saas) | [English](https://book.pmer.cn/en/gemini/ch09_multimodal_commercial_saas)
 - [Ch.10 2026 Frontier Watch: Quota Economics & Web 3D (中文)](https://book.pmer.cn/gemini/ch10_frontier_quota_spatial) | [English](https://book.pmer.cn/en/gemini/ch10_frontier_quota_spatial)
+- [Ch.11 Gemini API in practice (中文)](https://book.pmer.cn/gemini/ch11_open_platform) | [English](https://book.pmer.cn/en/gemini/ch11_open_platform)
 
-## Kimi Practical Blue Book (v1.0.0 · Updated 2026-12-20)
+## Kimi Practical Blue Book (v1.0.0 · Updated 2026-12-29)
 
 - [Kimi Book Hub (中文)](https://book.pmer.cn/kimi/) | [English](https://book.pmer.cn/en/kimi/)
 - [Ch.01 Kimi K3.1 Pro Open Weights & Kimi Code CLI (中文)](https://book.pmer.cn/kimi/ch01_k31_architecture_cli) | [English](https://book.pmer.cn/en/kimi/ch01_k31_architecture_cli)
@@ -67,10 +70,11 @@
 - [Ch.04 MoonViT-V2 Video-to-Fix & Figma MCP Fidelity (中文)](https://book.pmer.cn/kimi/ch04_moonvit_video_figma) | [English](https://book.pmer.cn/en/kimi/ch04_moonvit_video_figma)
 - [Ch.05 Financial 1M-Context Audits & Formula Spreadsheets (中文)](https://book.pmer.cn/kimi/ch05_finance_audit_modeling) | [English](https://book.pmer.cn/en/kimi/ch05_finance_audit_modeling)
 - [Ch.06 Legal & Biomedical Zero-Hallucination Citation Gates (中文)](https://book.pmer.cn/kimi/ch06_legal_medical_citations) | [English](https://book.pmer.cn/en/kimi/ch06_legal_medical_citations)
-- [Ch.07 Kimi Slides: Structured Data to Editable .pptx (中文)](https://book.pmer.cn/kimi/ch07_kimi_slides_decks) | [English](https://book.pmer.cn/en/kimi/ch07_kimi_slides_decks)
-- [Ch.08 Spatial Coding & 3D Make: Three.js, Blender & FreeCAD (中文)](https://book.pmer.cn/kimi/ch08_3d_make_blender_freecad) | [English](https://book.pmer.cn/en/kimi/ch08_3d_make_blender_freecad)
+- [Ch.07 Kimi Slides · Turn 12 responses into a four-slide review (中文)](https://book.pmer.cn/kimi/ch07_kimi_slides_decks) | [English](https://book.pmer.cn/en/kimi/ch07_kimi_slides_decks)
+- [Ch.08 3D Make on the web · Build a folding desk lamp (中文)](https://book.pmer.cn/kimi/ch08_3d_make_blender_freecad) | [English](https://book.pmer.cn/en/kimi/ch08_3d_make_blender_freecad)
 - [Ch.09 vLLM / SGLang Enterprise Self-Hosting & Vertical SaaS (中文)](https://book.pmer.cn/kimi/ch09_vllm_self_hosting_saas) | [English](https://book.pmer.cn/en/kimi/ch09_vllm_self_hosting_saas)
 - [Ch.10 Four-Agent Hybrid Strategy & Official Tracking (中文)](https://book.pmer.cn/kimi/ch10_four_agent_hybrid_frontier) | [English](https://book.pmer.cn/en/kimi/ch10_four_agent_hybrid_frontier)
+- [Ch.11 Kimi API in practice (中文)](https://book.pmer.cn/kimi/ch11_open_platform) | [English](https://book.pmer.cn/en/kimi/ch11_open_platform)
 
 ## Full-Text Markdown Corpora & PDF Downloads
 

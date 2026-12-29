@@ -5,7 +5,7 @@ Source: https://book.pmer.cn/codex/
 
 # Codex Practical Blue Book: From Beginner to Architect
 
-**v1.5.0 · Updated December 20, 2026**
+**v1.5.0 · Updated December 29, 2026**
 
 ![Codex Practical Blue Book](./images/cover_en.jpg)
 
@@ -38,6 +38,7 @@ Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))
 
 ### Part 5: Frontier Watch & Version Migration
 - [Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul](#ch13-frontier-watch-the-2026-codex-ecosystem-overhaul)
+- [Ch.14 OpenAI API in practice · Turn test failures into verifiable reports](#ch14-openai-api-in-practice-·-turn-test-failures-into-verifiable-reports)
 
 ---
 
@@ -2335,12 +2336,99 @@ For concise updates and setup reminders, visit the [PMER Codex tool channel (Chi
 
 ---
 
+# Ch.14 OpenAI API in practice · Turn test failures into verifiable reports
+
+> **Problem**　A CI job emits 30 warnings and one failure. The next engineer has to find the assertion all over again.
+> **Output**　Use the Responses API to extract fixed fields and check them against the log before filing a ticket.
+> **Run mode**　Offline by default with the Python standard library. Live calls consume API credits.
+
+## 14.1 When to use the API
+
+A developer can ask follow-up questions in Codex. A CI job needs its own project credentials and API budget. Remove credentials and user data locally and send only the failing excerpt.
+
+## 14.2 Choose a model with a test set
+
+GPT-6.3 Astra handles one step in a debugging workflow here. Parse stable JSON logs directly. For mixed formats, compare field accuracy and cost per report on labeled failures before choosing a model.
+
+## 14.3 Set up project credentials
+
+Skip this step offline. Use the [official guide](https://developers.openai.com/api/docs/quickstart) to provision a test project key and check model access. Run this in a local terminal. Keep the key out of web pages, screenshots and source control.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade openai
+export OPENAI_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("API key: "))')"
+```
+
+## 14.4 Bound the first request
+
+Save the script in section 7 as `codex_check.py`. Run `python3 codex_check.py` with the fixture first. Use `python3 codex_check.py --live` only when ready to call `gpt-6.3-astra`. Check project credentials on auth errors, model access on availability errors, and rate limits and balance on HTTP 429.
+
+## 14.5 Keep the assertion as evidence
+
+[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) constrains keys and types. Check status before reading `output_text`. A valid object can still reverse actual and expected values, so compare it with the assertion.
+
+## 14.6 Estimate cost from usage
+
+Using [standard rates](https://developers.openai.com/api/docs/models/gpt-6.3-astra) checked on 2026-12-29, input / output per million tokens cost USD 8 / 40. For 10,000 input and 1,000 output tokens across the task, budget **USD 0.120**. Multiply the input rate by 0.01 and the output rate by 0.001, then add them. This illustration excludes cache effects, extra tools and tier adjustments. Sum usage across all calls and reconcile with billing.
+
+## 14.7 Turn test failures into verifiable reports
+
+```python
+import json
+import os
+import sys
+
+live = sys.argv[1:] == ["--live"]
+if live:
+    key = os.environ["OPENAI_API_KEY"]
+model = "gpt-6.3-astra"
+log = "WARN slow setup\nFAIL test_tax expected 12 got 10"
+schema = {
+    "type": "object", "additionalProperties": False,
+    "properties": {"test": {"type": "string"},
+                   "expected": {"type": "integer"},
+                   "actual": {"type": "integer"}},
+    "required": ["test", "expected", "actual"]
+}
+raw = '{"test":"test_tax","expected":12,"actual":10}'
+if live:
+    from openai import OpenAI
+    client = OpenAI(api_key=key, timeout=90, max_retries=0)
+    reply = client.responses.create(
+        model=model, store=False, input="Extract the failure:\n" + log,
+        text={"format": {"type": "json_schema", "name": "failure",
+                         "strict": True, "schema": schema}})
+    if reply.status != "completed" or not reply.output_text:
+        raise ValueError("No complete report")
+    print(reply.usage)
+    raw = reply.output_text
+report = json.loads(raw)
+line = "FAIL {test} expected {expected} got {actual}".format(**report)
+if line not in log.splitlines():
+    raise ValueError("Report contradicts assertion")
+print(report)
+```
+
+Expect `test_tax`, expected 12 and actual 10. Swap the two numbers in the fixture to trigger an error. Route refusals, truncation and mismatches to a reviewer with the sanitized excerpt. Do not infer a root cause from the assertion.
+
+After testing, run `unset OPENAI_API_KEY` and `deactivate`.
+
+## 14.8 Updates and migration
+
+GPT-6.3 Astra became available in Responses on December 11, 2026. Check the [deprecations list](https://developers.openai.com/api/docs/deprecations). Keep the previous baseline and replay empty logs, parallel failures and reversed assertions before switching.
+
+[Official release notes](https://developers.openai.com/api/docs/changelog) · [PMER Codex API updates](https://pmer.cn/en/ai/tools/codex/#platform)
+
+---
+
 
 ## Chinese Edition
 
 # 《Codex 蓝皮书：从入门到架构大师》
 
-**v1.5.0 · 资料更新于 2026 年 12 月 20 日**
+**v1.5.0 · 资料更新于 2026 年 12 月 29 日**
 
 ![Codex 实战蓝皮书](./images/cover.jpg)
 
@@ -2373,6 +2461,7 @@ For concise updates and setup reminders, visit the [PMER Codex tool channel (Chi
 
 ### 第五部分：前沿瞭望与版本迁移
 - [Ch.13 前沿瞭望：2026 Codex 生态全景升级](#ch13-前沿瞭望2026-codex-生态全景升级)
+- [Ch.14 OpenAI API 开放平台实战 · 把失败日志变成可核对的报告](#ch14-openai-api-开放平台实战-·-把失败日志变成可核对的报告)
 
 ---
 
@@ -4690,5 +4779,92 @@ codex plugin list
 ## 关联工具频道
 
 查看 [PMER Codex 工具频道的版本演进](https://pmer.cn/ai-tools/codex/#updates)，快速了解近期变化与上手提醒；本章提供详细配置。本书资料核对至 2026 年 12 月 20 日。
+
+---
+
+# Ch.14 OpenAI API 开放平台实战 · 把失败日志变成可核对的报告
+
+> **工程麻烦**　CI 显示 30 条告警和 1 个失败。把整段日志贴进工单，接手的人还要重新找出断言。
+> **实战产出**　让 Responses API 输出固定字段，写入工单前用原始日志复核。
+> **运行方式**　默认离线，只用 Python 标准库。真实请求另行开启，会消耗 API 额度。
+
+## 14.1 什么时候需要开放平台
+
+在 Codex 中排障时，开发者可以追问上下文。CI 中的脚本要靠项目凭据独立调用 API，不能假设它继承桌面登录或订阅额度。先从测试输出中去掉凭据和用户数据，只送失败片段。
+
+## 14.2 用一组样本选模型
+
+这里用 GPT-6.3 Astra 演示复杂排错中的一个步骤。若日志本身有稳定的 JSON 格式，直接读取字段即可。对格式混杂的日志，先用一组已知结果比较候选模型的字段准确率和单次费用。
+
+## 14.3 准备独立的项目凭据
+
+离线练习跳过这一步。需要联调时，按[官方接入文档](https://developers.openai.com/api/docs/quickstart)为测试项目创建密钥并查看可用模型。在本地终端执行以下命令，密钥只进入当前会话。不要把密钥放进网页、截图或代码库。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade openai
+export OPENAI_API_KEY="$(python3 -c 'import getpass; print(getpass.getpass("API key: "))')"
+```
+
+## 14.4 首次请求先限定范围
+
+先保存第 7 节的脚本为 `codex_check.py`。运行 `python3 codex_check.py` 检查固定回答，再决定是否运行 `python3 codex_check.py --live`。联调使用 `gpt-6.3-astra`。认证失败时核对密钥和项目权限，模型不可用时核对账号开放范围，遇到 429 先检查速率与余额。
+
+## 14.5 让报告保留断言证据
+
+[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)限定键名和类型。先检查状态，再读 `output_text`。模型可能给出符合格式却交换了实际值和预期值的答案，必须对照断言。
+
+## 14.6 按实际用量估算成本
+
+按 2026-12-29 核对的[标准价格](https://developers.openai.com/api/docs/models/gpt-6.3-astra)，每百万输入 / 输出 token 分别为 USD 8 / 40。假设整个任务共用 10,000 输入和 1,000 输出，费用约为 **USD 0.120**。计算式为输入单价 × 0.01 + 输出单价 × 0.001。这是算例，未计缓存、额外工具或分层差价。联调时把每次返回的用量相加，对照账单。
+
+## 14.7 把失败日志变成可核对的报告
+
+```python
+import json
+import os
+import sys
+
+live = sys.argv[1:] == ["--live"]
+if live:
+    key = os.environ["OPENAI_API_KEY"]
+model = "gpt-6.3-astra"
+log = "WARN slow setup\nFAIL test_tax expected 12 got 10"
+schema = {
+    "type": "object", "additionalProperties": False,
+    "properties": {"test": {"type": "string"},
+                   "expected": {"type": "integer"},
+                   "actual": {"type": "integer"}},
+    "required": ["test", "expected", "actual"]
+}
+raw = '{"test":"test_tax","expected":12,"actual":10}'
+if live:
+    from openai import OpenAI
+    client = OpenAI(api_key=key, timeout=90, max_retries=0)
+    reply = client.responses.create(
+        model=model, store=False, input="Extract the failure:\n" + log,
+        text={"format": {"type": "json_schema", "name": "failure",
+                         "strict": True, "schema": schema}})
+    if reply.status != "completed" or not reply.output_text:
+        raise ValueError("No complete report")
+    print(reply.usage)
+    raw = reply.output_text
+report = json.loads(raw)
+line = "FAIL {test} expected {expected} got {actual}".format(**report)
+if line not in log.splitlines():
+    raise ValueError("Report contradicts assertion")
+print(report)
+```
+
+期望报告包含 `test_tax`、预期值 12 和实际值 10。交换模拟数据中的两个数字，应触发错误。拒答、截断或字段不符时，保留脱敏片段交给人检查，避免把模型猜测写成根因。
+
+联调结束执行 `unset OPENAI_API_KEY`，退出虚拟环境用 `deactivate`。
+
+## 14.8 更新与迁移检查
+
+2026 年 12 月 11 日，GPT-6.3 Astra 开放 Responses API 调用。迁移时对照[弃用清单](https://developers.openai.com/api/docs/deprecations)，保留旧版基准，复跑空日志、并行失败和断言交换三组样本后再切换。
+
+[官方更新记录](https://developers.openai.com/api/docs/changelog) · [PMER Codex 开放平台动态](https://pmer.cn/ai/tools/codex/#platform)
 
 ---

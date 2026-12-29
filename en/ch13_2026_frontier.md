@@ -4,7 +4,7 @@ description: "Verified December 20, 2026: GPT-6.3 Astra / GPT-6.2 Sol and GPT-6.
 lastUpdated: 2026-12-20
 ---
 
-[Index](/en/) | [Prev (Ch.12)](./ch12_commercialization.md) | [中文版](../chapters/ch13_2026_frontier.md)
+[Index](/en/) | [Prev (Ch.12)](./ch12_commercialization.md) | [中文版](../chapters/ch13_2026_frontier.md) | [Next (Ch.14)](./ch14_open_platform.md)
 
 # Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul
 

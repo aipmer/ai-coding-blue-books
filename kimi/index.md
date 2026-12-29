@@ -1,7 +1,7 @@
 ---
 title: "Kimi 实战蓝皮书：月之暗面 K3.1 Pro 与 Kimi Code 工程指南"
-description: "介绍月之暗面（Moonshot AI）与 Kimi K3.1 Pro 开源基座、Kimi Code（CLI/Web/ACP）、金融法律医药长文档、Kimi Slides 与 3D Make，提供 10 章双语目录与 PDF 下载。"
-lastUpdated: 2026-12-20
+description: "介绍月之暗面（Moonshot AI）与 Kimi K3.1 Pro 开源基座、Kimi Code（CLI/Web/ACP）、金融法律医药长文档、Kimi Slides 与 3D Make，提供 11 章双语目录与 PDF 下载。"
+lastUpdated: 2026-12-29
 ---
 
 # 《Kimi 实战蓝皮书：K3.1 多智能体协作、垂直行业与 PPT/3D 指南》
@@ -21,7 +21,7 @@ lastUpdated: 2026-12-20
 
 ---
 
-## 全书 10 章导航
+## 全书 11 章导航
 
 ### 第一部分：K3.1 基座全景与 Kimi Code 三态指挥舱
 - [Ch.01 3 万亿参数开源新纪元：Kimi K3 / K3.1 Pro 架构与选型心智](/kimi/ch01_k31_architecture_cli)
@@ -35,10 +35,11 @@ lastUpdated: 2026-12-20
 - [Ch.05 金融投研与量化工程实战：百万 Token 财报审计与自动建模](/kimi/ch05_finance_audit_modeling)
 - [Ch.06 法律合规与生物医药实战：超长文献交叉推理与零幻觉引用校验](/kimi/ch06_legal_medical_citations)
 
-### 第四部分：Kimi Slides 与 3D Make 空间编码跃迁
-- [Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流](/kimi/ch07_kimi_slides_decks)
-- [Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配](/kimi/ch08_3d_make_blender_freecad)
+### 第四部分 · Kimi PPT 与网页版 3D Make
+- [Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿](/kimi/ch07_kimi_slides_decks)
+- [Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯](/kimi/ch08_3d_make_blender_freecad)
 
 ### 第五部分：开源私有化与全球商业闭环
 - [Ch.09 政企合规与商业化落地：vLLM / SGLang 私有化部署与垂直 Agent 产品化](/kimi/ch09_vllm_self_hosting_saas)
 - [Ch.10 2026 前沿瞭望：四模型混合军团协同策略与官方情报追踪](/kimi/ch10_four_agent_hybrid_frontier)
+- [Ch.11 Kimi API 开放平台实战 · 长文档里，哪一句才是验收标准？](/kimi/ch11_open_platform)

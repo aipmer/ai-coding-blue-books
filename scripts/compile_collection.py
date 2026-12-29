@@ -26,7 +26,8 @@ chapter_files = ["ch01_mindset.md",
     "ch10_saas_mvp.md",
     "ch11_expo_mobile.md",
     "ch12_commercialization.md",
-    "ch13_2026_frontier.md"]
+    "ch13_2026_frontier.md",
+    "ch14_open_platform.md"]
 
 toc_zh = """
 ## 目录 (Table of Contents)
@@ -53,6 +54,7 @@ toc_zh = """
 
 ### 第五部分：前沿瞭望与版本迁移
 - [Ch.13 前沿瞭望：2026 Codex 生态全景升级](#ch13-前沿瞭望2026-codex-生态全景升级)
+- [Ch.14 OpenAI API 开放平台实战 · 把失败日志变成可核对的报告](#ch14-openai-api-开放平台实战-·-把失败日志变成可核对的报告)
 """
 
 toc_en = """
@@ -80,6 +82,7 @@ toc_en = """
 
 ### Part 5: Frontier Watch & Version Migration
 - [Ch.13 Frontier Watch: The 2026 Codex Ecosystem Overhaul](#ch13-frontier-watch-the-2026-codex-ecosystem-overhaul)
+- [Ch.14 OpenAI API in practice · Turn test failures into verifiable reports](#ch14-openai-api-in-practice-·-turn-test-failures-into-verifiable-reports)
 """
 
 
@@ -92,7 +95,8 @@ claude_chapter_files = ["ch01_programmable_platform.md",
     "ch07_subagents_refactoring.md",
     "ch08_ship_pr_steward.md",
     "ch09_enterprise_saas.md",
-    "ch10_frontier_cowork_critique.md"]
+    "ch10_frontier_cowork_critique.md",
+    "ch11_open_platform.md"]
 
 claude_toc_zh = """
 ## 目录 (Table of Contents)
@@ -116,6 +120,7 @@ claude_toc_zh = """
 
 ### 第五部分：产品审视与前沿路线图
 - Ch.10 2026 前沿瞭望与产品冷思考：Claude Cowork 锐评与异步记忆演进
+- [Ch.11 Claude API 开放平台实战 · 让模型读取本地测试结果](#ch11-claude-api-开放平台实战-·-让模型读取本地测试结果)
 """
 
 claude_toc_en = """
@@ -140,6 +145,7 @@ claude_toc_en = """
 
 ### Part 5: Critical Product Review & Frontier Watch
 - Ch.10 2026 Frontier & Honest Critique: Claude Cowork & Async Memory
+- [Ch.11 Claude API in practice · Let Claude query a local test result](#ch11-claude-api-in-practice-·-let-claude-query-a-local-test-result)
 """
 
 
@@ -152,7 +158,8 @@ gemini_chapter_files = ["ch01_antigravity_gemini4.md",
     "ch07_swarm_alpine_peak.md",
     "ch08_browser_qa_cross_platform.md",
     "ch09_multimodal_commercial_saas.md",
-    "ch10_frontier_quota_spatial.md"]
+    "ch10_frontier_quota_spatial.md",
+    "ch11_open_platform.md"]
 
 gemini_toc_zh = """
 ## 目录 (Table of Contents)
@@ -176,6 +183,7 @@ gemini_toc_zh = """
 ### 第五部分：多模态商业闭环与生态瞭望
 - Ch.09 商业化实战：打造基于 Google 生态的多模态出海生产力工具
 - Ch.10 2026 前沿瞭望：Gemini 4 演进路线、配额精算与跨界空间智能
+- [Ch.11 Gemini API 开放平台实战 · 把 AI Studio 的截图检查接入回归流程](#ch11-gemini-api-开放平台实战-·-把-ai-studio-的截图检查接入回归流程)
 """
 
 gemini_toc_en = """
@@ -200,6 +208,7 @@ gemini_toc_en = """
 ### Part 5: Monetization & Frontier Watch
 - Ch.09 Commercial Multimodal SaaS: Credit Metering, Guardrails & Distribution
 - Ch.10 2026 Frontier Watch: Quota Economics, Web 3D & Official Release Tracking
+- [Ch.11 Gemini API in practice · Move a screenshot check from AI Studio into a test](#ch11-gemini-api-in-practice-·-move-a-screenshot-check-from-ai-studio-into-a-test)
 """
 
 
@@ -212,7 +221,8 @@ kimi_chapter_files = ["ch01_k31_architecture_cli.md",
     "ch07_kimi_slides_decks.md",
     "ch08_3d_make_blender_freecad.md",
     "ch09_vllm_self_hosting_saas.md",
-    "ch10_four_agent_hybrid_frontier.md"]
+    "ch10_four_agent_hybrid_frontier.md",
+    "ch11_open_platform.md"]
 
 kimi_toc_zh = """
 ## 目录 (Table of Contents)
@@ -229,13 +239,14 @@ kimi_toc_zh = """
 - Ch.05 金融投研与量化工程实战：百万 Token 财报审计与自动建模
 - Ch.06 法律合规与生物医药实战：超长文献交叉推理与零幻觉引用校验
 
-### 第四部分：Kimi Slides 与 3D Make 空间编码跃迁
-- Ch.07 从原始数据到路演级交付：Kimi Slides 智能演示工程流
-- Ch.08 空间智能与 3D Make 实战：从 Web 3D 交互、Blender 到 FreeCAD 机械装配
+### 第四部分 · Kimi PPT 与网页版 3D Make
+- [Ch.07 Kimi PPT 实战 · 把 12 份试用反馈做成四页评审稿](#ch07)
+- [Ch.08 网页版 3D Make 实战 · 做一盏能折叠的台灯](#ch08)
 
 ### 第五部分：开源私有化与全球商业闭环
 - Ch.09 政企合规与商业化落地：vLLM / SGLang 私有化部署与垂直 Agent 产品化
 - Ch.10 2026 前沿瞭望：四模型混合军团协同策略与官方情报追踪
+- [Ch.11 Kimi API 开放平台实战 · 长文档里，哪一句才是验收标准？](#ch11-kimi-api-开放平台实战-·-长文档里，哪一句才是验收标准？)
 """
 
 kimi_toc_en = """
@@ -253,13 +264,14 @@ kimi_toc_en = """
 - Ch.05 Financial Research & Modeling: 1M-Context Audits & Formula Spreadsheets
 - Ch.06 Legal Compliance & Biomedical Evidence: Zero-Hallucination Citation Gates
 
-### Part 4: Kimi Slides & 3D Make Spatial Coding
-- Ch.07 Executive Delivery with Kimi Slides: Structured Data to Editable `.pptx`
-- Ch.08 Spatial Coding & 3D Make: Three.js, Headless Blender & Parametric FreeCAD
+### Part 4 · Kimi Slides and 3D Make on the web
+- [Ch.07 Kimi Slides · Turn 12 responses into a four-slide review](#ch07)
+- [Ch.08 3D Make on the web · Build a folding desk lamp](#ch08)
 
 ### Part 5: Open-Weight Self-Hosting & Hybrid Series Finale
 - Ch.09 Enterprise Self-Hosting with vLLM / SGLang & Vertical Agent SaaS
 - Ch.10 2026 Frontier Finale: Four-Agent Hybrid Strategy & Official Tracking
+- [Ch.11 Kimi API in practice · Which line in a long brief defines acceptance?](#ch11-kimi-api-in-practice-·-which-line-in-a-long-brief-defines-acceptance)
 """
 
 
@@ -278,6 +290,8 @@ def clean_and_process_file(filepath: str, is_en: bool = False, rel_prefix: str =
 
     for line in lines:
         stripped = line.strip()
+        if stripped.startswith("<!--@include: @/.vitepress/labs/"):
+            continue
         if stripped.startswith("[") and (
             "Index" in stripped or "Next" in stripped or "Prev" in stripped or
             "主目录" in stripped or "下一章" in stripped or "上一章" in stripped or
@@ -302,7 +316,7 @@ def clean_and_process_file(filepath: str, is_en: bool = False, rel_prefix: str =
 def build_zh() -> str:
     combined = []
     combined.append("# 《Codex 蓝皮书：从入门到架构大师》\n")
-    combined.append("**v1.5.0 · 资料更新于 2026 年 12 月 20 日**\n")
+    combined.append("**v1.5.0 · 资料更新于 2026 年 12 月 29 日**\n")
     combined.append("![Codex 实战蓝皮书](./images/cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./codex_blue_book_en.pdf) | [English Online Version](./en/ch01_mindset.md)\n")
@@ -328,7 +342,7 @@ def build_zh() -> str:
 def build_en() -> str:
     combined = []
     combined.append("# Codex Practical Blue Book: From Beginner to Architect\n")
-    combined.append("**v1.5.0 · Updated December 20, 2026**\n")
+    combined.append("**v1.5.0 · Updated December 29, 2026**\n")
     combined.append("![Codex Practical Blue Book](./images/cover_en.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./codex_blue_book_zh.pdf) | [中文在线版](./chapters/ch01_mindset.md)\n")
@@ -354,7 +368,7 @@ def build_en() -> str:
 def build_claude_zh() -> str:
     combined = []
     combined.append("# 《Claude 实战蓝皮书：可编程工程原语、画布协同与复杂系统重构指南》\n")
-    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 29 日**\n")
     combined.append("![Claude 实战蓝皮书封面](./images/claude_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./claude_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/claude/)\n")
@@ -380,7 +394,7 @@ def build_claude_zh() -> str:
 def build_claude_en() -> str:
     combined = []
     combined.append("# Claude Practical Blue Book: Programmable Primitives, Canvases & Legacy Governance\n")
-    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 29, 2026**\n")
     combined.append("![Claude Practical Blue Book Cover](./images/claude_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./claude_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/claude/)\n")
@@ -406,7 +420,7 @@ def build_claude_en() -> str:
 def build_gemini_zh() -> str:
     combined = []
     combined.append("# 《Gemini 实战蓝皮书：Google 全域多模态编排与跨端交付指南》\n")
-    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 29 日**\n")
     combined.append("![Gemini 实战蓝皮书封面](./images/gemini_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./gemini_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/gemini/)\n")
@@ -432,7 +446,7 @@ def build_gemini_zh() -> str:
 def build_gemini_en() -> str:
     combined = []
     combined.append("# Gemini Practical Blue Book: Multimodal Orchestration Across the Google Stack\n")
-    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 29, 2026**\n")
     combined.append("![Gemini Practical Blue Book Cover](./images/gemini_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./gemini_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/gemini/)\n")
@@ -458,7 +472,7 @@ def build_gemini_en() -> str:
 def build_kimi_zh() -> str:
     combined = []
     combined.append("# 《Kimi 实战蓝皮书：K3.1 全栈多智能体协作、垂直行业深水区与 PPT/3D 跃迁指南》\n")
-    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 20 日**\n")
+    combined.append("**v1.0.0 · 资料更新于 2026 年 12 月 29 日**\n")
     combined.append("![Kimi 实战蓝皮书封面](./images/kimi_cover.jpg)\n\n")
     combined.append("主理人: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[English PDF Version](./kimi_blue_book_en.pdf) | [在线阅读站](https://book.pmer.cn/kimi/)\n")
@@ -484,7 +498,7 @@ def build_kimi_zh() -> str:
 def build_kimi_en() -> str:
     combined = []
     combined.append("# Kimi Practical Blue Book: K3.1 Swarms, Regulated Verticals & Slides/3D Workflows\n")
-    combined.append("**v1.0.0 · Updated December 20, 2026**\n")
+    combined.append("**v1.0.0 · Updated December 29, 2026**\n")
     combined.append("![Kimi Practical Blue Book Cover](./images/kimi_cover.jpg)\n\n")
     combined.append("Author: [Hunk Wu](https://pmer.cn) (X: [@ai_pmer](https://x.com/ai_pmer))\n")
     combined.append("[中文 PDF 版](./kimi_blue_book_zh.pdf) | [Online Hub](https://book.pmer.cn/en/kimi/)\n")

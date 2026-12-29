@@ -4,7 +4,7 @@ description: "Deploy open-weight Kimi K3.1 Pro and K2.5 clusters offline with vL
 lastUpdated: 2026-12-20
 ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)
+[Back to Kimi Hub](/en/kimi/) | [Prev · 3D Make on the web](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)
 
 # Ch.09 Enterprise Self-Hosting with vLLM / SGLang & Vertical Agent SaaS
 
@@ -92,4 +92,4 @@ Charge **per diligence case or per seat (\$299–\$2,000/mo or annual on-prem li
 
 ---
 
-[Back to Kimi Hub](/en/kimi/) | [Prev: 3D Make, Blender & FreeCAD](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)
+[Back to Kimi Hub](/en/kimi/) | [Prev · 3D Make on the web](/en/kimi/ch08_3d_make_blender_freecad) | [Next: Four-Agent Hybrid Finale](/en/kimi/ch10_four_agent_hybrid_frontier)

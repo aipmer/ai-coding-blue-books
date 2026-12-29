@@ -182,7 +182,7 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
   // F4: Chapters & Guides - Boundary Cases
   // =========================================================================
   test('F4-T2-01', 'every chapter file across chapters/ and en/ is non-trivial (> 1000 characters)', { tier: 2, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const enFiles = fs.readdirSync(path.resolve(__dirname, '../../en')).filter(f => f.startsWith(`ch${pad}`));
@@ -197,7 +197,7 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
 
   test('F4-T2-02', 'guide callouts in chapters are structured blockquotes with zero emojis', { tier: 2, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
     const emojiRe = /(?:\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?|[\u2600-\u27BF]\uFE0F?)/u;
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const content = readFile(`chapters/${zhFiles[0]}`);
@@ -207,7 +207,7 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
   });
 
   test('F4-T2-03', 'every chapter file starts with exactly one single H1 heading (# ) outside code blocks', { tier: 2, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const content = readFile(`chapters/${zhFiles[0]}`);
@@ -228,7 +228,7 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
   });
 
   test('F4-T2-05', 'chapter markdown files avoid raw unescaped HTML tags that disrupt Vue template parsing', { tier: 2, feature: 'F4', milestone: 'M2' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const content = readFile(`chapters/${zhFiles[0]}`);
@@ -334,7 +334,7 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
   // F7: Build & Dead Links - Boundary Cases
   // =========================================================================
   test('F7-T2-01', 'chapter internal links preserve exact lowercase filename casing', { tier: 2, feature: 'F7', milestone: 'M3' }, ({ readFile }) => {
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const pad = String(i).padStart(2, '0');
       const zhFiles = fs.readdirSync(path.resolve(__dirname, '../../chapters')).filter(f => f.startsWith(`ch${pad}`));
       const content = readFile(`chapters/${zhFiles[0]}`);
@@ -393,13 +393,13 @@ describe('Tier 2 - Boundary & Corner Cases', () => {
     expect(en).toContain('# Codex Practical Blue Book');
   });
 
-  test('F8-T2-03', 'bilingual collection parity: both collections have exactly 13 chapter headings', { tier: 2, feature: 'F8', milestone: 'M4' }, ({ readFile }) => {
+  test('F8-T2-03', 'bilingual collection parity: both collections have exactly 14 chapter headings', { tier: 2, feature: 'F8', milestone: 'M4' }, ({ readFile }) => {
     const zh = readFile('codex_blue_book_zh.md');
     const en = readFile('codex_blue_book_en.md');
     const zhChapters = (zh.match(/^# Ch\.\d+/gm) || []).length;
     const enChapters = (en.match(/^# Ch\.\d+/gm) || []).length;
-    expect(zhChapters).toBe(13);
-    expect(enChapters).toBe(13);
+    expect(zhChapters).toBe(14);
+    expect(enChapters).toBe(14);
   });
 
   test('F8-T2-04', 'public/downloads directory exists and contains matching downloadable PDFs', { tier: 2, feature: 'F8', milestone: 'M4' }, ({ fileExists, fileStat }) => {

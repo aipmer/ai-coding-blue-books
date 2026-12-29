@@ -8,7 +8,7 @@ import { indexWords, searchOptions } from '../.vitepress/search.mjs'
 const dist = '.vitepress/dist'
 test('numbered chapter sections are headings, not part of a code example', () => {
   const files = readdirSync(dist, { recursive: true }).filter(f => /(^|\/)ch\d+_.*\.html$/.test(f))
-  assert.ok(files.length >= 86)
+  assert.ok(files.length >= 94)
   for (const file of files) {
     const html = readFileSync(dist + '/' + file, 'utf8')
     for (const [block] of html.matchAll(/<pre\b[^>]*>[\s\S]*?<\/pre>/g)) {
@@ -49,7 +49,7 @@ test('Chinese navigation labels rank their destination first in the built index'
 test('each reading anchor has a translated destination and each book ends with resources', async () => {
   const { counterpart } = await import('../.vitepress/sections.mjs')
   const files = readdirSync(dist, { recursive: true }).filter(f => /^en\/(?:\w+\/)?ch\d+_.*\.html$/.test(f))
-  assert.equal(files.length, 43)
+  assert.equal(files.length, 47)
   for (const en of files) {
     const zh = en.slice(3).replace(/^ch(\d+)/, 'chapters/ch$1')
     for (const [source, target] of [[zh, en], [en, zh]]) {
@@ -62,7 +62,7 @@ test('each reading anchor has a translated destination and each book ends with r
         const dest = counterpart(source, id).slice(1)
         assert.ok(translated.includes('id="' + dest + '"'), source + '#' + id + ' -> ' + dest)
       }
-      if (/\/(?:claude|kimi|gemini)\/ch10_|\/ch13_/.test('/' + source)) {
+      if (/\/(?:claude|kimi|gemini)\/ch11_|\/ch14_/.test('/' + source)) {
         const footer = html.match(/<footer class="VPDocFooter".*?<\/footer>/s)?.[0] ?? ''
         assert.match(footer, /配套资源|Further resources/, source)
         assert.doesNotMatch(footer, /pager-link next/, source)
@@ -103,6 +103,23 @@ test('reading estimates and update links are present in both languages', () => {
     for (const [, link] of links) {
       assert.equal(link.startsWith('/en/'), Boolean(prefix), link)
       readFileSync(dist + link + (link.endsWith('/') ? 'index.html' : '.html'))
+    }
+  }
+})
+
+test('Kimi exercises share the printed sample and have live links from both editions', () => {
+  for (const prefix of ['', 'en/']) {
+    const chart = prefix + 'kimi/ch07_kimi_slides_decks'
+    const lamp = prefix + 'kimi/ch08_3d_make_blender_freecad'
+    const html = readFileSync(dist + '/' + chart + '.html', 'utf8')
+    const csv = readFileSync(chart + '.md', 'utf8').match(/```csv\n([\s\S]*?)```/)[1]
+    const download = html.match(/href="data:text\/csv;charset=utf-8,([^"]+)"/)[1]
+    assert.equal(decodeURIComponent(download).replaceAll('\r\n', '\n'), csv)
+    const collection = readFileSync('kimi_blue_book_' + (prefix ? 'en' : 'zh') + '.md', 'utf8')
+    for (const [page, id] of [[chart, 'chart'], [lamp, 'lamp']]) {
+      assert.ok(collection.includes('https://book.pmer.cn/' + page + '#' + id))
+      const built = readFileSync(dist + '/' + page + '.html', 'utf8')
+      assert.equal(built.split('id="' + id + '"').length, 2)
     }
   }
 })

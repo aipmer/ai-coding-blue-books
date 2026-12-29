@@ -4,7 +4,7 @@ description: "An honest product critique of Claude Cowork cloud VMs (async stren
 lastUpdated: 2026-11-26
 ---
 
-[Home](/en/) | [Prev (Ch.09)](./ch09_enterprise_saas.md) | [Back to Claude Hub](/en/claude/) | [中文版](/claude/ch10_frontier_cowork_critique)
+[Home](/en/) | [Prev (Ch.09)](./ch09_enterprise_saas.md) | [Back to Claude Hub](/en/claude/) | [中文版](/claude/ch10_frontier_cowork_critique) | [Next (Ch.11)](./ch11_open_platform.md)
 
 # Ch.10 2026 Frontier & Honest Critique: Claude Cowork, Computer Use & Async Memory
 

@@ -6,7 +6,7 @@
 
 > 面向独立开发者与工程团队的开源双语实战指南（资料更新于 **2026 年 12 月 20 日**），由 [pmer.cn](https://pmer.cn) 主理人 Hunk Wu（[@ai_pmer](https://x.com/ai_pmer)）独立编写维护。
 >
-> 本仓库（`aipmer/ai-coding-blue-books`）是 **https://book.pmer.cn** 的唯一源码事实源，汇总四本蓝皮书的全部 86 篇中英双语章节、8 份离线 PDF、交互式规则生成器与全站测试；各书的独立内容与配套套件同时自动分发至下方 4 个纯净公开书仓。
+> 本仓库（`aipmer/ai-coding-blue-books`）是 **https://book.pmer.cn** 的唯一源码事实源，汇总四本蓝皮书的全部 94 篇中英双语章节、8 份离线 PDF、交互式规则生成器与全站测试；各书的独立内容与配套套件同时自动分发至下方 4 个纯净公开书仓。
 
 ---
 
@@ -23,10 +23,10 @@
 
 ## 本仓库目录结构
 
-- `chapters/` & `en/ch*.md`：Codex 蓝皮书 13 章双语正文（如 [Ch.01](./chapters/ch01_mindset.md) – [Ch.13](./chapters/ch13_2026_frontier.md)）
-- `claude/` & `en/claude/`：Claude 蓝皮书 10 章双语正文（[Ch.01](./claude/ch01_programmable_platform.md) – [Ch.10](./claude/ch10_frontier_cowork_critique.md)）
-- `gemini/` & `en/gemini/`：Gemini 蓝皮书 10 章双语正文（[Ch.01](./gemini/ch01_antigravity_gemini4.md) – [Ch.10](./gemini/ch10_frontier_quota_spatial.md)）
-- `kimi/` & `en/kimi/`：Kimi 蓝皮书 10 章双语正文（[Ch.01](./kimi/ch01_k31_architecture_cli.md) – [Ch.10](./kimi/ch10_four_agent_hybrid_frontier.md)）
+- `chapters/` & `en/ch*.md`：Codex 蓝皮书 14 章双语正文（如 [Ch.01](./chapters/ch01_mindset.md) – [Ch.14](./chapters/ch14_open_platform.md)）
+- `claude/` & `en/claude/`：Claude 蓝皮书 11 章双语正文（[Ch.01](./claude/ch01_programmable_platform.md) – [Ch.11](./claude/ch11_open_platform.md)）
+- `gemini/` & `en/gemini/`：Gemini 蓝皮书 11 章双语正文（[Ch.01](./gemini/ch01_antigravity_gemini4.md) – [Ch.11](./gemini/ch11_open_platform.md)）
+- `kimi/` & `en/kimi/`：Kimi 蓝皮书 11 章双语正文（[Ch.01](./kimi/ch01_k31_architecture_cli.md) – [Ch.11](./kimi/ch11_open_platform.md)）
 - `examples/`：全系列可运行工程套件（[Claude Hooks](./examples/claude-hooks-kit)、[Gemini Antigravity](./examples/gemini-antigravity-kit)、[Kimi K3.1](./examples/kimi-k3-kit)、[Chrome MV3](./examples/ch06-chrome-extension)、[Next.js SaaS](./examples/ch10-saas-mvp)、[Expo App](./examples/ch11-expo-mobile)）
 - `templates/`：主流技术栈项目协作规则模板（[Next.js](./templates/AGENTS-nextjs.md)、[Vue 3](./templates/AGENTS-vue3-vite.md)、[FastAPI](./templates/AGENTS-fastapi.md)、[Django](./templates/AGENTS-django.md)、[Spring Boot](./templates/AGENTS-spring-boot.md)、[React Native](./templates/AGENTS-react-native.md)、[Go](./templates/AGENTS-go-gin.md)、[Rust](./templates/AGENTS-rust-axum.md)、[Svelte](./templates/AGENTS-svelte.md)）
 - `scripts/sync_book_repos.mjs`：将总站主仓内容按白名单增量同步分发至 4 个独立书仓

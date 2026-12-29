@@ -46,8 +46,23 @@ function detectChromeExecutable() {
 // md-to-pdf serves the HTML from a temporary local origin. Preserve in-document
 // anchors, but point links to other chapters and editions at the public routes.
 function resolveBookLinks() {
+  // Long CJK destinations can exceed PDF name limits after URL encoding.
+  // Keep the Markdown heading IDs intact outside the print document.
+  const destinations = new Set();
+  for (const heading of document.querySelectorAll('h1[id]')) {
+    const chapter = heading.id.match(/^ch\d+(?=-)/)?.[0];
+    if (!chapter || destinations.has(chapter)) continue;
+    destinations.add(chapter);
+    heading.id = chapter;
+  }
   for (const link of document.links) {
-    if (link.origin !== location.origin || link.getAttribute('href').startsWith('#')) continue;
+    const href = link.getAttribute('href');
+    if (href.startsWith('#')) {
+      const chapter = href.match(/^#(ch\d+)-/)?.[1];
+      if (destinations.has(chapter)) link.setAttribute('href', '#' + chapter);
+      continue;
+    }
+    if (link.origin !== location.origin) continue;
     const route = link.pathname.endsWith('.pdf')
       ? '/downloads/' + link.pathname.split('/').pop()
       : link.pathname.replace(/\.md$/, '');
