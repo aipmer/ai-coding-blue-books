@@ -2,6 +2,27 @@
 
 [ 🌐 English Version ](#english-version)
 
+## 项目卡
+
+- 面向开发者与独立创业者，在 `book.pmer.cn` 维护 Codex、Claude、Gemini、Kimi 四本中英实战指南。各书进度见 `docs/Dev_Task.md`。
+- 内容只在主仓维护，四个独立书仓只接收分发。站点、合订稿、PDF 与四仓分发分别验收。
+
+## 通用底线
+
+<!-- baseline:start -->
+- 默认使用简体中文；代码、命令、配置项和报错原文保留英文。
+- 修改前检查 `git status` 和相关 `git diff`；脏工作区只改明确范围。
+- 不提交、不推送、不部署、不发布、不发消息，除非任务明确要求。
+- 不输出、不提交 API Key、Cookie、Token、密码和生产凭据。
+- 事实以当前代码和本文件为准，任何智能体自带的 Memory 只作线索。
+<!-- baseline:end -->
+
+## 上下文入口
+
+- 非琐碎任务先读本文件、`docs/Changelog.md` 顶部最近几条和 `docs/Memory.md`。项目事实先核当前代码、`README.md` 与对应文档。
+- 有改动按原格式置顶日志，留一行「交接」写明分支、进度和下一步。长期决策及易错点按事实、Why、How to apply、核验日期与依据记录，区分历史验收与本次复查。
+- `docs/Memory.md` 不超过 150 行，与 `docs/Dev_Task.md` 只经 `main` 合入。
+
 ## 📌 项目指纹
 - **项目名称**：Codex 蓝皮书
 - **项目类型**：Markdown 指南 / 电子书项目
@@ -42,6 +63,12 @@
 
 # 🤖 Codex Collaboration Protocol (CAP)
 
+## Project scope and handoff
+
+- Maintain the bilingual Codex, Claude, Gemini and Kimi guides in the main repository. Verify the site, PDFs and four distribution repositories separately.
+- The shared safeguards above apply in both languages. Use Simplified Chinese by default and keep technical strings intact. Check Git status and the relevant diff first. Preserve unrelated edits and keep credentials private. Commits, pushes, deployment, publication and messaging require explicit authorization.
+- For substantive tasks, read this file, recent entries at the top of `docs/Changelog.md` and `docs/Memory.md`. Current code and project rules take precedence over assistant memory. Record the branch, progress and next step in the handoff. Merge project memory and task updates through `main` only.
+
 ## 📌 Project Signature
 - **Project Name**: Codex Blue Book
 - **Framework**: Markdown Guide / Book Project
@@ -50,7 +77,7 @@
 
 ## 📡 Deployment Target
 - **Production Vercel project**: `hunkwus-projects/codex-blue-book`, serving `book.pmer.cn`. The local directory name `book` is not the Vercel project name; do not create or relink a separate `book` project.
-- Before deploying with Vercel CLI, verify the Git-ignored `.vercel/project.json`: `projectId` must be `prj_on1hH3Ouj07w0Pp32OLRjDPTQNgQ` and `orgId` must be `team_4Ct2Q4lrdZoikbEbGuBv04RI`. The existing GitHub Pages workflow is independent of this link.
+- Before deploying with Vercel CLI, verify the Git-ignored `.vercel/project.json`: `projectId` must be `prj_on1hH3Ouj07w0Pp32OLRjDPTQNgQ` and `orgId` must be `team_4Ct2Q4lrdZoikbEbGuBv04RI`. The legacy GitHub Pages workflow is separate and was disabled on December 29, 2026. Use the Vercel project above for production.
 
 ## 🎯 Target Audience
 - Professional developers looking to leverage AI agents (especially OpenAI Codex) for high-efficiency development.

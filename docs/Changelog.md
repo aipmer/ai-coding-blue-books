@@ -6,6 +6,11 @@
 
 ---
 
+## 2026年12月31日（协作规则与维护记录）
+
+- 补齐中英文协作说明，整理搜索、双语锚点、修订记录与 PDF 四类维护经验，保留主仓与四书分发约束。
+- **交接**（`main`）本次仅维护项目文档，未修改书稿、读者更新页或分发配置。后续按对应内容变更验收。
+
 ## 2026年12月29日（双站发布与四书分发）
 
 - 已确认预览。主仓发布双语开放平台专章和 Kimi 互动案例，独立书仓的中英文说明改为读取各书目录日期。下方保留本地验收记录。
@@ -375,6 +380,13 @@
 ## <a name="english-version"></a> 📝 English Version
 
 This document records the recent updates, technical issues, and solutions for the *Codex Blue Book* project.
+
+---
+
+## December 31, 2026 (Project instructions and maintenance notes)
+
+- Aligned the bilingual project instructions and documented how to verify search, section links, update anchors and PDF exports.
+- **Handoff** (main) Only maintenance documents changed. Leave reader updates and distribution untouched.
 
 ---
 
